@@ -1,0 +1,488 @@
+{
+  "overland_boom": [
+    {
+      "claim": "Current 14 CFR 91.817(a): general prohibition on civil flight above Mach 1 in the United States, except under a special flight authorization.",
+      "value": "Prohibited above Mach 1 without a 91.818 authorization",
+      "unit": "Mach number (true flight)",
+      "quote": "No person may operate a civil aircraft in the United States at a true flight Mach number greater than 1 except in compliance with conditions and limitations in an authorization to exceed Mach 1",
+      "url": "https://www.ecfr.gov/current/title-14/section-91.817",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY. eCFR text current as of 2026-11-27, retrieved through the eCFR versioner API. Section title: 'Civil aircraft sonic boom'. Last amended by Amdt. 91-362, 86 FR 3792, Jan. 15, 2021. The rule is a speed ban, not a loudness limit."
+    },
+    {
+      "claim": "Current 14 CFR 91.817(b): aircraft with a maximum operating limit speed above Mach 1 flying to or from a US airport must have flight limitations that keep any sonic boom off the US surface.",
+      "value": "No sonic boom may reach the surface within the United States",
+      "unit": "qualitative (no numeric limit)",
+      "quote": "flight limitations that ensure that flights entering or leaving the United States will not cause a sonic boom to reach the surface within the United States",
+      "url": "https://www.ecfr.gov/current/title-14/section-91.817",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY. This is the rule Concorde operated under on transatlantic routes."
+    },
+    {
+      "claim": "Current 14 CFR 91.818: the only way to exceed Mach 1 today is a special flight authorization, limited to listed test and research purposes.",
+      "value": "Special flight authorization required; test and research purposes only",
+      "unit": "n/a",
+      "quote": "For all civil aircraft, any operation that exceeds Mach 1 may be conducted only in accordance with a special flight authorization issued to an operator in accordance with the requirements of this section.",
+      "url": "https://www.ecfr.gov/current/title-14/section-91.818",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY. Added by Amdt. 91-362, 86 FR 3792, Jan. 15, 2021. Applications must show that 'no measurable sonic boom overpressure will reach the surface outside of the proposed flight area'. Listed purposes are airworthiness compliance, boom characterisation, boom reduction, and noise measurement. Routine passenger service is not a listed purpose."
+    },
+    {
+      "claim": "FAA NPRM 'Enabling Supersonic Overland Flight': identity and procedural status.",
+      "value": "91 FR 40470; Docket FAA-2026-6935; Notice No. 26-07; RIN 2120-AM15; comments closed 2026-08-17",
+      "unit": "n/a",
+      "quote": "FAA proposes to repeal the prohibition on civil supersonic flight in the U.S. contained in 14 CFR 91.817 by revising the current regulatory text in § 91.817 to provide an interim noise-based operating certification standard.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "proposed",
+      "note": "PROPOSED ONLY. Federal Register document 2026-13440, pages 40470-40486. It would amend 14 CFR parts 1 and 91 only. Same text at https://public-inspection.federalregister.gov/2026-13440.pdf and https://www.faa.gov/newsroom/ARM-260115-001_Supersonic_NPRM_06-10-26.pdf."
+    },
+    {
+      "claim": "The proposed standard is a NUMERIC overpressure limit at the surface. It is not a PLdB loudness limit and it is not literally 'no boom reaches the ground'. Proposed 91.817(a)(1).",
+      "value": 0.11,
+      "unit": "psf (pounds per square foot) sonic boom overpressure at the surface",
+      "quote": "No person shall operate a civil aircraft in the United States at a true flight Mach number greater than 1 unless— (1) The sonic boom overpressure at the surface does not exceed 0.11 pound per square foot (psf);",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "proposed",
+      "note": "PROPOSED ONLY. 0.11 psf = 5.27 Pa (arithmetic conversion). The NPRM states no Pa or PLdB value. FAA says it chose overpressure because of 'the lack of integrated metric data available to determine a tolerable level of sonic boom at the surface'. Section would be retitled 'Civil supersonic flight'."
+    },
+    {
+      "claim": "Proposed 91.817(a)(2): the operator must demonstrate, and the Administrator must find, that primary, secondary direct and secondary indirect booms each stay at or below 0.11 psf, by an FAA-approved method.",
+      "value": 0.11,
+      "unit": "psf, applied separately to primary, secondary direct and secondary indirect sonic boom",
+      "quote": "Through measurement, modeling, or other methods approved by the Administrator, that sonic boom overpressure— (A) Does not exceed 0.11 psf for primary sonic boom levels at the surface;",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "proposed",
+      "note": "PROPOSED ONLY. Paragraphs (B) and (C) repeat the 0.11 psf limit for secondary direct and secondary indirect booms. (a)(2)(ii) requires 'a means to comply that ensures sonic boom overpressure in excess of 0.11 psf ... does not reach the surface'. (a)(3) requires compliance with FAA conditions and limitations. No test method is prescribed."
+    },
+    {
+      "claim": "Basis of the 0.11 psf figure: the level at which Mach cutoff operations left only evanescent waves and unheard secondary booms, from NASA FaINT and a 1980 DOT/Volpe Concorde secondary-boom study.",
+      "value": 0.11,
+      "unit": "psf",
+      "quote": "FAA determined the appropriate demarcation threshold where sonic booms were sufficiently abated at the surface was at an overpressure of 0.11 psf using MCO.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "proposed",
+      "note": "PROPOSED ONLY. FAA asked for comment on 'any supporting data for an overpressure limit other than 0.11 psf', so the number could change in a final rule."
+    },
+    {
+      "claim": "The proposal does not admit shaped low-boom aircraft (X-59 style) whose boom exceeds 0.11 psf at the surface. In practice it enables Mach cutoff flight only.",
+      "value": "Low-boom operations above 0.11 psf not permitted",
+      "unit": "psf",
+      "quote": "Therefore, this proposed rule would not permit low-boom operations resulting in a sonic boom overpressure at the surface greater than 0.11 psf.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "proposed",
+      "note": "PROPOSED ONLY. The NPRM also says 'FAA expects that initial operations under the proposed rule will be based on MCO'. Design consequence: a Mach 4 cruise over land could not meet 0.11 psf unless its boom at the surface is that low."
+    },
+    {
+      "claim": "Final rule on 'Enabling Supersonic Overland Flight' (RIN 2120-AM15), checked through 2026-12-01.",
+      "value": "not found",
+      "unit": "n/a",
+      "quote": "",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bregulation_id_number%5D=2120-AM15",
+      "source_date": "2026-12-01",
+      "status": "not found",
+      "note": "The Federal Register API returns one document for this RIN, the 2026-07-02 NPRM. A search for 'supersonic' FAA documents since 2026-06-01 returns the NPRM, a 2026-08-24 notice (Adoption of Categorical Exclusion Under NEPA, doc 2026-17212), a 2026-09-11 notice (Petition for Authorization To Exceed Mach 1, doc 2026-18523) and an unrelated 2026-09-24 proposal. No supersonic item was on the public-inspection list on 2026-12-01. eCFR 91.817 was unchanged as of 2026-11-27. News searches found no final rule."
+    },
+    {
+      "claim": "Unified Agenda status of RIN 2120-AM15.",
+      "value": "Proposed Rule Stage; no final-rule date listed",
+      "unit": "n/a",
+      "quote": "FAA proposes to repeal this prohibition and establish a corresponding interim noise-based certification standard based on aircraft performance and capabilities.",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=2120-AM15",
+      "source_date": "2026",
+      "status": "proposed",
+      "note": "The timetable lists only 'NPRM 07/00/2026'. The page labels its edition 'Publication ID: 2026'; the exact publication date of that agenda edition is not found."
+    },
+    {
+      "claim": "Executive Order 14304, 'Leading the World in Supersonic Flight': date and section 2(a) direction on overland flight.",
+      "value": "Signed 2025-06-06; published 90 FR 24717 on 2025-06-11; 180-day deadline fell on 2025-12-03",
+      "unit": "n/a",
+      "quote": "repeal the prohibition on overland supersonic flight in 14 CFR 91.817 within 180 days of the date of this order and establish an interim noise-based certification standard",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-11/pdf/2025-10800.pdf",
+      "source_date": "2025-06-06",
+      "status": "final rule",
+      "note": "An executive order directs the agency; it does not itself change the CFR. Section 2(a) also orders 'immediate steps to repeal 14 CFR 91.819 and 91.821'. The 180-day deadline passed without a final rule; the NPRM came on 2026-07-02. Section 3 has OSTP coordinate supersonic R&D; section 4 directs ICAO engagement and bilateral agreements. Status field reads 'final rule' only because the order is in force."
+    },
+    {
+      "claim": "Supersonic Aviation Modernization Act, H.R. 3410: passed the House, not enacted. Its test is 'no sonic boom reaches the ground', not a numeric limit.",
+      "value": "Passed House 2026-03-24 by voice vote; not law",
+      "unit": "n/a",
+      "quote": "so long as the aircraft is operated in such a manner that no sonic boom reaches the ground in the United States",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3410eh/html/BILLS-119hr3410eh.htm",
+      "source_date": "2026-03-24",
+      "status": "proposed",
+      "note": "NOT LAW. It would give FAA one year from enactment to revise rules such as 91.817. Bill status data (updated 2026-11-21) shows it received in the Senate on 2026-03-25: https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3410.xml"
+    },
+    {
+      "claim": "Senate companion S. 1759: reported from committee with a substitute; no Senate floor passage.",
+      "value": "Reported 2026-11-10 (S. Rept. 119-160), Senate Calendar No. 694; not passed",
+      "unit": "n/a",
+      "quote": "shall issue a final rule to create a noise-based certification standard for the operation of civil supersonic aircraft",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1759rs/html/BILLS-119s1759rs.htm",
+      "source_date": "2026-11-10",
+      "status": "proposed",
+      "note": "NOT LAW. The reported substitute drops the 'no sonic boom reaches the ground' wording and gives FAA two years from enactment for a final rule. Ordered reported 2026-07-22. Status data: https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1759.xml (updated 2026-11-21)."
+    },
+    {
+      "claim": "FY2027 NDAA (H.R. 8800): no civil supersonic overland-flight provision in the House-passed text, and the bill is not enacted.",
+      "value": "House-passed text has no SAM Act language; not law",
+      "unit": "n/a",
+      "quote": "The Secretary of Defense shall conduct a study relating to establishing a supersonic airspace corridor between the airspace of the R-2508 Complex and the broad ocean area.",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+      "source_date": "2026-07-22",
+      "status": "proposed",
+      "note": "NOT LAW. Passed the House 2026-07-22; received in the Senate 2026-09-14. A full-text search of the engrossed bill finds no 'sonic boom', '91.817' or 'civil supersonic'; the only supersonic item is the Sec. 1734 Defense Department corridor study quoted here. A web search result lists a Nehls amendment carrying the SAM Act text submitted to the Rules Committee (file dated 2026-06-18); I did not open that file, and it is not in the House-passed text. Senate NDAA text was not checked."
+    },
+    {
+      "claim": "ICAO en-route (low-boom) noise standard: timing, as stated by FAA.",
+      "value": "Not expected to be complete until 2031",
+      "unit": "year",
+      "quote": "ICAO plans to develop an en route low-boom noise standard. However, ICAO does not expect this standard to be complete until 2031.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "published figure",
+      "note": "This is FAA's stated reason for proposing a US-specific interim en-route standard now."
+    }
+  ],
+  "airport_noise": [
+    {
+      "claim": "Stage 3 lateral (sideline) limit, any number of engines. 14 CFR Part 36 Appendix B, B36.5(c)(2).",
+      "value": "103 EPNdB at 882,000 lb or more; minus 2.56 EPNdB per halving of weight; floor 94 EPNdB at 77,200 lb or less",
+      "unit": "EPNdB as a function of maximum weight in lb",
+      "quote": "103 EPNdB for maximum weight of 882,000 pounds or more; for each halving of maximum weight (from 882,000 pounds), reduce the limit by 2.56 EPNdB; the limit is 94 EPNdB for a maximum weight of 77,200 pounds or less.",
+      "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY for subsonic airplanes. Transcribed as a formula: L = 103 - 2.56*log2(882000/W), clamped to 94..103, W in lb. Measured 450 m (1,476 ft) to the side of the runway centreline."
+    },
+    {
+      "claim": "Stage 3 flyover limit, more than 3 engines. B36.5(c)(1)(i).",
+      "value": "106 EPNdB at 850,000 lb or more; minus 4 EPNdB per halving; floor 89 EPNdB at 44,673 lb or less",
+      "unit": "EPNdB as a function of maximum weight in lb",
+      "quote": "106 EPNdB for maximum weight of 850,000 pounds or more; for each halving of maximum weight (from 850,000 pounds), reduce the limit by 4 EPNdB; the limit is 89 EPNdB for a maximum weight of 44,673 pounds or less;",
+      "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY for subsonic airplanes. Formula: L = 106 - 4*log2(850000/W), clamped to 89..106. Measured 6,500 m (21,325 ft) from start of take-off roll."
+    },
+    {
+      "claim": "Stage 3 flyover limit, 3 engines. B36.5(c)(1)(ii).",
+      "value": "104 EPNdB at 850,000 lb or more; minus 4 EPNdB per halving; floor 89 EPNdB at 63,177 lb or less",
+      "unit": "EPNdB as a function of maximum weight in lb",
+      "quote": "104 EPNdB for maximum weight of 850,000 pounds or more; for each halving of maximum weight (from 850,000 pounds), reduce the limit by 4 EPNdB; the limit is 89 EPNdB for a maximum weight of 63,177 pounds or less;",
+      "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY for subsonic airplanes. Formula: L = 104 - 4*log2(850000/W), clamped to 89..104."
+    },
+    {
+      "claim": "Stage 3 flyover limit, fewer than 3 engines. B36.5(c)(1)(iii).",
+      "value": "101 EPNdB at 850,000 lb or more; minus 4 EPNdB per halving; floor 89 EPNdB at 106,250 lb or less",
+      "unit": "EPNdB as a function of maximum weight in lb",
+      "quote": "101 EPNdB for maximum weight of 850,000 pounds or more; for each halving of maximum weight (from 850,000 pounds), reduce the limit by 4 EPNdB; the limit is 89 EPNdB for a maximum weight of 106,250 pounds or less.",
+      "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY for subsonic airplanes. Formula: L = 101 - 4*log2(850000/W), clamped to 89..101."
+    },
+    {
+      "claim": "Stage 3 approach limit, any number of engines. B36.5(c)(3).",
+      "value": "105 EPNdB at 617,300 lb or more; minus 2.33 EPNdB per halving; floor 98 EPNdB at 77,200 lb or less",
+      "unit": "EPNdB as a function of maximum weight in lb",
+      "quote": "105 EPNdB for maximum weight of 617,300 pounds or more; for each halving of maximum weight (from 617,300 pounds), reduce the limit by 2.33 EPNdB; the limit is 98 EPNdB for a maximum weight of 77,200 pounds or less.",
+      "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY for subsonic airplanes. Formula: L = 105 - 2.33*log2(617300/W), clamped to 98..105. Measured 2,000 m (6,562 ft) before the runway threshold."
+    },
+    {
+      "claim": "Stage 3 trade-off allowance between the three points. B36.6.",
+      "value": "Total exceedance at most 3 EPNdB; at most 2 EPNdB at any one point; fully offset at another point",
+      "unit": "EPNdB",
+      "quote": "(a) The sum of the exceedance(s) may not be greater than 3 EPNdB; (b) Any exceedance at any single point may not be greater than 2 EPNdB",
+      "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY. Condition (c): 'Any exceedance(s) must be offset by a corresponding amount at another point or points.' The metric is effective perceived noise level in EPNdB (B36.2)."
+    },
+    {
+      "claim": "Stage 4 definition relative to Stage 3: ICAO Annex 16 Chapter 4 by reference, a 10 dB cumulative reduction.",
+      "value": 10,
+      "unit": "EPNdB cumulative margin below Stage 3 (sum over flyover, lateral, approach)",
+      "quote": "The FAA notes that the 10 decibel reduction is cumulative i.e., the arithmetic sum of the reductions at each of the three measurement points at flyover, lateral, and approach.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2005-07-05/pdf/05-13076.pdf",
+      "source_date": "2005-07-05",
+      "status": "final rule",
+      "note": "LAW TODAY. Stage 4 final rule, 70 FR 38742. B36.5(d) sets Stage 4 levels by reference to ICAO Annex 16 Vol. I Chapter 4 para 4.4 and Chapter 3 para 3.4 (Amendment 7). Further Chapter 4 conditions sit in the ICAO text, which was not retrieved; their wording is not found here."
+    },
+    {
+      "claim": "Stage 5 definition: ICAO Annex 16 Chapter 14 by reference, 7 EPNdB cumulative below Chapter 4 plus at least 1 dB below Chapter 3 at every point.",
+      "value": 7,
+      "unit": "EPNdB cumulative below Stage 4 (Chapter 4)",
+      "quote": "agreed to an increase in stringency of 7 EPNdB ... (cumulative) relative to Chapter 4 levels.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2017-10-04/pdf/2017-21092.pdf",
+      "source_date": "2017-10-04",
+      "status": "final rule",
+      "note": "LAW TODAY. Stage 5 final rule, 82 FR 46123. The ellipsis in the quote replaces a footnote marker. The added condition 'requires a margin of not less than 1.0 dB below Chapter 3 limits at each certification point'. Summing the two rules gives 17 EPNdB cumulative below Stage 3; that sum is my arithmetic (10 + 7), not a quoted figure. B36.5(e) points to Chapter 14 para 14.4, Amendment 11-B."
+    },
+    {
+      "claim": "Which stage a NEW SUBSONIC type must meet today. 14 CFR 36.103(d) and (e).",
+      "value": "Stage 5",
+      "unit": "noise stage",
+      "quote": "If application is made on or after December 31, 2017, it must be shown that the noise levels of the airplane are no greater than the Stage 5 noise limit prescribed in section B36.5(e) of appendix B",
+      "url": "https://www.ecfr.gov/current/title-14/section-36.103",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY, subsonic only. The 2017-12-31 date applies at 121,254 lb (55,000 kg) or more; 2020-12-31 applies below that weight. Section 36.103(a) limits the section to 'subsonic transport category large airplanes and subsonic jet airplanes'."
+    },
+    {
+      "claim": "Part 36 applicability: it covers subsonic airplanes and Concorde only. There is no generally applicable noise standard for a new supersonic type.",
+      "value": "No Part 36 limit for new supersonic types",
+      "unit": "n/a",
+      "quote": "for subsonic transport category large airplanes, and for subsonic jet airplanes regardless of category.",
+      "url": "https://www.ecfr.gov/current/title-14/section-36.1",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY. 36.1(a)(3) adds 'A type certificate and changes to that certificate, and standard airworthiness certificates, for Concorde airplanes.' Subpart D (36.301) holds Concorde to Stage-2-era provisions 'reduced to the lowest levels that are economically reasonable, technologically practicable, and appropriate for the Concorde type design'. 36.1(f)(8) defines a supersonic airplane as one whose Mmo exceeds Mach 1."
+    },
+    {
+      "claim": "Operating rule in force today for any non-Concorde civil supersonic airplane: it must meet Stage 2 limits to operate in the US. 14 CFR 91.821.",
+      "value": "Stage 2 (Part 36 as in effect 1977-10-13)",
+      "unit": "noise stage",
+      "quote": "no person may operate in the United States, a civil supersonic airplane that does not comply with Stage 2 noise limits of part 36 in effect on October 13, 1977, using applicable trade-off provisions.",
+      "url": "https://www.ecfr.gov/current/title-14/section-91.821",
+      "source_date": "2026-11-27",
+      "status": "final rule",
+      "note": "LAW TODAY, and the only numeric take-off/landing floor now on the books for a new supersonic airplane. Stage 2 (B36.5(b)): flyover 108 EPNdB at 600,000 lb or more, minus 5 per halving, floor 93 at 75,000 lb; lateral and approach 108 EPNdB at 600,000 lb or more, minus 2 per halving, floor 102 at 75,000 lb. 91.819 adds a 10 p.m. to 7 a.m. curfew for supersonic airplanes not shown to meet Stage 2. EO 14304 orders both sections repealed; FAA deferred that to the future Part 36 rulemaking."
+    },
+    {
+      "claim": "What applies to a NEW supersonic type applying for certification today: FAA would write an aircraft-specific rule of particular applicability.",
+      "value": "Case-by-case rule of particular applicability under section 181(f) of the FAA Reauthorization Act of 2018",
+      "unit": "n/a",
+      "quote": "FAA would propose a rule of particular applicability establishing LTO standards for the applicant's aircraft as required by § 181(f) of the FAA Reauthorization Act of 2018 to complete the noise certification for the applicant.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "final rule",
+      "note": "Status reads 'final rule' because the statute (Pub. L. 115-254, 2018-10-05) is in force; the limit values themselves do not exist yet. Footnote 26: 'FAA has not received any requests to date for a rule of particular applicability (RPA) under § 181(f)'. Footnote markers removed from the quote. No source states which numbers such a rule would use; that value is not found."
+    },
+    {
+      "claim": "2020 FAA NPRM 'Noise Certification of Supersonic Airplanes' (Supersonic Level 1): proposed, never finalized.",
+      "value": "85 FR 20431; RIN 2120-AL29; comments closed 2020-07-13; no final rule",
+      "unit": "n/a",
+      "quote": "The proposed standards include noise limits that are quieter than the Stage 4 limits at which most of the current subsonic jet fleet operates, though louder than the current certification level of Stage 5 for the same aircraft weights.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2020-04-13/pdf/2020-07039.pdf",
+      "source_date": "2020-04-13",
+      "status": "proposed",
+      "note": "PROPOSED ONLY. SSL1 was limited to maximum take-off weight of 150,000 lb or less and maximum operating cruise speed of Mach 1.8 or less. A Mach 4 aircraft falls outside SSL1 on speed. The 2026 NPRM says that after 2020 'FAA shifted focus from developing unilateral standards for the United States to working through ICAO'."
+    },
+    {
+      "claim": "SSL1 proposed limits at the 150,000 lb upper weight (2020 NPRM, proposed Appendix C, C36.5).",
+      "value": "3 engines: flyover 94.0, lateral 96.5, approach 100.2. 2 engines: flyover 91.0, lateral 96.5, approach 100.2. Cumulative margin at least 13.5",
+      "unit": "EPNdB",
+      "quote": "A three-engine SSL1 airplane that has a maximum takeoff weight of 150,000 pounds may not exceed 94.0 effective perceived noise decibel (EPNdB) at the flyover measurement point, 96.5 EPNdB at the lateral measurement point",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2020-04-13/pdf/2020-07039.pdf",
+      "source_date": "2020-04-13",
+      "status": "proposed",
+      "note": "The quoted sentence continues ', and 100.2 EPNdB at the approach measurement point.' PROPOSED ONLY, never adopted. Limits fall linearly with log weight below 150,000 lb. C36.5(e): the sum of the three margins 'may not be less than 13.5 EPNdB'. FAA footnote: for aircraft above the SSL1 weight or speed limits, the SSL1 standards could serve 'as a starting point for establishing an individual certification basis'."
+    },
+    {
+      "claim": "The 2026 overland NPRM does not set take-off and landing limits; it leaves them to a future rulemaking.",
+      "value": "Out of scope of the 2026 NPRM",
+      "unit": "n/a",
+      "quote": "As FAA intends to address LTO noise profile in future rulemaking, LTO noise standards are beyond the scope of this rulemaking.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "proposed",
+      "note": "FAA adds that it 'does not anticipate receiving an application for a type certificate based on this rulemaking alone'."
+    },
+    {
+      "claim": "EO 14304 section 2(b): deadlines for a Part 36 supersonic noise certification rule covering take-off, landing and en-route noise.",
+      "value": "NPRM within 18 months (by 2026-12-06); final rule within 24 months (by 2027-06-06)",
+      "unit": "n/a",
+      "quote": "Within 18 months of the date of this order, the Administrator of the FAA shall issue a Notice of Proposed Rulemaking (NPRM) to establish a standard for supersonic aircraft noise certification under 14 CFR Part 36",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-11/pdf/2025-10800.pdf",
+      "source_date": "2025-06-06",
+      "status": "final rule",
+      "note": "The quoted sentence continues 'and amend 14 CFR 91.817.' The order is in force but sets no limit values. Calendar dates are counted from the 2025-06-06 signing. The rule must 'define acceptable noise thresholds for takeoff, landing, and en-route supersonic operation' considering 'community acceptability, economic reasonableness, and technological feasibility'."
+    },
+    {
+      "claim": "Status of that Part 36 supersonic NPRM (RIN 2120-AL29, 'Domestic Noise Certification of Supersonic Aircraft'), checked through 2026-12-01.",
+      "value": "not found",
+      "unit": "n/a",
+      "quote": "This action would add new supersonic airplanes to the applicability of noise certification regulations, establish a standard for supersonic aircraft noise certification under 14 CFR Part 36, amend 14 CFR 91.817, and repeal 14 CFR 91.819 and 91.821.",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=2120-AL29",
+      "source_date": "2026",
+      "status": "not found",
+      "note": "No Part 36 supersonic NPRM appears in the Federal Register through 2026-12-01. This Unified Agenda entry lists 'Second NPRM 02/00/2027', later than the executive order's 18-month mark; the Spring 2025 agenda had listed 12/2026. The exact publication date of this agenda edition is not found."
+    },
+    {
+      "claim": "ICAO landing and take-off noise standard for supersonic aeroplanes: FAA's description of its status and intended use.",
+      "value": "CAEP endorsed February 2025; FAA intends to consider it for the future Part 36 rule",
+      "unit": "n/a",
+      "quote": "ICAO's Committee on Aviation Environmental Protection (CAEP) endorsed this standard in February 2025, which is currently undergoing final review within ICAO before final acceptance by the ICAO Council.",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+      "source_date": "2026-07-02",
+      "status": "published figure",
+      "note": "Not US law. Conflict to resolve: trade press dated 2026-03-27 reports the ICAO Council adopted new noise standards covering subsonic and supersonic aircraft that day (https://www.flyingmag.com/icao-stricter-noise-co2-aircraft-standards/), while the NPRM published 2026-07-02 still calls it under final review. ICAO's own pages returned HTTP 403, so the adopted limit values, chapter number and applicability date are not found in a primary source."
+    },
+    {
+      "claim": "Pending legislation would tie supersonic take-off and landing limits to current subsonic levels (H.R. 3410 section 2(b)).",
+      "value": "Not to exceed the most recent subsonic take-off and landing levels; FAA final rule by 2027-04-01",
+      "unit": "n/a",
+      "quote": "not to exceed the most recent takeoff and landing noise levels required for subsonic aircraft currently in operation on the date of enactment",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3410eh/html/BILLS-119hr3410eh.htm",
+      "source_date": "2026-03-24",
+      "status": "proposed",
+      "note": "NOT LAW. The Senate-reported S. 1759 substitute (2026-11-10) has similar wording: levels 'shall not exceed takeoff and landing noise levels required for subsonic aircraft currently in operation as of the date of enactment'. Neither bill names a stage."
+    }
+  ],
+  "reference_figures": [
+    {
+      "claim": "Concorde certificated take-off (flyover) noise level.",
+      "value": 119.5,
+      "unit": "EPNdB",
+      "quote": "BAe CONCORDE 400.00 245.00 OLYMPUS 610 4 38.5 119.5 112.0 117.0",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_36-1H.pdf",
+      "source_date": "2001-11-15",
+      "status": "published figure",
+      "note": "FAA Advisory Circular 36-1H, Appendix 2 (foreign certificated turbojet airplanes), page dated 11/15/01. Columns: MTOW 400,000 lb, MLW 245,000 lb, 4 engines, 38,500 lb thrust, then TO / SL / AP noise levels. The AC says Appendix 2 levels are 'provided for informational purposes'. The stage/chapter column is blank for Concorde."
+    },
+    {
+      "claim": "Concorde certificated lateral (sideline) noise level.",
+      "value": 112.0,
+      "unit": "EPNdB",
+      "quote": "BAe CONCORDE 400.00 245.00 OLYMPUS 610 4 38.5 119.5 112.0 117.0",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_36-1H.pdf",
+      "source_date": "2001-11-15",
+      "status": "published figure",
+      "note": "Same AC 36-1H Appendix 2 row. Values of 112.2 sideline and 116.7 approach circulate in secondary sources; I did not find them in a primary document, so they are not recorded."
+    },
+    {
+      "claim": "Concorde certificated approach noise level.",
+      "value": 117.0,
+      "unit": "EPNdB",
+      "quote": "BAe CONCORDE 400.00 245.00 OLYMPUS 610 4 38.5 119.5 112.0 117.0",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_36-1H.pdf",
+      "source_date": "2001-11-15",
+      "status": "published figure",
+      "note": "Same AC 36-1H Appendix 2 row, at maximum landing weight 245,000 lb."
+    },
+    {
+      "claim": "Concorde cruise sonic boom overpressure on the ground.",
+      "value": 1.94,
+      "unit": "psf, at Mach 2 and 52,000 ft",
+      "quote": "Concorde SST: 1.94 pounds, speed of Mach 2, 52,000 feet",
+      "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+      "source_date": "2003-11",
+      "status": "published figure",
+      "note": "NASA Dryden fact sheet FS-2003-11-016 DFRC, 'Sonic Booms', listed under 'Typical overpressure of aircraft types'. 1.94 psf = 92.9 Pa (arithmetic conversion). That is about 17.6 times the proposed 0.11 psf limit (arithmetic ratio)."
+    },
+    {
+      "claim": "Concorde sonic boom perceived loudness.",
+      "value": 105,
+      "unit": "PLdB",
+      "quote": "Concorde's sonic boom noise level was 105 PLdB.",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/sonic-boom-heads-for-a-thump/",
+      "source_date": "2012-05-08",
+      "status": "published figure",
+      "note": "NASA article 'Sonic Boom Heads for a Thump', published 2012-05-08, page last updated 2023-08-02. The article gives no flight condition or measurement method for the 105 figure."
+    },
+    {
+      "claim": "NASA X-59 target sonic boom loudness.",
+      "value": 75,
+      "unit": "PLdB at ground level",
+      "quote": "the primary purpose of achieving a flight-measured sonic boom loudness of 75 PLdB or less",
+      "url": "https://ntrs.nasa.gov/api/citations/20220015668/downloads/AIAA%20Paper,%20X-59%208x6%20SB%20Test%20221018%20DD.pdf",
+      "source_date": "2022-10-18",
+      "status": "published figure",
+      "note": "NASA/Lockheed Martin paper 'X-59 Sonic Boom Test Results from the NASA Glenn 8- by 6-Foot Supersonic Wind Tunnel' (NTRS 20220015668; PDF dated 2022-10-18). This is a design target, not a measured community result and not a regulatory limit. The 2012 NASA article above also says 75 PLdB is the level researchers 'believe will be acceptable for unrestricted supersonic flight over land'."
+    },
+    {
+      "claim": "NASA X-59 design cruise Mach number and altitude.",
+      "value": "Mach 1.4 at 55,000 ft",
+      "unit": "Mach number; altitude in ft",
+      "quote": "to have a quiet sonic boom from its cruise flight condition of Mach 1.4 at 55,000 ft altitude. The boom loudness is expected to be about 75 PLdB at ground level.",
+      "url": "https://ntrs.nasa.gov/api/citations/20220015668/downloads/AIAA%20Paper,%20X-59%208x6%20SB%20Test%20221018%20DD.pdf",
+      "source_date": "2022-10-18",
+      "status": "published figure",
+      "note": "Same NASA paper. The X-59 ground overpressure in psf was not found in the sources retrieved, so whether it would pass the proposed 0.11 psf limit is not found; the NPRM itself says low-boom operations above 0.11 psf would not be permitted."
+    },
+    {
+      "claim": "SR-71 sonic boom overpressure at cruise.",
+      "value": 0.9,
+      "unit": "psf, at Mach 3 and 80,000 ft",
+      "quote": "SR-71: 0.9 pounds, speed of Mach 3, 80,000 feet",
+      "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+      "source_date": "2003-11",
+      "status": "published figure",
+      "note": "NASA Dryden fact sheet FS-2003-11-016 DFRC. 0.9 psf = 43.1 Pa (arithmetic conversion), about 8 times the proposed 0.11 psf limit (arithmetic ratio). This is the closest published analogue found for a high-Mach, high-altitude cruise boom. No Mach 4 figure was found."
+    },
+    {
+      "claim": "Typical boom overpressure of supersonic aircraft at normal operating altitudes, and the level at which public reaction is expected.",
+      "value": "1 to 2 psf typical; some public reaction between 1.5 and 2 psf",
+      "unit": "psf",
+      "quote": "Overpressures of 1 to 2 pounds are produced by supersonic aircraft flying at normal operating altitudes. Some public reaction could be expected between 1.5 and 2 pounds.",
+      "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+      "source_date": "2003-11",
+      "status": "published figure",
+      "note": "Same NASA fact sheet. It also lists F-104: 0.8 psf at Mach 1.93 and 48,000 ft, and says 'Increasing speeds above Mach 1.3 results in only small changes in shock wave strength', with altitude 'the most effective method of reducing sonic boom intensity'."
+    },
+    {
+      "claim": "Mach cutoff: upper Mach number and what it depends on (NASA FaINT).",
+      "value": "Up to about Mach 1.3; set by the atmosphere along the route",
+      "unit": "Mach number",
+      "quote": "With practical MT speeds up to Mach 1.3, the speeds could exceed current commercial airplane operations by over 30%, while producing practically no noise on the ground.",
+      "url": "https://ntrs.nasa.gov/api/citations/20160007348/downloads/20160007348.pdf",
+      "source_date": "2016",
+      "status": "published figure",
+      "note": "Cliatt, Hill and Haering, 'Mach Cutoff Analysis and Results from NASA's Farfield Investigation of No-boom Thresholds' (NTRS 20160007348). MT is the Mach cutoff threshold, 'the fastest Mach number for which complete ray refraction will occur above the ground'. Refraction comes from sound speed changing 'mostly as a function of atmospheric temperature changes'; the paper adds 'Mach cutoff is so heavily dependent on the atmosphere'. FaINT flew Mach 1.12 to 1.18 at 34,000 to 40,000 ft. Citation marker removed from the quote."
+    },
+    {
+      "claim": "Residual pressure measured under Mach cutoff flight in FaINT, the data behind the 0.11 psf proposal.",
+      "value": "0.0 to 0.08 psf well below the caustic; 0.04 to 0.21 psf closer to it",
+      "unit": "psf",
+      "quote": "values > 1.0 had ΔP of 0.0 to 0.08 psf (0.0 to 3.8 Pa), and RatioZS values between 0.0 and 1.0 had ΔP 0.04 to 0.21 psf (1.9 to 10.1 Pa).",
+      "url": "https://ntrs.nasa.gov/api/citations/20160007348/downloads/20160007348.pdf",
+      "source_date": "2016",
+      "status": "published figure",
+      "note": "RatioZS is the paper's measure of how far the cutoff altitude sits above the ground. The paper also reports that a cutoff altitude at least one safe-altitude increment above ground 'is expected to produce PLSEL levels below 69 dB'. PLSEL is not the same metric as PLdB."
+    },
+    {
+      "claim": "Boom Supersonic 'Boomless Cruise': Mach range and what it depends on.",
+      "value": "Up to Mach 1.3; typically Mach 1.1 to 1.2; supersonic transition above 30,000 ft",
+      "unit": "Mach number; altitude in ft",
+      "quote": "Boomless Cruise is possible at speeds up to Mach 1.3, with typical speed between Mach 1.1 and 1.2.",
+      "url": "https://boomsupersonic.com/boomless-cruise",
+      "source_date": "2026-12-01",
+      "status": "published figure",
+      "note": "Company claim, not a certified figure. Page is undated; date shown is the access date. Dependence: the boom 'refracts upward due to temperature and wind gradients affecting the local speed of sound', and 'Exact speeds and altitude vary based on atmospheric conditions'. Overture's stated full speed over water is Mach 1.7, where it 'will generate a sonic boom'."
+    },
+    {
+      "claim": "Boom XB-1 demonstration of Mach cutoff, cited by FAA in the 2026 NPRM.",
+      "value": 1.12,
+      "unit": "Mach number (top speed with no boom detected at the ground)",
+      "quote": "Specialized microphone arrays placed in strategic locations under the flight path confirmed that sonic booms did not reach the ground as XB-1 flew at a top speed of Mach 1.12.",
+      "url": "https://boomsupersonic.com/press-release/boom-supersonic-announces-boomless-cruise",
+      "source_date": "2025-02-10",
+      "status": "published figure",
+      "note": "Company press release dated 2025-02-10 about the 2025-01-28 flight. Same release: 'Boomless Cruise enables Overture to fly at speeds up to Mach 1.3 without an audible boom' and Mach cutoff is 'achieved by breaking the sound barrier at a high enough altitude, with exact speeds varying based on atmospheric conditions'."
+    },
+    {
+      "claim": "Published sonic boom overpressure or loudness for a Mach 4 civil aircraft.",
+      "value": "not found",
+      "unit": "n/a",
+      "quote": "",
+      "url": "",
+      "source_date": "2026-12-01",
+      "status": "not found",
+      "note": "Not searched exhaustively; none of the primary sources retrieved for this file gives a Mach 4 figure. The highest-Mach published figure recorded here is SR-71 at Mach 3."
+    }
+  ]
+}

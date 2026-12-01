@@ -1,137 +1,137 @@
 {
  "closure": {
   "range_asked": 7500.0,
-  "payload_frac_asked": -0.0020095,
+  "payload_frac_asked": 0.036333,
   "target": 0.04,
   "closes_as_asked": false,
   "levers": [
    {
     "lever": "Shorten the design range",
     "from": 7500.0,
-    "to": 6500.0,
+    "to": 7250.0,
     "unit": "km",
-    "change_pct": -13.333,
+    "change_pct": -3.3333,
     "note": "A requirement, so the customer can choose it. Used for the baseline."
    },
    {
     "lever": "Raise cruise lift/drag",
-    "from": 5.9884,
-    "to": 6.615,
+    "from": 6.6067,
+    "to": 6.6653,
     "unit": "-",
-    "change_pct": 10.464,
+    "change_pct": 0.8867,
     "note": "Needs a better airframe than the analogues; a technology bet."
    },
    {
     "lever": "Cut the airframe empty-weight fraction",
     "from": 0.31,
-    "to": 0.26799,
+    "to": 0.30633,
     "unit": "-",
-    "change_pct": -13.551,
+    "change_pct": -1.1829,
     "note": "Lighter structure than Concorde or the SR-71 achieved; a technology bet."
    },
    {
     "lever": "Use a more energetic fuel",
     "from": 43.5,
-    "to": 48.734,
+    "to": 43.976,
     "unit": "MJ/kg",
-    "change_pct": 12.031,
+    "change_pct": 1.0938,
     "note": "Liquid methane is 50 MJ/kg, but its tanks add weight and drag (see the fuel trade)."
    }
   ],
-  "range_design": 6500.0,
-  "payload_frac_design": 0.045286
+  "range_design": 7250.0,
+  "payload_frac_design": 0.047692
  },
  "masses": {
-  "mtow": 66502.0,
-  "empty": 27793.0,
-  "airframe": 20616.0,
-  "propulsion": 7177.2,
-  "empty_fraction": 0.41792,
+  "mtow": 62788.0,
+  "empty": 26036.0,
+  "airframe": 19464.0,
+  "propulsion": 6571.8,
+  "empty_fraction": 0.41467,
   "payload_required": 3000.0,
-  "trip_fuel": 32746.0,
-  "reserve_fuel": 2619.6,
-  "taxi_fuel": 332.51,
-  "fuel_total": 35698.0,
-  "payload_available": 3011.6,
-  "fuel_fraction": 0.53679,
-  "payload_fraction": 0.045286,
-  "fuel_volume": 45.187
+  "trip_fuel": 30966.0,
+  "reserve_fuel": 2477.3,
+  "taxi_fuel": 313.94,
+  "fuel_total": 33757.0,
+  "payload_available": 2994.5,
+  "fuel_fraction": 0.53764,
+  "payload_fraction": 0.047692,
+  "fuel_volume": 42.731
  },
  "engine_size": {
-  "capture_area": 1.3397,
-  "core_flow": 123.81,
-  "duct_area": 0.97784
+  "capture_area": 1.1354,
+  "core_flow": 148.6,
+  "duct_area": 0.79772
  },
- "wing_area": 166.26,
+ "wing_area": 156.97,
  "mission": {
   "fuel": {
-   "take-off": 415.41,
-   "climb": 15054.0,
-   "cruise": 15989.0,
-   "descent": 1286.7
+   "take-off": 233.11,
+   "climb": 7616.2,
+   "cruise": 21928.0,
+   "descent": 1189.0
   },
   "dist": {
-   "take-off": 1474.1,
-   "climb": 1326200.0,
-   "cruise": 4494000.0,
-   "descent": 678420.0
+   "take-off": 1444.8,
+   "climb": 450970.0,
+   "cruise": 6326800.0,
+   "descent": 470710.0
   },
   "time": {
-   "take-off": 29.702,
-   "climb": 2156.6,
-   "cruise": 3760.1,
-   "descent": 2019.5
+   "take-off": 29.111,
+   "climb": 983.46,
+   "cruise": 7103.2,
+   "descent": 1858.2
   },
   "cruise": {
    "v_liftoff": 99.261,
-   "ground_roll": 1474.1,
-   "ld": 5.9884,
-   "isp": 1670.6,
-   "throttle": 0.92253,
-   "alt_start": 24376.0,
-   "alt_end": 26809.0,
-   "mass_start": 51033.0,
-   "mass_end": 35043.0,
-   "landing_mass": 33757.0
+   "ground_roll": 1444.8,
+   "ld": 6.6045,
+   "isp": 2111.7,
+   "throttle": 0.64111,
+   "alt_start": 21203.0,
+   "alt_end": 23845.0,
+   "mass_start": 54939.0,
+   "mass_end": 33011.0,
+   "landing_mass": 31822.0
   },
   "min_thrust_over_drag": {
-   "value": 1.1581,
-   "mach": 3.9749
+   "value": 1.7021,
+   "mach": 2.674
   },
   "flags": []
  },
  "transition": {
-  "bypass_opens": 2.5,
-  "bypass_open": 2.9,
-  "core_closing": 3.15,
-  "ramjet_from": 3.4
+  "bypass_opens": null,
+  "bypass_open": null,
+  "core_closing": null,
+  "ramjet_from": null
  },
  "nozzle_range": {
-  "a8_min": 0.21938,
-  "a8_max": 0.58709,
-  "a9_max": 2.1435
+  "a8_min": 0.34892,
+  "a8_max": 0.47961,
+  "a9_max": 1.8167
  },
  "architecture": {
   "facts": {
-   "Tt_cruise": 897.11,
+   "Tt_cruise": 611.8,
    "cit_max": 700.0,
-   "cool_to_limit": 216390.0,
+   "cool_to_limit": -93834.0,
    "core_boost": [
     {
      "mach": 0,
-     "epr": 3.5657
+     "epr": 4.2358
     },
     {
      "mach": 1.0,
-     "epr": 3.7968
+     "epr": 4.549
     },
     {
      "mach": 2.0,
-     "epr": 2.3063
+     "epr": 2.5715
     },
     {
      "mach": 3.0,
-     "epr": 1.4101
+     "epr": 1.4444
     }
    ]
   },
@@ -143,14 +143,14 @@
     "storage": "Ambient tanks, existing airports",
     "sink_per_kg_fuel": 600000.0,
     "sink_per_kg_air": 40560.0,
-    "precool_coverage": 0.18744,
+    "precool_coverage": -0.43225,
     "sink_note": "sensible heat from 320 K to its 560 K stability limit",
     "empty_penalty": 0,
     "drag_penalty": 0,
-    "payload_frac_asked": -0.0020095,
-    "mtow_asked": null,
-    "payload_frac_design": 0.045111,
-    "mtow_design": 66502.0
+    "payload_frac_asked": 0.036333,
+    "mtow_asked": 82570.0,
+    "payload_frac_design": 0.04778,
+    "mtow_design": 62788.0
    },
    {
     "fuel": "Liquid methane",
@@ -159,14 +159,14 @@
     "storage": "Cryogenic, 112 K; LNG supply exists",
     "sink_per_kg_fuel": 2000000.0,
     "sink_per_kg_air": 116400.0,
-    "precool_coverage": 0.53791,
+    "precool_coverage": -1.2405,
     "sink_note": "boil-off plus heating from 112 K to about 700 K",
     "empty_penalty": 0.02,
     "drag_penalty": 0.04,
-    "payload_frac_asked": 0.011373,
-    "mtow_asked": 263780.0,
-    "payload_frac_design": 0.05608,
-    "mtow_design": 53495.0
+    "payload_frac_asked": 0.051337,
+    "mtow_asked": 58438.0,
+    "payload_frac_design": 0.062448,
+    "mtow_design": 48040.0
    },
    {
     "fuel": "Liquid hydrogen",
@@ -175,14 +175,14 @@
     "storage": "Cryogenic, 20 K; no airport supply",
     "sink_per_kg_fuel": 11600000.0,
     "sink_per_kg_air": 338720.0,
-    "precool_coverage": 1.5653,
+    "precool_coverage": -3.6098,
     "sink_note": "boil-off plus heating from 20 K to about 800 K",
     "empty_penalty": 0.08,
     "drag_penalty": 0.2,
-    "payload_frac_asked": 0.1516,
-    "mtow_asked": 19790.0,
-    "payload_frac_design": 0.18059,
-    "mtow_design": 16612.0
+    "payload_frac_asked": 0.20472,
+    "mtow_asked": 14654.0,
+    "payload_frac_design": 0.2123,
+    "mtow_design": 14131.0
    }
   ],
   "options": [
@@ -234,49 +234,68 @@
    "Mechanical simplicity",
    "Airport compatibility"
   ],
-  "choice": "TBCC (turbojet + ramjet)",
+  "variants": [
+   {
+    "name": "Afterburning turbojet, quiet take-off (baseline)",
+    "payload_frac": 0.036333
+   },
+   {
+    "name": "Same, with afterburner at take-off",
+    "payload_frac": 0.026996
+   },
+   {
+    "name": "Turbojet inside a ram duct (the Mach 4 arrangement)",
+    "payload_frac": 0.029636
+   },
+   {
+    "name": "Ram duct and afterburner at take-off",
+    "payload_frac": 0.023905
+   }
+  ],
+  "needs_ram": false,
+  "choice": "Afterburning turbojet, no ram duct",
   "fuel_choice": "JP-7 class kerosene"
  },
  "range_trade": [
   {
    "range_km": 4500.0,
-   "payload_fraction": 0.15128,
-   "mtow": 19831.0
+   "payload_fraction": 0.1913,
+   "mtow": 15682.0
   },
   {
    "range_km": 5000.0,
-   "payload_fraction": 0.12313,
-   "mtow": 24365.0
+   "payload_fraction": 0.16285,
+   "mtow": 18422.0
   },
   {
    "range_km": 5500.0,
-   "payload_fraction": 0.096085,
-   "mtow": 31222.0
+   "payload_fraction": 0.13544,
+   "mtow": 22150.0
   },
   {
    "range_km": 6000.0,
-   "payload_fraction": 0.070094,
-   "mtow": 42800.0
+   "payload_fraction": 0.10904,
+   "mtow": 27512.0
   },
   {
    "range_km": 6500.0,
-   "payload_fraction": 0.045111,
-   "mtow": 66502.0
+   "payload_fraction": 0.083712,
+   "mtow": 35837.0
   },
   {
    "range_km": 6750.0,
-   "payload_fraction": 0.032984,
-   "mtow": 90953.0
+   "payload_fraction": 0.071448,
+   "mtow": 41989.0
   },
   {
    "range_km": 7000.0,
-   "payload_fraction": 0.02109,
-   "mtow": 142250.0
+   "payload_fraction": 0.059512,
+   "mtow": 50410.0
   },
   {
    "range_km": 7250.0,
-   "payload_fraction": 0.0094277,
-   "mtow": 318210.0
+   "payload_fraction": 0.04778,
+   "mtow": 62788.0
   }
  ]
 }

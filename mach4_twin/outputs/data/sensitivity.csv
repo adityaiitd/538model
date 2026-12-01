@@ -1,67 +1,73 @@
 key,label,note,kind,unit,value,unc,unc_is_default,worse_value,worse_closed,worse_mtow_pct,better_value,better_mtow_pct,impact
-drag_factor,Airframe drag level (sets L/D),"Multiplier on the whole drag polar. 1.0 gives cruise L/D 6.0 at Mach 4, about 86% of Kuchemann's 4(M+3)/M",assumed,-,1,0.1,False,1.1,False,,0.9,-49.1553,1000
-struct_frac,Airframe empty-weight fraction,"Structure, systems, furnishings and crew as a fraction of take-off mass. With the engines added the empty fraction comes to about 0.42. Analogues: Concorde 0.43, SR-71 about 0.40",assumed,-,0.31,0.03,False,0.34,True,198.527,0.28,-39.9407,198.527
-q_climb,Dynamic pressure held during supersonic climb,Dynamic pressure held during supersonic climb; arrives at 24 km at Mach 4,assumed,Pa,33000,5000,False,28000,True,55.0983,38000,-9.17665,55.0983
-reserve_frac,Reserve fuel fraction,Reserve fuel as a fraction of trip fuel,assumed,-,0.08,0.03,False,0.11,True,48.7128,0.05,-24.674,48.7128
-nozzle_cv,Nozzle velocity coefficient,Nozzle velocity coefficient,assumed,-,0.98,0.01,False,0.97,True,40.6642,0.99,-21.8895,40.6642
-nacelle_mass_per_area,Inlet and nozzle weight,"Inlet, ram duct, nozzle and nacelle mass per unit capture area",assumed,kg/m2,1200,300,False,1500,True,36.5992,900,-21.1314,36.5992
-core_mass_per_flow,Turbojet core weight,"Turbojet core mass per unit design airflow. The J58 was about 18 (2,700 kg, 148 kg/s)",assumed,kg per kg/s,16,3,False,19,True,32.9125,13,-19.8477,32.9125
-inlet_bleed_max,Inlet bleed flow,"Boundary-layer bleed at Mach 4, fraction of captured air",assumed,-,0.04,0.02,False,0.06,True,30.1476,0.02,-17.7048,30.1476
-ram_eta,Ram-burner efficiency,Ram-burner combustion efficiency,assumed,-,0.93,0.03,False,0.9,True,25.6959,0.96,-16.5308,25.6959
-t4_design,Turbine inlet temperature at the sea-level design point,Turbine inlet temperature at the sea-level design point,assumed,K,1650,82.5,True,1732.5,True,16.7342,1567.5,-4.91969,16.7342
-a9_max_ratio,Largest nozzle exit area / inlet capture area,Largest nozzle exit area / inlet capture area,assumed,-,1.6,0.3,False,1.3,True,16.7326,1.9,-5.31726,16.7326
-n_idle,"Idle shaft speed, fraction of maximum","Idle shaft speed, fraction of maximum",assumed,-,0.6,0.02,True,0.62,True,14.5447,0.58,-6.47092,14.5447
-ld_takeoff,Take-off L/D (engine-out climb),"Lift/drag at take-off safety speed, gear up",assumed,-,5.5,0.7,False,6.2,True,14.4842,4.8,4.66602,14.4842
-nc_max,Maximum corrected shaft speed,Maximum corrected shaft speed,assumed,-,1.02,0.051,True,0.969,True,14.4523,1.071,-0.592096,14.4523
-t7_max,Ram-burner temperature limit,"Largest ram-burner exit temperature (liner life, dissociation not modelled)",assumed,K,2100,100,False,2000,True,13.2305,2200,-6.12628,13.2305
+drag_factor,Airframe drag level (sets L/D),"Multiplier on the whole drag polar. 1.0 gives cruise L/D 6.0 at Mach 4, about 86% of Kuchemann's 4(M+3)/M",assumed,-,1,0.1,False,1.1,False,,0.9,-47.0537,1000
+struct_frac,Airframe empty-weight fraction,"Structure, systems, furnishings and crew as a fraction of take-off mass. With the engines added the empty fraction comes to about 0.42. Analogues: Concorde 0.43, SR-71 about 0.40",assumed,-,0.31,0.03,False,0.34,True,168.731,0.28,-38.5704,168.731
+t3_max,Compressor exit temperature limit (rear-stage and disc material),Compressor exit temperature limit (rear-stage and disc material),assumed,K,950,47.5,True,902.5,True,75.6714,997.5,0,75.6714
+reserve_frac,Reserve fuel fraction,Reserve fuel as a fraction of trip fuel,assumed,-,0.08,0.03,False,0.11,True,44.8459,0.05,-23.6414,44.8459
+core_mass_per_flow,Turbojet core weight,"Turbojet core mass per unit design airflow. The J58 was about 18 (2,700 kg, 148 kg/s)",assumed,kg per kg/s,16,3,False,19,True,42.2865,13,-22.9104,42.2865
+wing_loading,Take-off wing loading,"Take-off wing loading. Analogues: XB-70 420, SR-71 460, Concorde 517",assumed,kg/m2,400,50,False,350,True,38.3395,450,-19.3423,38.3395
+nozzle_cv,Nozzle velocity coefficient,Nozzle velocity coefficient,assumed,-,0.98,0.01,False,0.97,True,32.0986,0.99,-18.2836,32.0986
+comp_pr,"Design compressor pressure ratio, chosen by scanning 8 to 16 at Mach 3","Design compressor pressure ratio, chosen by scanning 8 to 16 at Mach 3. Analogues: J58 8.8, Olympus 15.5",assumed,-,12,2,False,14,True,27.928,10,4.52419,27.928
+inlet_bleed_max,Inlet bleed flow,"Boundary-layer bleed at Mach 4, fraction of captured air",assumed,-,0.04,0.02,False,0.06,True,23.0579,0.02,-14.3308,23.0579
+t4_design,Turbine inlet temperature at the sea-level design point,Turbine inlet temperature at the sea-level design point,assumed,K,1650,82.5,True,1732.5,True,22.5194,1567.5,13.494,22.5194
+n_idle,"Idle shaft speed, fraction of maximum","Idle shaft speed, fraction of maximum",assumed,-,0.6,0.02,True,0.62,True,20.4856,0.58,-7.24227,20.4856
+nc_max,Maximum corrected shaft speed,Maximum corrected shaft speed,assumed,-,1.02,0.051,True,0.969,True,16.3078,1.071,-0.224861,16.3078
+ld_takeoff,Take-off L/D (engine-out climb),"Lift/drag at take-off safety speed, gear up",assumed,-,5.5,0.7,False,4.8,True,11.6862,6.2,1.14791,11.6862
+t4_max,Turbine inlet temperature limit,Turbine inlet temperature limit,assumed,K,1700,50,False,1650,True,11.0933,1750,0,11.0933
 pax_mass,Passenger + bag mass,Per passenger including baggage,assumed,kg,100,10,False,110,True,10,90,-10,10
-k_sup_factor,Supersonic induced drag relative to flat-plate theory sqrt(M^2-1)/4,Supersonic induced drag relative to flat-plate theory sqrt(M^2-1)/4,assumed,-,0.9,0.02,True,0.92,True,9.51625,0.88,-7.95737,9.51625
-td_climb_min,Required climb thrust margin,Minimum thrust/drag in supersonic climb,assumed,-,1.15,0.07,False,1.22,True,9.20333,1.08,-10.255,9.20333
-k_spill,Inlet spillage drag,Additive-drag coefficient for air spilled around the cowl,assumed,-,0.25,0.12,False,0.37,True,8.2268,0.13,-6.77838,8.2268
-inlet_visc_per_mach,Inlet viscous loss (sets pressure recovery),Boundary-layer and bleed loss per Mach above 1. Tuned so recovery sits near MIL-E-5008B,assumed,1/Mach,0.02,0.01,False,0.03,True,8.05019,0.01,-6.82991,8.05019
-fuel_lhv,Fuel heating value,"Lower heating value, JP-7 class kerosene",sourced,J/kg,4.35e+07,400000,False,4.31e+07,True,8.03548,4.39e+07,-7.10834,8.03548
-comp_pr,Design compressor pressure ratio,"Design compressor pressure ratio. Analogue: J58 8.8, YJ93 8.7",assumed,-,8,1,False,7,True,6.73524,9,-3.25258,6.73524
-wing_loading,Take-off wing loading,"Take-off wing loading. Analogues: XB-70 420, SR-71 460, Concorde 517",assumed,kg/m2,400,50,False,350,True,6.39562,450,-12.8863,6.39562
-inlet_pi_diffuser,Subsonic diffuser total-pressure ratio,Subsonic diffuser total-pressure ratio,assumed,-,0.97,0.015,True,0.955,True,5.56117,0.985,-4.72496,5.56117
-ram_pi_cold,Ram-burner pressure loss,Ram-burner cold loss (flame holders),assumed,-,0.96,0.02,False,0.94,True,4.4823,0.98,-3.81367,4.4823
-k_sub,Subsonic induced-drag factor of a slender delta,Subsonic induced-drag factor of a slender delta,assumed,-,0.25,0.025,True,0.275,True,2.80146,0.225,-2.16033,2.80146
-k_dump,"Momentum lost by captured air dumped overboard, fraction of ram drag","Momentum lost by captured air dumped overboard, fraction of ram drag",assumed,-,0.3,0.03,True,0.33,True,2.74774,0.27,-2.46859,2.74774
-idle_throttle,Throttle setting used in descent,Throttle setting used in descent,assumed,-,0.05,0.005,True,0.055,True,2.1581,0.045,-1.81829,2.1581
-inlet_m_terminal,Mach number just ahead of the terminal normal shock,Mach number just ahead of the terminal normal shock,assumed,-,1.3,0.065,True,1.365,True,1.89757,1.235,-0.79622,1.89757
-duct_pi,Bypass (ram) duct total-pressure ratio,Bypass (ram) duct total-pressure ratio,assumed,-,0.98,0.01,True,0.97,True,1.51845,0.99,-1.44752,1.51845
-k_bleed,"Momentum lost by bleed air, fraction of ram drag","Momentum lost by bleed air, fraction of ram drag",assumed,-,0.6,0.02,True,0.62,True,1.12344,0.58,-1.09889,1.12344
-taxi_fuel_frac,"Taxi and take-off allowance, fraction of take-off mass","Taxi and take-off allowance, fraction of take-off mass",assumed,-,0.005,0.0005,True,0.0055,True,1.12079,0.0045,-1.09622,1.12079
-epr_door_closed,Core pressure boost above which the bypass doors stay shut,Core pressure boost above which the bypass doors stay shut,assumed,-,1.8,0.09,True,1.71,True,0.897686,1.89,-0.976739,0.897686
-inlet_mfr_m1,Capture ratio at Mach 1,Capture ratio at Mach 1; rises to 1.0 at Mach 4,assumed,-,0.55,0.02,True,0.57,True,0.64456,0.53,-0.61916,0.64456
-t4_max,Turbine inlet temperature limit,Turbine inlet temperature limit,assumed,K,1700,50,False,1650,True,0.605766,1750,0,0.605766
-ram_m6,Largest Mach number allowed at the ram-burner entry,Largest Mach number allowed at the ram-burner entry; sizes the duct,assumed,-,0.25,0.025,True,0.275,True,0.574478,0.225,-0.519338,0.574478
-epr_door_open,Core pressure boost below which the bypass doors are fully open,Core pressure boost below which the bypass doors are fully open,assumed,-,1.5,0.075,True,1.425,True,0.558884,1.575,-0.47898,0.558884
-burner_eta,Main-burner combustion efficiency,Main-burner combustion efficiency,assumed,-,0.995,0.0025,True,0.9925,True,0.483766,0.9975,-0.476839,0.483766
-oei_gradient,"Engine-out climb gradient for twins, 14 CFR 25.121(b)","Engine-out climb gradient for twins, 14 CFR 25.121(b)",sourced,-,0.024,0.0024,True,0.0216,True,0.446554,0.0264,-0.573668,0.446554
-cit_close_start,Inlet temperature at which the core starts to close off,Inlet temperature at which the core starts to close off,assumed,K,640,32,True,608,True,0.334782,672,-0.222694,0.334782
-mech_eta,Shaft mechanical efficiency,Shaft mechanical efficiency,assumed,-,0.99,0.005,True,0.985,True,0.323861,0.995,-0.303396,0.323861
-cooling_bleed,Compressor air used for turbine cooling,Compressor air used for turbine cooling; does no turbine work,assumed,-,0.08,0.008,True,0.072,True,0.285326,0.088,-0.382414,0.285326
-cit_max,Compressor inlet temperature limit,Compressor inlet temperature limit. J58 published limit is 427 C,sourced,K,700,30,False,670,True,0.278679,730,-0.280801,0.278679
-comp_eta,Compressor efficiency,Design compressor isentropic efficiency,assumed,-,0.85,0.02,False,0.87,True,0.252468,0.83,-0.164175,0.252468
-t3_max,Compressor exit temperature limit (rear-stage and disc material),Compressor exit temperature limit (rear-stage and disc material),assumed,K,950,47.5,True,902.5,True,0.172155,997.5,0,0.172155
-cl_max_to,"Usable lift coefficient at rotation (slender delta, tail-strike limited)","Usable lift coefficient at rotation (slender delta, tail-strike limited)",assumed,-,0.65,0.02,True,0.67,True,0.16986,0.63,-0.173909,0.16986
-turb_eta,Turbine efficiency,Turbine isentropic efficiency,assumed,-,0.89,0.02,False,0.87,True,0.117455,0.91,0,0.117455
+cit_close_start,Inlet temperature at which the core starts to close off,Inlet temperature at which the core starts to close off,assumed,K,640,32,True,608,True,9.34471,672,0,9.34471
+inlet_visc_per_mach,Inlet viscous loss (sets pressure recovery),Boundary-layer and bleed loss per Mach above 1. Tuned so recovery sits near MIL-E-5008B,assumed,1/Mach,0.02,0.01,False,0.03,True,8.7345,0.01,-5.97241,8.7345
+k_sup_factor,Supersonic induced drag relative to flat-plate theory sqrt(M^2-1)/4,Supersonic induced drag relative to flat-plate theory sqrt(M^2-1)/4,assumed,-,0.9,0.02,True,0.92,True,7.98802,0.88,-7.00888,7.98802
+fuel_lhv,Fuel heating value,"Lower heating value, JP-7 class kerosene",sourced,J/kg,4.35e+07,400000,False,4.31e+07,True,7.89622,4.39e+07,-6.7311,7.89622
+a9_max_ratio,Largest nozzle exit area / inlet capture area,Largest nozzle exit area / inlet capture area,assumed,-,1.6,0.3,False,1.3,True,7.64751,1.9,-0.110605,7.64751
+ram_eta,Ram-burner efficiency,Ram-burner combustion efficiency,assumed,-,0.93,0.03,False,0.9,True,7.64586,0.96,-6.30469,7.64586
+q_climb,Dynamic pressure held during supersonic climb,Dynamic pressure held during supersonic climb; arrives at 24 km at Mach 4,assumed,Pa,33000,5000,False,28000,True,6.61763,38000,-6.15547,6.61763
+inlet_pi_diffuser,Subsonic diffuser total-pressure ratio,Subsonic diffuser total-pressure ratio,assumed,-,0.97,0.015,True,0.955,True,5.61529,0.985,-3.38795,5.61529
+turb_eta,Turbine efficiency,Turbine isentropic efficiency,assumed,-,0.89,0.02,False,0.87,True,4.82996,0.91,-2.59604,4.82996
+comp_eta,Compressor efficiency,Design compressor isentropic efficiency,assumed,-,0.85,0.02,False,0.83,True,4.6594,0.87,-2.35073,4.6594
+inlet_m_terminal,Mach number just ahead of the terminal normal shock,Mach number just ahead of the terminal normal shock,assumed,-,1.3,0.065,True,1.365,True,4.43757,1.235,-0.998384,4.43757
+burner_pi,Main-burner total-pressure ratio,Main-burner total-pressure ratio,assumed,-,0.95,0.02,True,0.93,True,4.02399,0.97,-1.31795,4.02399
+ram_pi_cold,Ram-burner pressure loss,Ram-burner cold loss (flame holders),assumed,-,0.96,0.02,False,0.94,True,3.98769,0.98,-1.29842,3.98769
+nacelle_mass_no_bypass,"Inlet, nozzle and nacelle mass per capture area without the outer duct","Inlet, nozzle and nacelle mass per capture area without the outer duct",assumed,kg/m2,800,40,True,840,True,3.1224,760,-2.93887,3.1224
+idle_throttle,Throttle setting used in descent,Throttle setting used in descent,assumed,-,0.05,0.005,True,0.055,True,2.66308,0.045,-2.15133,2.66308
+k_dump,"Momentum lost by captured air dumped overboard, fraction of ram drag","Momentum lost by captured air dumped overboard, fraction of ram drag",assumed,-,0.3,0.03,True,0.33,True,2.20249,0.27,-2.10379,2.20249
+mech_eta,Shaft mechanical efficiency,Shaft mechanical efficiency,assumed,-,0.99,0.005,True,0.985,True,2.05611,0.995,-1.93914,2.05611
+cooling_bleed,Compressor air used for turbine cooling,Compressor air used for turbine cooling; does no turbine work,assumed,-,0.08,0.008,True,0.088,True,1.78501,0.072,0.610339,1.78501
+burner_eta,Main-burner combustion efficiency,Main-burner combustion efficiency,assumed,-,0.995,0.0025,True,0.9925,True,1.4724,0.9975,-1.42297,1.4724
+oei_gradient,"Engine-out climb gradient for twins, 14 CFR 25.121(b)","Engine-out climb gradient for twins, 14 CFR 25.121(b)",sourced,-,0.024,0.0024,True,0.0216,True,1.46143,0.0264,0.168422,1.46143
+k_spill,Inlet spillage drag,Additive-drag coefficient for air spilled around the cowl,assumed,-,0.25,0.12,False,0.37,True,1.3171,0.13,-1.25665,1.3171
+k_bleed,"Momentum lost by bleed air, fraction of ram drag","Momentum lost by bleed air, fraction of ram drag",assumed,-,0.6,0.02,True,0.62,True,1.1007,0.58,-1.07688,1.1007
+taxi_fuel_frac,"Taxi and take-off allowance, fraction of take-off mass","Taxi and take-off allowance, fraction of take-off mass",assumed,-,0.005,0.0005,True,0.0055,True,1.05753,0.0045,-1.03563,1.05753
+t7_max,Ram-burner temperature limit,"Largest ram-burner exit temperature (liner life, dissociation not modelled)",assumed,K,2100,100,False,2200,True,0.834579,2000,-0.657174,0.834579
+k_sub,Subsonic induced-drag factor of a slender delta,Subsonic induced-drag factor of a slender delta,assumed,-,0.25,0.025,True,0.275,True,0.494999,0.225,0,0.494999
+ram_m6,Largest Mach number allowed at the ram-burner entry,Largest Mach number allowed at the ram-burner entry; sizes the duct,assumed,-,0.25,0.025,True,0.275,True,0.40838,0.225,-0.363983,0.40838
+inlet_mfr_m1,Capture ratio at Mach 1,Capture ratio at Mach 1; rises to 1.0 at Mach 4,assumed,-,0.7,0.02,True,0.72,True,0.223996,0.68,-0.221884,0.223996
+cl_max_to,"Usable lift coefficient at rotation (slender delta, tail-strike limited)","Usable lift coefficient at rotation (slender delta, tail-strike limited)",assumed,-,0.65,0.02,True,0.67,True,0.13944,0.63,-0.146676,0.13944
+inlet_mfr_exp,Shape of the capture-ratio curve,Shape of the capture-ratio curve,assumed,-,1.2,0.06,True,1.26,True,0.122436,1.14,-0.12939,0.122436
+cruise_alt_auto,1: cruise band starts where the climb path arrives and extends 3.5 km up (best lift/drag as fuel burns off),1: cruise band starts where the climb path arrives and extends 3.5 km up (best lift/drag as fuel burns off),assumed,-,1,0,True,1,True,0,1,0,0
+nacelle_mass_per_area,Inlet and nozzle weight,"Inlet, ram duct, nozzle and nacelle mass per unit capture area",assumed,kg/m2,1200,300,False,1500,True,0,1500,0,0
 td_transonic_min,Required transonic thrust margin,Minimum thrust/drag through Mach 0.95-1.6,assumed,-,1.25,0.1,False,1.35,True,0,1.35,0,0
+td_climb_min,Required climb thrust margin,Minimum thrust/drag in supersonic climb,assumed,-,1.15,0.07,False,1.22,True,0,1.22,0,0
 td_cruise_min,Minimum thrust/drag at the start of cruise,Minimum thrust/drag at the start of cruise,assumed,-,1.05,0.0525,True,1.1025,True,0,1.1025,0,0
+takeoff_afterburner,1: afterburner lit at take-off,"1: afterburner lit at take-off. 0: dry take-off, needed to have any chance of meeting airport noise limits",assumed,-,0,0,True,0,True,0,0,0,0
+cruise_dry,1: size the core so that cruise needs no afterburner (as Concorde did),1: size the core so that cruise needs no afterburner (as Concorde did). 0: afterburner allowed in cruise,assumed,-,0,0,True,0,True,0,0,0,0
+use_bypass,1: engine has the outer (ram) duct,1: engine has the outer (ram) duct. 0: plain afterburning turbojet,assumed,-,0,0,True,0,True,0,0,0,0
 fuel_stoich,Stoichiometric fuel/air ratio of kerosene,Stoichiometric fuel/air ratio of kerosene,sourced,-,0.0676,0.00676,True,0.07436,True,0,0.07436,0,0
 fuel_density,JP-7 class kerosene at 15 C,JP-7 class kerosene at 15 C,sourced,kg/m3,790,39.5,True,829.5,True,0,829.5,0,0
 fuel_cp,Mean liquid specific heat between tank and injector,Mean liquid specific heat between tank and injector,assumed,J/kg/K,2500,125,True,2625,True,0,2625,0,0
 fuel_t_tank,Bulk fuel temperature in the tanks during cruise,Bulk fuel temperature in the tanks during cruise,assumed,K,320,20,False,340,True,0,340,0,0
 fuel_t_max,"Thermal-stability (coking) limit of JP-7 class fuel, about 290 C","Thermal-stability (coking) limit of JP-7 class fuel, about 290 C",sourced,K,560,28,True,588,True,0,588,0,0
 inlet_m_throat,Mach number at the throat,Mach number at the throat; the gap to the terminal shock is the unstart margin,assumed,-,1.2,0.06,True,1.26,True,0,1.26,0,0
-inlet_mfr_exp,Shape of the capture-ratio curve,Shape of the capture-ratio curve,assumed,-,1.2,0.06,True,1.26,True,0,1.26,0,0
 inlet_m_start,Flight Mach above which the inlet runs with internal supersonic compression,Flight Mach above which the inlet runs with internal supersonic compression,assumed,-,1.8,0.09,True,1.89,True,0,1.89,0,0
 inlet_throat_frac,Largest throat area as a fraction of capture area (low speed),Largest throat area as a fraction of capture area (low speed),assumed,-,0.55,0.02,True,0.57,True,0,0.57,0,0
+inlet_aux_frac,"Extra intake area from auxiliary doors that open below Mach 1, as a fraction of capture area","Extra intake area from auxiliary doors that open below Mach 1, as a fraction of capture area",assumed,-,0.4,0.04,True,0.44,True,0,0.44,0,0
 comp_surge_dw,Flow reduction from the backbone to surge on a speed line,Flow reduction from the backbone to surge on a speed line,assumed,-,0.05,0.005,True,0.055,True,0,0.055,0,0
 comp_line_slope,Speed-line steepness: fractional pressure rise per fractional flow drop,Speed-line steepness: fractional pressure rise per fractional flow drop,assumed,-,2.5,0.125,True,2.625,True,0,2.625,0,0
-burner_pi,Main-burner total-pressure ratio,Main-burner total-pressure ratio,assumed,-,0.95,0.02,True,0.97,True,0,0.97,0,0
+cit_max,Compressor inlet temperature limit,Compressor inlet temperature limit. J58 published limit is 427 C,sourced,K,700,30,False,730,True,0,730,0,0
 blade_t_max,Turbine blade metal temperature limit,Turbine blade metal temperature limit,assumed,K,1250,62.5,True,1312.5,True,0,1312.5,0,0
 blade_cooling_eff,Blade cooling effectiveness,Blade cooling effectiveness,assumed,-,0.6,0.02,True,0.62,True,0,0.62,0,0
+epr_door_closed,Core pressure boost above which the bypass doors stay shut,Core pressure boost above which the bypass doors stay shut,assumed,-,1.8,0.09,True,1.89,True,0,1.89,0,0
+epr_door_open,Core pressure boost below which the bypass doors are fully open,Core pressure boost below which the bypass doors are fully open,assumed,-,1.5,0.075,True,1.575,True,0,1.575,0,0
+duct_pi,Bypass (ram) duct total-pressure ratio,Bypass (ram) duct total-pressure ratio,assumed,-,0.98,0.01,True,0.99,True,0,0.99,0,0
 mixer_loss,"Largest mixing loss, reached when the two streams are equal","Largest mixing loss, reached when the two streams are equal",assumed,-,0.02,0.002,True,0.022,True,0,0.022,0,0
 phi_max,Largest overall equivalence ratio,Largest overall equivalence ratio,assumed,-,0.95,0.02,True,0.97,True,0,0.97,0,0
 nozzle_cd,Throat discharge coefficient,Throat discharge coefficient,assumed,-,0.98,0.01,True,0.99,True,0,0.99,0,0

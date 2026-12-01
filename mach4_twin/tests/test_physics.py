@@ -84,9 +84,9 @@ def test_compressor_and_turbine_are_mirror_images(a):
     T_back, w_back = turb.expand(g, T3, 0.0, 8.0, 1.0)
     assert T_back == pytest.approx(288.15, abs=0.01) and w_back == pytest.approx(w, rel=1e-6)
     assert comp.compress(g, 288.15, 8.0, 0.85)[1] == pytest.approx(w / 0.85)
-    assert comp.backbone(1.0) == pytest.approx((1.0, 8.0))
-    assert comp.surge_margin(1.0, 8.0) > 15.0
-    assert comp.surge_margin(*comp.backbone(0.65)) < comp.surge_margin(1.0, 8.0)   # margin shrinks at low speed
+    assert comp.backbone(1.0) == pytest.approx((1.0, a["comp_pr"]))
+    assert comp.surge_margin(1.0, a["comp_pr"]) > 15.0
+    assert comp.surge_margin(*comp.backbone(0.65)) < comp.surge_margin(1.0, a["comp_pr"])   # margin shrinks at low speed
 
 
 def test_burner_energy_balance_round_trip(a):

@@ -1,4 +1,4 @@
-<title>Mach 4 Engine Twin</title>
+<title>Mach 3 Jet Twin</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: a flight-test notebook. A dark "test cell window" shows the running engine;
@@ -167,6 +167,30 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 .pager button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 18px;cursor:pointer;font-size:16px;min-width:0}
 .pager .next{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650;margin-left:auto}
 .pager button small{display:block;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:14px}
+.viz h4{font:600 14px/1.3 var(--body);margin:0 0 4px}
+.viz svg{display:block;width:100%;height:auto}
+.viz text{font:11px var(--mono);fill:var(--ink2)} .viz text.k{fill:var(--ink);font-weight:600}
+.viz .ink{stroke:var(--ink);fill:none} .viz .body{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.viz .wing{fill:var(--sunk);stroke:var(--ink);stroke-width:1.2} .viz .eng{fill:var(--line);stroke:var(--ink);stroke-width:1}
+.viz .ref{fill:none;stroke:var(--ink2);stroke-width:1.2} .viz .seat{fill:var(--s1)} .viz .acc{fill:var(--accent)} .viz .accs{stroke:var(--accent);fill:none;stroke-width:2}
+.viz .gridl{stroke:var(--line);stroke-width:1} .viz .lim{stroke:var(--ink);stroke-width:2} .viz .land{fill:var(--s2)} .viz .sea{fill:var(--s1)}
+.viz .us{fill:var(--crit)} .viz .ok{fill:var(--good)} .viz .refd{fill:var(--ink2)} .viz .gnd{stroke:var(--ink2);stroke-width:2}
+.viz .f1{fill:#257de0}.viz .f2{fill:#f47230}.viz .f3{fill:#00b894}.viz .f4{fill:#f2a600}.viz .f5{fill:#ee7fac}
+.viz .st-proven{fill:var(--good);stroke:var(--good)} .viz .st-plausible{fill:var(--warn);stroke:var(--warn)} .viz .st-needs{fill:var(--crit);stroke:var(--crit)}
+.vkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)} .vkey i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.srcs{font-size:12.5px;color:var(--ink2);line-height:1.5} .srcs a{color:inherit}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tile{display:grid;gap:8px;align-content:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;font:inherit;color:inherit}
+.tile:hover{border-color:var(--accent)} .tile .q{font:650 17px/1.25 var(--display)} .tile .a{font-size:15.5px;line-height:1.45}
+.tile .go{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.verdict{display:inline-block;justify-self:start;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.verdict.yes{background:var(--good-bg);color:var(--good)} .verdict.close{background:var(--warn-bg);color:var(--warn)} .verdict.no{background:var(--crit-bg);color:var(--crit)}
+.wide{max-width:none}
+details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointer;font:600 14px var(--body);color:var(--accent)}
+.dotgrid td,.dotgrid th{text-align:center;padding:6px 6px} .dotgrid td:first-child,.dotgrid th:first-child{text-align:left}
+.dotgrid .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.gatecard{border-left:4px solid var(--line);padding:2px 0 2px 14px} .gatecard.proven{border-color:var(--good)} .gatecard.plausible{border-color:var(--warn)} .gatecard.needs{border-color:var(--crit)}
 @media (max-width:720px){
   body{font-size:16px}
   .ctl{grid-template-columns:minmax(0,1fr)}
@@ -185,7 +209,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
 <div class="app" id="app" data-depth="plain">
 <header class="bar"><div class="bar-in">
-  <div class="brand">MACH 4 ENGINE TWIN<small>a guided walkthrough</small></div>
+  <div class="brand">MACH 3 JET TWIN<small>a guided walkthrough</small></div>
   <div class="steps" id="steps" role="navigation" aria-label="Chapters"></div>
   <div class="depth" role="group" aria-label="How much detail to show">
     <button type="button" data-depth="plain" aria-pressed="true">Plain words</button>
@@ -211,6 +235,8 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div class="dots-key"><span class="tight"><i></i><i></i><i></i><i></i></span>high pressure <span class="loose" style="margin-left:10px"><i></i><i></i><i></i></span>low pressure</div>
     </div>
   </section>
+
+  <section class="viz" id="viz" aria-label="Picture for this chapter" hidden></section>
 
   <section class="control" id="control" aria-label="Try it">
     <!-- start -->
@@ -252,27 +278,27 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
     <!-- turbine -->
     <div class="ctl" data-for="turbine" hidden>
       <div><label for="c-turbine">Flight speed</label>
-        <div class="row"><input type="range" id="c-turbine" min="0" max="3.3" step="0.05" value="0"><output id="o-turbine"></output></div>
-        <p class="hint">Stops at Mach 3.3, where the core is being closed off.</p></div>
+        <div class="row"><input type="range" id="c-turbine" min="0" max="3" step="0.05" value="0"><output id="o-turbine"></output></div>
+        <p class="hint">Stops at this aircraft's cruise speed.</p></div>
       <div class="big"><span class="big-n" id="n-turbine"></span><span class="big-l">pressure boost the core gives the air passing through it</span></div>
     </div>
     <!-- ram -->
     <div class="ctl" data-for="ram" hidden>
-      <div><label for="c-ram">Flight speed</label>
-        <div class="row"><input type="range" id="c-ram" min="2" max="4" step="0.05" value="2"><output id="o-ram"></output></div>
-        <p class="hint">Watch the doors: the outer path opens first, then the inner path closes.</p></div>
-      <div class="big"><span class="big-n" id="n-ram"></span><span class="big-l">of the air goes through the ram duct</span></div>
+      <div><label for="c-ram">Afterburner level, at cruise speed</label>
+        <div class="row"><input type="range" id="c-ram" min="20" max="40" step="1" value="32"><output id="o-ram"></output></div>
+        <p class="hint">Far left is off. Far right burns nearly all the oxygen that is left.</p></div>
+      <div class="big"><span class="big-n" id="n-ram"></span><span class="big-l" id="l-ram"></span></div>
     </div>
     <!-- nozzle -->
     <div class="ctl" data-for="nozzle" hidden>
-      <div><label for="c-nozzle">Exit size, at Mach 4 cruise</label>
+      <div><label for="c-nozzle">Exit size, at cruise</label>
         <div class="row"><input type="range" id="c-nozzle" min="0" max="45" step="1" value="24"><output id="o-nozzle"></output></div>
         <p class="hint" id="h-nozzle"></p></div>
       <div class="big"><span class="big-n" id="n-nozzle"></span><span class="big-l" id="l-nozzle"></span></div>
     </div>
     <!-- cooling -->
     <div class="ctl" data-for="cooling" hidden>
-      <div><label for="c-cooling">Throttle, at Mach 4</label>
+      <div><label for="c-cooling">Throttle, at cruise speed</label>
         <div class="row"><input type="range" id="c-cooling" min="4" max="40" step="1" value="37"><output id="o-cooling"></output></div>
         <p class="hint">Less throttle means less fuel flowing, so less coolant.</p></div>
       <div class="big"><span class="big-n" id="n-cooling"></span><span class="big-l" id="l-cooling"></span></div>
@@ -294,6 +320,34 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
         <p class="hint" id="h-mission"></p></div>
       <div class="big"><span class="big-n" id="n-mission"></span><span class="big-l" id="l-mission"></span></div>
     </div>
+    <!-- body -->
+    <div class="ctl" data-for="body" hidden>
+      <div><label for="c-body">Number of seats</label>
+        <div class="row"><input type="range" id="c-body" min="0" max="9" step="1" value="0"><output id="o-body"></output></div>
+        <p class="hint" id="h-body"></p></div>
+      <div class="big"><span class="big-n" id="n-body"></span><span class="big-l">take-off mass</span></div>
+    </div>
+    <!-- boom -->
+    <div class="ctl" data-for="boom" hidden>
+      <div><label for="c-boom">Cruise speed</label>
+        <div class="row"><input type="range" id="c-boom" min="0" max="20" step="1" value="20"><output id="o-boom"></output></div>
+        <p class="hint">Slide left, down towards Mach 1, and watch the boom lift off the ground.</p></div>
+      <div class="big"><span class="big-n" id="n-boom"></span><span class="big-l" id="l-boom"></span></div>
+    </div>
+    <!-- cost -->
+    <div class="ctl" data-for="cost" hidden>
+      <div><label for="c-cost">Number of aircraft built</label>
+        <div class="row"><input type="range" id="c-cost" min="0" max="4" step="1" value="2"><output id="o-cost"></output></div>
+        <p class="hint">The cost of developing the aircraft is shared between all the aircraft sold.</p></div>
+      <div class="big"><span class="big-n" id="n-cost"></span><span class="big-l" id="l-cost"></span></div>
+    </div>
+    <!-- plan -->
+    <div class="ctl" data-for="plan" hidden>
+      <div><label for="c-plan">Step through the gates</label>
+        <div class="row"><input type="range" id="c-plan" min="0" max="6" step="1" value="2"><output id="o-plan"></output></div>
+        <p class="hint">A gate is a decision point: a test is passed, or the programme stops.</p></div>
+      <div class="big"><span class="big-n" id="n-plan"></span><span class="big-l" id="l-plan"></span></div>
+    </div>
     <!-- trust -->
     <div class="ctl" data-for="trust" hidden>
       <div><span class="lbl">How the model was checked</span>
@@ -304,35 +358,42 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
   <article id="chapters">
 
+  <!-- ================================================================ GLANCE -->
+  <section class="chapter wide" id="ch-glance" data-nostage data-kicker="At a glance" data-title="Six questions, answered by the model">
+    <div class="lede" style="max-width:760px"><p>This is a first-pass design for a 30-seat passenger aircraft that cruises at three times the speed of sound, and for the engine that powers it. Each tile is a question, the model's answer today, and a link to the chapter that explains it.</p></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="note" style="max-width:760px">Good news and bad news are shown the same size. The chapters start with the engine, part by part, then cover the aircraft, how loud it is, what it costs and the plan. Allow about 40 minutes for all of it, or follow a tile to the part you care about.</p>
+  </section>
+
   <!-- ================================================================ START -->
-  <section class="chapter" id="ch-start" data-kicker="Start here" data-title="An engine that changes shape as it speeds up">
-    <div class="lede"><p>This page walks you through a computer model of a jet engine for a 30-seat aircraft that cruises at four times the speed of sound. Move the slider under the picture and watch the engine turn itself from one kind of engine into another.</p></div>
+  <section class="chapter" id="ch-start" data-kicker="The engine · start here" data-title="A jet engine built for three times the speed of sound" hidden>
+    <div class="lede"><p>The next eleven pages walk you through a computer model of the engine. Move the slider under the picture and watch what happens to the air as the aircraft speeds up.</p></div>
     <div><h3>What you are looking at</h3>
       <p>The picture is the engine sliced in half lengthways, seen from the side. Air comes in on the left and leaves on the right. Each dot is a small parcel of air. Its colour is its temperature, and dots sit closer together where the <span class="term" data-term="pressure">pressure</span> is higher. Pressure is how hard a gas pushes on whatever surrounds it.</p>
-      <p>Speed is given as a <span class="term" data-term="mach">Mach number</span>: Mach 1 is the speed of sound, Mach 4 is four times that. At cruise this aircraft covers about <span class="live" data-v="cruise_speed"></span> every second.</p></div>
+      <p>Speed is given as a <span class="term" data-term="mach">Mach number</span>: Mach 1 is the speed of sound, Mach 3 is three times that. At cruise this aircraft covers about <span class="live" data-v="cruise_speed"></span> every second.</p></div>
     <div><h3>What to watch for</h3>
-      <p><b>Below about Mach <span class="live" data-v="t_open"></span></b> all the air goes through the middle of the engine. This inner part, called the <span class="term" data-term="core">core</span>, is a <span class="term" data-term="turbojet">turbojet</span>: a jet engine with spinning blades, like a smaller version of what hangs under an airliner's wing. For extra push it can light an <span class="term" data-term="afterburner">afterburner</span>, a second burner at the back.</p>
-      <p><b>Between Mach <span class="live" data-v="t_open"></span> and <span class="live" data-v="t_ram"></span></b> doors open and air starts to flow around the outside of the turbojet as well.</p>
-      <p><b>Above Mach <span class="live" data-v="t_ram"></span></b> the turbojet is closed off completely. What remains is a <span class="term" data-term="ramjet">ramjet</span>: a shaped pipe with a fire in it and no moving blades. It only works when the aircraft is already going very fast, which is why the turbojet is needed to get there.</p></div>
-    <aside class="like"><h3>Think of it like</h3><p>A car with two engines: a small one that is good at pulling away from the lights, and a big one that only works on the motorway. This engine carries both and hands over from one to the other in flight.</p></aside>
+      <p><b>The middle of the engine</b> is called the <span class="term" data-term="core">core</span>. It is a <span class="term" data-term="turbojet">turbojet</span>: a jet engine with spinning blades, like a smaller version of what hangs under an airliner's wing. Behind it sits an <span class="term" data-term="afterburner">afterburner</span>, a second burner that is lit for extra push while speeding up.</p>
+      <p><b>As speed rises, watch the colours at the front.</b> The air arrives hotter and hotter, and the squeeze added by the spinning parts gets weaker. By Mach 3 the air intake is doing most of the work.</p>
+      <p><b>That is why this engine stops at Mach 3.</b> A little faster and the air would arrive too hot for the spinning parts. An earlier version of this study aimed for Mach 4 and needed a second kind of engine wrapped around this one: a <span class="term" data-term="ramjet">ramjet</span>, a shaped pipe with a fire in it and no moving blades. At Mach 3 it is not needed, which removes the riskiest part of that design.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A cyclist. From a standstill the legs do all the work. Rolling fast downhill, the hill does most of it and the legs add little. For this engine the spinning parts are the legs and the aircraft's own speed is the hill.</p></aside>
     <div><h3>How this page works</h3>
-      <p>There are nine parts to meet, in the order the air meets them, then a flight from take-off to landing. Each part has one control to play with and one number that responds. On this first page the number is <span class="term" data-term="thrust">thrust</span>, the forward push the engine gives, in <span class="term" data-term="kn">kilonewtons (kN)</span>. One kilonewton is roughly the weight of 100 kilograms. Words with a dotted underline show a definition when you point at them or tap them.</p>
-      <p>At the top you can switch between <b>Plain words</b>, <b>Numbers</b> and <b>Equations</b> at any time. Every number on this page was produced by the model itself. Nothing was typed in by hand.</p>
-      <p>The model is also a <span class="term" data-term="twin">digital twin</span>: a simulation that is kept in step with one particular real engine, so that it can report how that engine is doing. Chapter 9 shows that part.</p></div>
+      <p>There are nine parts to meet, in the order the air meets them, then a flight from take-off to landing. Each part has one control to play with and one number that responds. On this page the number is <span class="term" data-term="thrust">thrust</span>, the forward push the engine gives, in <span class="term" data-term="kn">kilonewtons (kN)</span>. One kilonewton is roughly the weight of 100 kilograms. Words with a dotted underline show a definition when you point at them or tap them.</p>
+      <p>At the top you can switch between <b>Plain words</b>, <b>Numbers</b> and <b>Equations</b> at any time. Every number on this page was produced by the model itself, or is a published figure with its source shown.</p>
+      <p>The model is also a <span class="term" data-term="twin">digital twin</span>: a simulation that is kept in step with one particular real engine, so that it can report how that engine is doing. Part 9 shows that.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="start"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">Thrust is the push from throwing gas out of the back faster than air came in at the front, plus any leftover pressure at the exit.</p>
       <div class="eq">F = ṁ<sub>out</sub>·V<sub>jet</sub> − ṁ<sub>air</sub>·V<sub>flight</sub> + (p<sub>exit</sub> − p<sub>outside</sub>)·A<sub>exit</sub></div>
       <p class="eq-say">How well the engine uses its fuel is measured as <span class="term" data-term="isp">specific impulse</span>: how many seconds one kilogram of fuel can hold up one kilogram of weight.</p>
       <div class="eq">I<sub>sp</sub> = F / (ṁ<sub>fuel</sub>·g)</div></div>
-    <p class="learned"><b>What you just learned</b>This engine is two engines sharing one air intake and one exhaust: a turbojet for low speed and a ramjet for high speed. The hard part is the handover.</p>
+    <p class="learned"><b>What you just learned</b>A turbojet squeezes air, burns fuel in it and throws it out of the back. The faster it flies, the more of the squeezing the air intake does, and at Mach 3 the spinning parts are near their limit.</p>
   </section>
 
   <!-- ================================================================ ATMOSPHERE -->
   <section class="chapter" id="ch-atmosphere" data-part="air" data-kicker="Part 1 of 9 · the air outside" data-title="Atmosphere: what the engine has to breathe" hidden>
     <div class="lede"><p>The engine can only use the air that is outside it. Higher up, the air is thinner and colder, so there is less of it to breathe but also less of it to push the aircraft through.</p></div>
     <div><h3>What the number means</h3><p><span class="term" data-term="density">Density</span> is how much air is packed into each cubic metre. Thin air has low density. The number under the picture compares the density at the height you choose with the density at sea level.</p></div>
-    <aside class="like"><h3>Think of it like</h3><p>Climbing a mountain. At the height of Everest's summit each breath holds <span class="live" data-v="everest"></span> of the air it would at the beach. This aircraft cruises almost three times higher than that, where the air is <span class="live" data-v="cruise_density"></span> as dense as at sea level.</p></aside>
+    <aside class="like"><h3>Think of it like</h3><p>Climbing a mountain. At the height of Everest's summit each breath holds <span class="live" data-v="everest"></span> of the air it would at the beach. This aircraft cruises more than twice as high as that, where the air is <span class="live" data-v="cruise_density"></span> as dense as at sea level.</p></aside>
     <div><h3>Why it matters</h3>
       <p>Thin air is the reason the aircraft must go so fast at height. An engine makes thrust from the air it swallows, and at <span class="live" data-v="cruise_alt"></span> the only way to swallow enough is to run into it at great speed. Thin air is also a help: it is why the aircraft can go this fast without enormous <span class="term" data-term="drag">drag</span>, the force of the air resisting the aircraft's motion.</p>
       <p>Where the slider is now, the outside air is at <span class="live" data-v="atm_T"></span> and its pressure is <span class="live" data-v="atm_p"></span> of sea-level pressure.</p></div>
@@ -346,17 +407,17 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div class="eq">a = √(γ·R·T)</div></div>
     <div class="build"><h3>Build it yourself</h3><p>This function is the whole atmosphere model. Everything else in the project asks it what the air is like.</p>
       <p class="note" style="margin:8px 0 10px">How to read the code on these pages: a function is a named recipe. The line starting <code>def</code> gives its name and, in brackets, what it must be given. <code>return</code> is what it hands back. <code>self.</code> and <code>gas.</code> mean "look this up in this engine part" or "in the gas tables". Lines without a note are bookkeeping.</p><div class="code" data-snippet="atmosphere"></div></div>
-    <p class="learned"><b>What you just learned</b>Air gets thinner quickly with height. At cruise there is so little of it that the engine has to scoop it up at Mach 4 to get enough.</p>
+    <p class="learned"><b>What you just learned</b>Air gets thinner quickly with height. At cruise there is so little of it that the engine has to scoop it up at three times the speed of sound to get enough.</p>
   </section>
 
   <!-- ================================================================ INLET -->
   <section class="chapter" id="ch-inlet" data-part="inlet" data-kicker="Part 2 of 9 · where the air comes in" data-title="Inlet: slowing the air down" hidden>
-    <div class="lede"><p>The inlet catches the air and slows it down before it reaches the rest of the engine. Slowing air down squeezes it, so the inlet is also the engine's first compressor, and at Mach 4 its most powerful one.</p></div>
+    <div class="lede"><p>The inlet catches the air and slows it down before it reaches the rest of the engine. Slowing air down squeezes it, so the inlet is also the engine's first compressor, and at cruise speed its most powerful one.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>Holding your hand out of a car window. You feel the air pile up against your palm. The inlet makes air pile up on purpose, inside a shaped channel, so that the pile-up becomes useful pressure.</p></aside>
     <div><h3>What happens inside</h3>
       <p>Air moving faster than sound cannot slow down smoothly. It slows in sudden steps called <span class="term" data-term="shock">shock waves</span>: thin sheets where speed drops and pressure and temperature jump. They are the bright lines at the nose of the inlet in the picture. Each shock raises the pressure, but by less than a smooth, gentle slowdown would have, and the shortfall can never be won back. A few weak shocks lose less this way than one strong one, so the pointed centre of the inlet is shaped to make several.</p>
       <p>At this speed the inlet delivers air to the <span class="term" data-term="face">engine face</span>, the front of the compressor where the inlet ends, at <span class="live" data-v="in_pr"></span> the outside pressure and at <span class="live" data-v="in_T"></span>. It keeps <span class="live" data-v="in_rec"></span> of the pressure that a perfect inlet would deliver; this fraction is called <span class="term" data-term="recovery">pressure recovery</span>.</p>
-      <p>Notice the temperature. By Mach 4 the air arriving at the compressor is hot enough to make steel glow, before any fuel has been burned. That heat is the reason the turbojet has to be shut away at high speed.</p></div>
+      <p>Notice the temperature. At cruise the air arriving at the compressor is at <span class="live" data-v="in_T3"></span>, hotter than a kitchen oven can go, before any fuel has been burned. That heat is what stops a turbojet from going much faster.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="inlet"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">Bringing moving air to rest turns its speed into heat. The temperature it reaches depends on the Mach number M.</p>
@@ -395,7 +456,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
     <aside class="like"><h3>Think of it like</h3><p>Turning up a gas ring: more gas, hotter flame. The difference is scale. At take-off this burner releases <span class="live" data-v="b_power"></span> of heat in a space you could put your arms around. One megawatt would run about five hundred kettles at once.</p></aside>
     <div><h3>What happens inside</h3>
       <p>The fuel is a kind of kerosene, close to ordinary jet fuel. Only a little is needed: at the setting shown, <span class="live" data-v="b_afr"></span> of air pass through for every kilogram of fuel, and the gas leaves at <span class="live" data-v="b_T4"></span>.</p>
-      <p>That uses only <span class="live" data-v="b_phi"></span> of the oxygen in the air. It has to be that way, because the turbine sits directly behind the burner and cannot survive anything hotter. The unused oxygen stays in the gas. When extra thrust is wanted it is burned further back, in the afterburner. Part 6 calls that same burner the ram burner, because at high speed it also serves the ramjet.</p></div>
+      <p>That uses only <span class="live" data-v="b_phi"></span> of the oxygen in the air. It has to be that way, because the turbine sits directly behind the burner and cannot survive anything hotter. The unused oxygen stays in the gas. When extra thrust is wanted it is burned further back, in the afterburner (part 6).</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="burner"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">Energy in equals energy out. The heat released by the fuel equals the heat gained by the gas.</p>
@@ -412,7 +473,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
     <div><h3>Why the turbojet runs out of puff</h3>
       <p>What matters is how much pressure is left after the turbine has taken its share. Standing still, the gas leaves the turbojet at <span class="live" data-v="t_epr0"></span> the pressure it came in with. That leftover pressure is what makes thrust.</p>
       <p>Now move the slider. As the aircraft speeds up, the inlet delivers hotter air, and hot air is harder to squeeze: the same shaft power buys less pressure. At the speed shown the leftover boost is <span class="live" data-v="t_epr"></span>. By Mach 3 it has shrunk to <span class="live" data-v="t_epr3"></span> and is still falling, while the inlet alone already supplies <span class="live" data-v="in_pr3"></span> the outside pressure.</p>
-      <p>That is the moment to stop using it. The turbine itself is also at its limit by then: the gas entering it is at <span class="live" data-v="t_T4"></span>, against a limit of <span class="live" data-v="t_T4max"></span>.</p></div>
+      <p>That is why Mach 3 is about as fast as an engine with spinning parts can usefully go. The turbine itself is close to its limit by then: the gas entering it is at <span class="live" data-v="t_T4"></span>, against a limit of <span class="live" data-v="t_T4max"></span>.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="turbine"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">The turbine must deliver exactly the work the compressor absorbs. This is the rule that ties the whole turbojet together.</p>
@@ -420,30 +481,29 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <p class="eq-say">The narrowest gap between the turbine's first blades limits how much gas can pass, in proportion to pressure and inversely to the square root of temperature.</p>
       <div class="eq">ṁ<sub>gas</sub> ∝ A · p<sub>in</sub> / √T<sub>in</sub></div></div>
     <div class="build"><h3>Build it yourself</h3><p>The first function is the mirror image of the compressor's. The second is the flow limit. Matching these two against the compressor is what the engine solver does at every flight condition.</p><div class="code" data-snippet="turbine"></div></div>
-    <p class="learned"><b>What you just learned</b>The turbine spends gas energy to drive the compressor. The faster the aircraft flies, the less that bargain is worth, until just above Mach 3 it no longer repays the heat it puts on the compressor and turbine.</p>
+    <p class="learned"><b>What you just learned</b>The turbine spends gas energy to drive the compressor. The faster the aircraft flies, the less that bargain is worth, and just above Mach 3 it no longer repays the heat it puts on the compressor and turbine.</p>
   </section>
 
   <!-- ================================================================ RAM DUCT -->
-  <section class="chapter" id="ch-ram" data-part="ram" data-kicker="Part 6 of 9 · the way around" data-title="Ram duct: the high-speed engine" hidden>
-    <div class="lede"><p>The ram duct is a second path for the air, around the outside of the turbojet. At high speed the inlet alone squeezes the air enough, so the air skips the turbojet and is burned directly in a large burner at the back.</p></div>
-    <aside class="like"><h3>Think of it like</h3><p>A bypass road around a town centre. At quiet times the traffic goes through town. When it is heavy and fast the bypass takes it, and the centre is closed to through traffic.</p></aside>
-    <div><h3>The handover</h3>
-      <p>Two sets of doors do the switching. The outer doors open when the turbojet's pressure boost has fallen low enough that the two streams can be mixed without one blowing back up the other. In this design that starts at Mach <span class="live" data-v="t_open"></span>. The inner doors close as the incoming air approaches <span class="live" data-v="cit"></span>, the hottest the compressor can take. From Mach <span class="live" data-v="t_ram"></span> the turbojet is sealed off.</p>
-      <p>At the speed shown, <span class="live" data-v="r_share"></span> of the air is using the ram duct, and the two sets of doors are <span class="live" data-v="r_doors"></span>.</p>
-      <p>The burner at the back does two jobs. At low speed it is the afterburner: it burns the oxygen the turbojet left over, for extra thrust. At high speed it is the whole engine. In both cases it heats the gas to <span class="live" data-v="r_T7"></span>.</p></div>
+  <section class="chapter" id="ch-ram" data-part="ram" data-kicker="Part 6 of 9 · extra push" data-title="Afterburner: more thrust, at a price" hidden>
+    <div class="lede"><p>The afterburner is a second burner behind the turbine. It burns the oxygen the first burner left over, which gives a lot more thrust for a lot more fuel.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>Sprinting. You can go much faster for a short time, but you could not run a marathon that way.</p></aside>
+    <div><h3>What it buys and what it costs</h3>
+      <p>At cruise speed, with the afterburner at the level shown, the engine gives <span class="live" data-v="r_gain"></span> thrust than with it off, and burns <span class="live" data-v="r_fuel"></span> fuel. Each kilogram of fuel therefore buys <span class="live" data-v="r_isp"></span> thrust. The gas leaves the afterburner at <span class="live" data-v="r_T7"></span>.</p>
+      <p>This design uses it sparingly. It is off at take-off, because an afterburner is far too loud for an airport. It is lit to push through the speed of sound and to climb, and in cruise it runs at about <span class="live" data-v="r_cruise"></span>.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="ram"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
-      <p class="eq-say">The same energy balance as the main burner, starting from gas that may already hold some burned fuel, and capped by the oxygen that is left.</p>
+      <p class="eq-say">The same energy balance as the main burner, starting from gas that already holds some burned fuel, and capped by the oxygen that is left.</p>
       <div class="eq">f<sub>total</sub> ≤ φ<sub>max</sub> · f<sub>stoich</sub></div>
       <p class="eq-say">Heating a moving gas costs pressure. The loss grows with the square of the Mach number in the duct, which is why the duct is made wide and the flow slow.</p>
       <div class="eq">Δp/p ≈ ½·γ·M<sub>duct</sub>² · (T<sub>out</sub>/T<sub>in</sub> − 1)</div></div>
-    <div class="build"><h3>Build it yourself</h3><p>One function serves both jobs. It is told the temperature to aim for and works out the fuel.</p><div class="code" data-snippet="ramburner"></div></div>
-    <p class="learned"><b>What you just learned</b>Above about Mach 3 the best engine is an empty pipe with a fire in it. The ram duct is that pipe, and doors hand the air over to it gradually.</p>
+    <div class="build"><h3>Build it yourself</h3><p>The afterburner is one function. It is told the temperature to aim for and works out the fuel.</p><div class="code" data-snippet="ramburner"></div></div>
+    <p class="learned"><b>What you just learned</b>The afterburner trades fuel for thrust. It is for speeding up, not for cruising, and it cannot be used at take-off.</p>
   </section>
 
   <!-- ================================================================ NOZZLE -->
   <section class="chapter" id="ch-nozzle" data-part="nozzle" data-kicker="Part 7 of 9 · the way out" data-title="Nozzle: turning heat into push" hidden>
-    <div class="lede"><p>The nozzle is the shaped exit pipe. It turns the hot gas's pressure into speed. Thrust comes from throwing the gas out of the back faster than the air came in at the front, and at Mach 4 the air arrives at about <span class="live" data-v="cruise_speed"></span> a second, so the jet has to leave faster still.</p></div>
+    <div class="lede"><p>The nozzle is the shaped exit pipe. It turns the hot gas's pressure into speed. Thrust comes from throwing the gas out of the back faster than the air came in at the front, and at cruise the air arrives at about <span class="live" data-v="cruise_speed"></span> a second, so the jet has to leave faster still.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>A thumb over the end of a garden hose. Narrow the exit and the water leaves faster. Gas behaves the same way until it reaches the speed of sound, which happens at the narrowest point, a neck called the <span class="term" data-term="throat">throat</span>. Past that speed the rule turns around: the gas thins out faster than it speeds up, so it needs more room, and it keeps accelerating only if the pipe widens. That is why a jet nozzle narrows and then widens again.</p></aside>
     <div><h3>Finding the right size</h3>
       <p>Move the slider to change how wide the exit is. Too narrow and the gas leaves still squeezed, wasting pressure that could have become speed. Too wide and the gas over-expands to below the outside pressure, and the outside air pushes back on the nozzle.</p>
@@ -461,12 +521,12 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
   <!-- ================================================================ COOLING -->
   <section class="chapter" id="ch-cooling" data-part="cooling" data-kicker="Part 8 of 9 · staying in one piece" data-title="Cooling: fuel as the heat sink" hidden>
-    <div class="lede"><p>The air outside is cold, but at Mach 4 the aircraft runs into it so hard that the air piling up against the skin is heated, just as in the inlet, to a temperature that weakens most metals. So unwanted heat cannot be passed to the air, and the fuel is used as the coolant instead: it soaks up heat on its way to the burner.</p></div>
+    <div class="lede"><p>The air outside is cold, but at Mach 3 the aircraft runs into it so hard that the air piling up against the skin is heated, just as in the inlet, to a temperature that weakens most metals. So unwanted heat cannot be passed to the air, and the fuel is used as the coolant instead: it soaks up heat on its way to the burner.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>A car radiator, except the coolant is the petrol, and it is burned after one pass. If the engine is only sipping fuel, there is less coolant flowing and it gets hotter.</p></aside>
     <div><h3>The problem in one slider</h3>
       <p>At cruise the aircraft's skin settles at about <span class="live" data-v="k_skin"></span>. Heat leaks into the cabin and the equipment, and it all has to go somewhere. A place to put unwanted heat is called a <span class="term" data-term="heatsink">heat sink</span>, and the fuel is the only large one on board.</p>
       <p>The heat to remove is about <span class="live" data-v="k_q"></span> (a kettle uses about two) for each engine and barely changes with the <span class="term" data-term="throttle">throttle</span>, the engine's power setting from idle to full power. The fuel flow does change. At the setting shown, the fuel reaches the burner at <span class="live" data-v="k_T"></span>. Above <span class="live" data-v="k_lim"></span> this kind of fuel starts to break down and leave deposits that block the fuel lines.</p>
-      <p>Pull the throttle back and you will find the point where the fuel overheats: about <span class="live" data-v="k_thr"></span>. That is exactly the situation at the start of the descent, with the aircraft still fast and hot and the engines turned down. The model flags it. A real design would need to send warm fuel back to the tanks or keep the engines running harder on the way down.</p></div>
+      <p>Pull the throttle back and you will find the point where the fuel overheats: about <span class="live" data-v="k_thr"></span>. That is the situation at the start of the descent, with the aircraft still fast and hot and the engines turned down. <span id="cool-verdict"></span></p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="cooling"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">A skin with no cooling settles near the temperature the air reaches when it is brought to rest against it.</p>
@@ -474,7 +534,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <p class="eq-say">The fuel warms by the heat it absorbs, divided by how much fuel is flowing and how much heat each kilogram holds per degree.</p>
       <div class="eq">T<sub>fuel</sub> = T<sub>tank</sub> + Q / (ṁ<sub>fuel</sub>·c<sub>fuel</sub>)</div></div>
     <div class="build"><h3>Build it yourself</h3><p>The heat bookkeeping is two short functions.</p><div class="code" data-snippet="thermal"></div></div>
-    <p class="learned"><b>What you just learned</b>At Mach 4 the only place to put unwanted heat is the fuel. That works at full power and fails at low power, which makes the descent the difficult case.</p>
+    <p class="learned"><b>What you just learned</b>At high speed the only place to put unwanted heat is the fuel. That works while fuel is flowing fast and gets harder as the engine is turned down.</p>
   </section>
 
   <!-- ================================================================ TWIN -->
@@ -510,9 +570,9 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <p class="note" style="margin-bottom:12px">A full bar means the limit has been reached. One bar is about the inlet: its last shock wave sits inside it, and if the pressure behind that shock rises too far the shock is pushed out of the front and the inlet suddenly stops squeezing.</p>
       <div class="meters" id="meters"></div></div>
     <div><h3>What to notice</h3>
-      <p><b>The climb is expensive.</b> Getting to Mach 4 takes <span class="live" data-v="m_climb_t"></span> and burns <span class="live" data-v="m_climb_f"></span> of all the fuel used on the trip. Cruise lasts <span class="live" data-v="m_cruise_t"></span> and covers most of the distance, yet burns about the same: <span class="live" data-v="m_cruise_f"></span>.</p>
-      <p><b>The handover is visible.</b> Around <span class="live" data-v="m_trans_t"></span> the mode changes to "transition" and then "ramjet", the turbine margin runs out, and thrust comes from the outer path.</p>
-      <p><b>The descent breaks the fuel-temperature limit.</b> This is the cooling problem from part 8 showing up in the flight.</p></div>
+      <p><b>The climb is expensive.</b> Getting to cruise speed takes <span class="live" data-v="m_climb_t"></span> and burns <span class="live" data-v="m_climb_f"></span> of all the fuel used on the trip. Cruise lasts <span class="live" data-v="m_cruise_t"></span>, covers most of the distance and burns <span class="live" data-v="m_cruise_f"></span>.</p>
+      <p><b>The afterburner is visible.</b> Around <span class="live" data-v="m_trans_t"></span> it lights for the push through the speed of sound, and thrust jumps. It is off again for most of the cruise.</p>
+      <p id="m-fuel-note"></p></div>
     <div class="callout"><b>The range asked for did not work.</b> <span id="closure-note"></span></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="mission"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
@@ -520,19 +580,92 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div class="eq">d/dt ( h + V²/2g ) = (F − D)·V / W</div>
       <p class="eq-say">In cruise, thrust equals drag, and the distance flown per kilogram of fuel depends on three things multiplied together: speed, engine efficiency and <span class="term" data-term="ld">lift-to-drag ratio</span>.</p>
       <div class="eq">range = V · I<sub>sp</sub> · (L/D) · ln( W<sub>start</sub> / W<sub>end</sub> )</div></div>
-    <p class="learned"><b>What you just learned</b>Reaching cruise speed costs about as much fuel as the whole cruise, and the hardest moments for the engine are the handover on the way up and the heat on the way down.</p>
+    <p class="learned"><b>What you just learned</b>The climb is short but thirsty, the cruise is long, and the engine is closest to its limits just before it reaches cruise speed.</p>
+  </section>
+
+  <!-- ================================================================ BODY -->
+  <section class="chapter" id="ch-body" data-nostage data-kicker="The aircraft · 1 of 4" data-title="The body and the seats" hidden>
+    <div class="lede"><p>The body has to hold the passengers, the fuel and the wing in a shape slim enough to fly at Mach 3. More seats mean a longer or wider cabin, a bigger wing and more thrust, and at some point a different aircraft.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A minibus, a coach and a double-decker. You can add a few seats to a minibus, but past a certain number you need a different vehicle, even if it keeps the same kind of engine.</p></aside>
+    <div><h3>What the picture shows</h3>
+      <p>The aircraft from above and from the side, with a slice through the cabin, all to scale. The grey outlines are three real aircraft at the same scale. At the setting shown the aircraft is <span class="live" data-v="bd_dims"></span>, with <span class="live" data-v="bd_abreast"></span> seats across.</p>
+      <p><b>What has to change from the 30-seat aircraft:</b> <span class="live" data-v="bd_changes"></span>.</p>
+      <p><b>Bigger is better per seat.</b> Here each seat burns <span class="live" data-v="bd_fuel"></span> of fuel per kilometre, against <span class="live" data-v="bd_fuel30"></span> at 30 seats, because a longer cabin adds seats faster than it adds drag and weight. The <span class="term" data-term="breakeven">break-even</span> ticket, the price at which income just covers cost, moves the same way: <span class="live" data-v="bd_ticket"></span>.</p>
+      <p>The engine from the first chapters is sized for the 30-seat aircraft. Used in threes and fours it carries the family up to <span class="live" data-v="bd_same"></span> seats. The rule behind that number is that the aircraft must still be able to climb if one engine fails.</p></div>
+    <div><h3>Four sizes side by side</h3><div class="scroll"><table id="t-body"></table></div>
+      <details><summary>Show every size and the fuel volume check</summary><div class="scroll"><table id="t-body-all"></table></div></details></div>
+    <p class="srcs" id="s-body"></p>
+    <div class="build"><h3>Build it yourself</h3><p>The start of the function that turns a seat count into a body.</p><div class="code" data-snippet="airframe"></div></div>
+    <p class="learned"><b>What you just learned</b>Thirty seats is the smallest and cheapest aircraft to prove, but not the most efficient one. The same engine can carry a family of larger aircraft; the body and wing cannot.</p>
+  </section>
+
+  <!-- ================================================================ BOOM -->
+  <section class="chapter" id="ch-boom" data-nostage data-kicker="The aircraft · 2 of 4" data-title="Sonic boom and airport noise" hidden>
+    <div class="lede"><p>An aircraft flying faster than sound drags a <span class="term" data-term="boom">sonic boom</span> along the ground beneath it: the thump of its shock waves arriving. Airports add a second problem, the roar of take-off. Both have legal limits, and this design does not yet meet either at full speed.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>The wake of a boat. A slow boat's ripples fade before they reach the bank. A fast boat sends a wave that slaps the shore all along its route.</p></aside>
+    <div><h3>The boom</h3>
+      <p>At the speed shown, <span class="live" data-v="bm_now"></span></p>
+      <p>Over the United States, civil aircraft may not fly faster than sound at all today. In July 2026 the FAA, the US aviation regulator, proposed replacing that ban with a limit on the pressure of the boom at the ground: <span class="live" data-v="bm_limit"></span>. It is a proposal, not yet law, and the limit is so low that in practice it allows only flight slow enough for the boom to bend away before it lands.</p>
+      <p>That happens below about Mach <span class="live" data-v="bm_cut"></span>, because sound travels faster in the warm air near the ground and the boom curves upward. Above that speed the boom always lands. So this aircraft cannot fly at Mach 3 over land under the proposed rule. It would fly at about Mach <span class="live" data-v="bm_quiet"></span> over land and at Mach 3 over the sea.</p></div>
+    <div><h3>What that does to a real route</h3>
+      <div class="chips" id="route-chips" style="margin-bottom:8px"></div>
+      <p><span class="live" data-v="rt_now"></span> Slowing down over land costs time and also fuel, because an aircraft shaped for Mach 3 is inefficient near Mach 1.</p></div>
+    <div><h3>Airport noise</h3>
+      <p>Loudness is measured in <span class="term" data-term="decibel">decibels</span>; ten more sounds about twice as loud. Even with its afterburner off, this engine's exhaust leaves at <span class="live" data-v="nz_v"></span>, and the estimated take-off noise is <span class="live" data-v="nz_over"></span> louder than today's standard for new airliners. No limit has been written yet for a new supersonic aircraft, so today's airliner standard is the yardstick used here.</p>
+      <p>Making the engine bigger or smaller does not fix this. A turbojet's exhaust is fast by nature. It needs either a nozzle that draws in and mixes about <span class="live" data-v="nz_air"></span> extra air at take-off, or a different kind of engine with a slower exhaust. This is the largest open problem in the design.</p></div>
+    <details><summary>Show the numbers and the method</summary><div class="scroll"><table id="t-boom"></table></div><p class="note" id="boom-method" style="margin-top:8px"></p></details>
+    <p class="srcs" id="s-boom"></p>
+    <div class="build"><h3>Build it yourself</h3><p>The boom estimate in one function.</p><div class="code" data-snippet="boom"></div></div>
+    <p class="learned"><b>What you just learned</b>Mach 3 is for oceans. Over land the rules allow only a speed low enough that the boom never lands, and at the airport a plain turbojet is far too loud.</p>
+  </section>
+
+  <!-- ================================================================ COST -->
+  <section class="chapter" id="ch-cost" data-nostage data-kicker="The aircraft · 3 of 4" data-title="What it costs" hidden>
+    <div class="lede"><p>A new aircraft costs billions before the first ticket is sold. Every ticket then has to pay for the fuel, the crew and the upkeep of its flight, and for a share of the aircraft and of that first bill.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A restaurant. The price of a meal covers the food, the staff and the rent, and also a slice of what it cost to fit out the kitchen. Serve few meals and each one carries a bigger slice.</p></aside>
+    <div><h3>What the picture shows</h3>
+      <p>The bar is one ticket, split into what it pays for. The price at which income just covers cost is the break-even price. The thin line above the bar runs from a low estimate to a high one, and the vertical lines are today's business-class fares on three routes.</p>
+      <p>With <span class="live" data-v="ct_q"></span> aircraft built, developing the aircraft and its engine costs about <span class="live" data-v="ct_dev"></span>, each aircraft sells for about <span class="live" data-v="ct_price"></span>, and a one-way ticket has to be about <span class="live" data-v="ct_ticket"></span>. <span class="live" data-v="ct_vs"></span></p>
+      <p>The biggest slice is <span class="live" data-v="ct_big"></span>. Building more aircraft is the strongest lever: it spreads the development bill thinner. A larger aircraft is the second (see the previous chapter).</p>
+      <p>These figures are wide ranges on purpose. Aircraft programmes overrun far more often than they come in under.</p></div>
+    <div><h3>By number built</h3><div class="scroll"><table id="t-cost"></table></div></div>
+    <details><summary>Show the method and what it is anchored to</summary><p class="note" id="cost-method"></p><div class="scroll"><table id="t-cost-anchors"></table></div></details>
+    <p class="srcs" id="s-cost"></p>
+    <div class="build"><h3>Build it yourself</h3><p>The middle of the function that prices one flight.</p><div class="code" data-snippet="cost"></div></div>
+    <p class="learned"><b>What you just learned</b>The ticket price is set less by fuel than by how many aircraft share the development bill. At 30 seats and a few hundred built, break-even sits above business class.</p>
+  </section>
+
+  <!-- ================================================================ PLAN -->
+  <section class="chapter" id="ch-plan" data-nostage data-kicker="The aircraft · 4 of 4" data-title="The plan" hidden>
+    <div class="lede"><p>A plan for a new aircraft is a chain of tests, each of which can stop it. This one says plainly which links others have already done in about this time, and which nobody has.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>Climbing a mountain by camps. You go on to the next camp only if the check at this one passes, and the highest camps are the ones nobody has reached this quickly.</p></aside>
+    <div><h3>The gate you have selected</h3><div class="gatecard" id="gate-card"></div></div>
+    <div><h3>What six and twelve months can deliver</h3>
+      <p><b>In 6 months:</b> <span class="live" data-v="pl_6"></span></p>
+      <p><b>In 12 months:</b> <span class="live" data-v="pl_12"></span></p>
+      <p><b>Not in 12 months:</b> <span class="live" data-v="pl_not"></span> <span class="live" data-v="pl_hist"></span></p></div>
+    <div><h3>Why earlier programmes failed or ran late</h3>
+      <p class="note" style="margin-bottom:8px">A dot means that cause was reported for that programme. The last row is this design.</p>
+      <div class="scroll"><table class="dotgrid" id="t-causes"></table></div></div>
+    <div><h3>Does each cause still apply here?</h3><div id="still"></div></div>
+    <details><summary>Show the case for winning, with the strongest argument against each point</summary><div class="scroll"><table id="t-win"></table></div></details>
+    <details><summary>Show what has changed that could make this faster</summary><div class="scroll"><table id="t-changed"></table></div></details>
+    <p class="srcs" id="s-plan"></p>
+    <div class="build"><h3>Build it yourself</h3><p>The plan is data, not prose. This is one gate as the code stores it.</p><div class="code" data-snippet="plan"></div></div>
+    <p class="learned"><b>What you just learned</b>Twelve months can put an engine on a test stand. A passenger aircraft takes the better part of a decade, and engines, money and rules decide whether it gets there.</p>
   </section>
 
   <!-- ================================================================ TRUST + GLOSSARY -->
   <section class="chapter" id="ch-trust" data-kicker="Before you go" data-title="How far to trust it, and the words used" hidden>
     <div class="lede"><p>This is a first-pass model. It is built to be fast and easy to change, and to be honest about what it leaves out.</p></div>
     <div><h3>Checks against known answers</h3><div class="scroll"><table id="val-table"></table></div>
-      <p class="note" style="margin-top:8px">The J58 powered the SR-71, the fastest jet aircraft to enter service. It is the closest real engine to this design.</p></div>
+      <p class="note" style="margin-top:8px">The J58 powered the SR-71, the fastest jet aircraft to enter service. It is the closest real engine to this design.</p>
+      <div class="scroll" style="margin-top:14px"><table id="air-table"></table></div></div>
     <div><h3>What is simplified</h3>
       <p>The model treats each moment as steady, so it does not capture what happens during the seconds when doors are moving. The compressor's behaviour is described by simple curves with the right shape, where a real programme would use test measurements. The aircraft itself is represented by a handful of numbers for weight and drag. None of this changes how the parts work; it limits how exact the numbers are.</p>
-      <p>The full report, every assumption ranked by how much it matters, and the code are in the project folder next to this page: <code>docs/design_report.md</code>, <code>docs/assumptions.md</code> and the <code>m4/</code> folder. Running <code>python run.py</code> rebuilds everything, including this page.</p></div>
+      <p>The reports, every assumption ranked by how much it matters, and the code are in the project folder next to this page: <code>docs/</code> (engine design, airframe sizing, noise and boom, cost, lessons and roadmap, assumptions) and the <code>m4/</code> folder. Running <code>python run.py</code> rebuilds everything, including this page.</p></div>
     <div><h3>Glossary</h3><dl class="gloss" id="gloss"></dl></div>
-    <p class="learned"><b>What you just learned</b>You can now say what each part of a Mach 4 engine does, why it needs two engines in one, and what a digital twin adds: it turns sensor readings into a diagnosis.</p>
+    <p class="learned"><b>What you just learned</b>You can now say what each part of a Mach 3 engine does, why Mach 3 is about as fast as it can go, what a digital twin adds, and what stands between this design and a ticket.</p>
   </section>
   </article>
 

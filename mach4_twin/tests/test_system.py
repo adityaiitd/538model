@@ -4,7 +4,7 @@ import json
 import pytest
 
 from m4.engine import healthy
-from m4.mission import climb_altitude
+from m4.mission import climb_altitude, cruise_band
 from m4.twin.estimator import ESTIMATED, HealthEstimator, least_squares_snapshot
 from m4.twin.sensors import SENSORS
 from m4.twin.sources import CsvSource, SyntheticSource, write_csv
@@ -42,9 +42,10 @@ def test_mission_history_is_consistent(design, a):
     assert all(b <= a_ + 1e-6 for a_, b in zip(masses, masses[1:]))
     assert h[0]["mass"] - h[-1]["mass"] == pytest.approx(mis.fuel_burn, rel=0.01)
     cruise = [r for r in h if r["phase"] == "cruise"]
-    assert all(r["mode"] == "ramjet" for r in cruise)
+    assert all(r["mode"] in ("turbojet", "afterburning turbojet") for r in cruise)
     assert all(r["thrust_total"] == pytest.approx(r["drag"], rel=2e-3) for r in cruise)
-    assert all(a["cruise_alt_min"] - 1 <= r["alt"] <= a["cruise_alt_max"] + 1 for r in cruise)
+    lo, hi = cruise_band(a)
+    assert all(lo - 1 <= r["alt"] <= hi + 1 for r in cruise)
     assert mis.min_td["value"] >= a["td_climb_min"] - 0.02
 
 
@@ -61,7 +62,7 @@ def _stream(engine, a, key, amount, mach, n=70, seed=5):
 
 
 @pytest.mark.parametrize("key,mach", [("comp_eff", 2.0), ("comp_flow", 2.0), ("turb_eff", 2.0),
-                                      ("inlet_recovery", 4.0), ("ram_eff", 4.0)])
+                                      ("inlet_recovery", 3.0), ("ram_eff", 3.0)])
 def test_twin_finds_the_injected_fault(engine, a, key, mach):
     est = HealthEstimator(engine)
     final = est.run(_stream(engine, a, key, -0.03, mach))[-1]["estimate"]
@@ -116,4 +117,5 @@ def test_walkthrough_checks_pass():
     data = Path(HERE.parent / "outputs" / "data" / "walkthrough_data.json")
     if data.exists():
         d = json.loads(data.read_text())
-        assert len(d["sweep"]["mach"]) == 81 and len(d["twin"]["scenarios"]) == 25
+        assert len(d["sweep"]["mach"]) == 61 and len(d["twin"]["scenarios"]) == 25
+        assert len(d["program"]["glance"]) == 6 and d["program"]["growth"][0]["seats"] == 30

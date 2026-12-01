@@ -75,9 +75,20 @@ def trade(a, range_asked: float, range_design: float) -> dict:
             row[f"mtow_{label}"] = a.payload_kg / pf if pf > 0.005 else None
         fuels.append(row)
 
+    # the same aircraft and range with each engine arrangement this model can represent
+    variants = []
+    for name, ov in (("Afterburning turbojet, quiet take-off (baseline)", {}),
+                     ("Same, with afterburner at take-off", {"takeoff_afterburner": 1}),
+                     ("Turbojet inside a ram duct (the Mach 4 arrangement)", {"use_bypass": 1}),
+                     ("Ram duct and afterburner at take-off", {"use_bypass": 1, "takeoff_afterburner": 1})):
+        variants.append({"name": name, "payload_frac": payload_fraction(a.with_(range_km=range_asked, **ov))})
+
     options = []
     for name, scores in SCORES.items():
         options.append({"name": name, "scores": dict(zip(CRITERIA, scores)), "total": sum(scores),
                         "note": NOTES[name]})
-    return {"facts": facts, "fuels": fuels, "options": options, "criteria": list(CRITERIA),
-            "choice": "TBCC (turbojet + ramjet)", "fuel_choice": "JP-7 class kerosene"}
+    needs_ram = Tt > a["cit_close_start"]
+    return {"facts": facts, "fuels": fuels, "options": options, "criteria": list(CRITERIA), "variants": variants,
+            "needs_ram": needs_ram,
+            "choice": "TBCC (turbojet + ramjet)" if needs_ram else "Afterburning turbojet, no ram duct",
+            "fuel_choice": "JP-7 class kerosene"}

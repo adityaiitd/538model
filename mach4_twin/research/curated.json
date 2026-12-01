@@ -1,0 +1,527 @@
+{
+ "concorde_length_m": {
+  "value": 61.66,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_span_m": {
+  "value": 25.6,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_width_m": {
+  "value": 2.87,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_mtow_kg": {
+  "value": 185070,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_fuel_kg": {
+  "value": 95680,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_empty_kg": {
+  "value": 78700,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_cruise_mach": {
+  "value": 2.02,
+  "unit": "Mach",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_range_km": {
+  "value": 7222.8,
+  "unit": "km",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "concorde_seats": {
+  "value": 100,
+  "unit": "seats",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": "Published range is 92 to 120 seats; 100 was the usual airline layout"
+ },
+ "concorde_payload_kg": {
+  "value": 10000,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": "Derived: 100 passengers at this model's 100 kg each"
+ },
+ "concorde_thrust_kn": {
+  "value": 169.2,
+  "unit": "kN",
+  "url": "https://en.wikipedia.org/wiki/Rolls-Royce/Snecma_Olympus_593",
+  "date": "2026-10-22",
+  "text": "Each engine, with reheat"
+ },
+ "concorde_airflow_kg_s": {
+  "value": 186,
+  "unit": "kg/s",
+  "url": "https://en.wikipedia.org/wiki/Rolls-Royce/Snecma_Olympus_593",
+  "date": "2026-10-22",
+  "text": ""
+ },
+ "concorde_cruise_sfc": {
+  "value": 1.195,
+  "unit": "lb/(lbf h)",
+  "url": "https://en.wikipedia.org/wiki/Rolls-Royce/Snecma_Olympus_593",
+  "date": "2026-10-22",
+  "text": "Marked \"citation needed\" on the source page"
+ },
+ "overture_length_m": {
+  "value": 61,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+  "date": "2026-11-19",
+  "text": ""
+ },
+ "overture_span_m": {
+  "value": 32,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+  "date": "2026-11-19",
+  "text": ""
+ },
+ "overture_mtow_kg": {
+  "value": 188241,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+  "date": "2026-11-19",
+  "text": ""
+ },
+ "overture_seats": {
+  "value": 80,
+  "unit": "seats",
+  "url": "https://boomsupersonic.com/overture",
+  "date": "2026",
+  "text": "Published as 60 to 80"
+ },
+ "overture_mach": {
+  "value": 1.7,
+  "unit": "Mach",
+  "url": "https://boomsupersonic.com/overture",
+  "date": "2026",
+  "text": ""
+ },
+ "overture_range_km": {
+  "value": 7870,
+  "unit": "km",
+  "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+  "date": "2026-11-19",
+  "text": ""
+ },
+ "overture_price_usd": {
+  "value": 200000000.0,
+  "unit": "USD",
+  "url": "https://www.twz.com/36952/boom-rolls-out-its-xb-1-baby-boom-supersonic-demonstrator",
+  "date": "2020-10-07",
+  "text": ""
+ },
+ "overture_dev_cost_company": {
+  "value": 8000000000.0,
+  "unit": "USD",
+  "url": "https://theaircurrent.com/aircraft-development/united-airlines-boom-supersonic-overture/",
+  "date": "2021-06-03",
+  "text": "Boom chief executive's estimate"
+ },
+ "overture_dev_cost_analysts": {
+  "value": 12500000000.0,
+  "unit": "USD",
+  "url": "https://research.contrary.com/report/boom-supersonic",
+  "date": "2025-02-23",
+  "text": "Analysts: over 10 to 15 billion"
+ },
+ "sr71_length_m": {
+  "value": 32.74,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "sr71_span_m": {
+  "value": 16.94,
+  "unit": "m",
+  "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "sr71_mtow_kg": {
+  "value": 78018,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "sr71_fuel_kg": {
+  "value": 36415,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "sr71_cruise_mach": {
+  "value": 3.2,
+  "unit": "Mach",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/495839main_fs-030_sr-71.pdf",
+  "date": "2008",
+  "text": ""
+ },
+ "sr71_range_km": {
+  "value": 5230,
+  "unit": "km",
+  "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "sr71_payload_kg": {
+  "value": 1500,
+  "unit": "kg",
+  "url": "",
+  "date": "",
+  "text": "Assumed: sensor payload was not found in a published source; the result is insensitive to it"
+ },
+ "g700_length_m": {
+  "value": 33.48,
+  "unit": "m",
+  "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/",
+  "date": "2026",
+  "text": ""
+ },
+ "g700_span_m": {
+  "value": 31.39,
+  "unit": "m",
+  "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/",
+  "date": "2026",
+  "text": ""
+ },
+ "g700_width_m": {
+  "value": 2.49,
+  "unit": "m",
+  "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/",
+  "date": "2026",
+  "text": "Cabin width"
+ },
+ "g700_seats": {
+  "value": 19,
+  "unit": "seats",
+  "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/",
+  "date": "2026",
+  "text": ""
+ },
+ "g700_price_usd": {
+  "value": 79900000.0,
+  "unit": "USD",
+  "url": "https://en.wikipedia.org/wiki/Gulfstream_G650/G700/G800",
+  "date": "2026-11-17",
+  "text": "Equipped price, 2023"
+ },
+ "g700_cost_per_hour": {
+  "value": 8260.4,
+  "unit": "USD per flight hour",
+  "url": "https://www.guardianjet.com/jet-aircraft-online-tools/compare-jet-aircraft",
+  "date": "2026",
+  "text": ""
+ },
+ "concorde_boom_pa": {
+  "value": 92.8872,
+  "unit": "Pa",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+  "date": "2003-11",
+  "text": "1.94 psf at Mach 2 and 52,000 ft"
+ },
+ "concorde_boom_mach": {
+  "value": 2.0,
+  "unit": "Mach",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+  "date": "2003-11",
+  "text": ""
+ },
+ "concorde_boom_alt_m": {
+  "value": 15849.6,
+  "unit": "m",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+  "date": "2003-11",
+  "text": ""
+ },
+ "concorde_cruise_mass_kg": {
+  "value": 137230.0,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": "Derived: published take-off mass less half the published fuel"
+ },
+ "concorde_boom_pldb": {
+  "value": 105,
+  "unit": "PLdB",
+  "url": "https://www.nasa.gov/centers-and-facilities/armstrong/sonic-boom-heads-for-a-thump/",
+  "date": "2012-05-08",
+  "text": ""
+ },
+ "sr71_boom_pa": {
+  "value": 43.092000000000006,
+  "unit": "Pa",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+  "date": "2003-11",
+  "text": "0.9 psf at Mach 3 and 80,000 ft"
+ },
+ "sr71_boom_mach": {
+  "value": 3.0,
+  "unit": "Mach",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+  "date": "2003-11",
+  "text": ""
+ },
+ "sr71_boom_alt_m": {
+  "value": 24384.0,
+  "unit": "m",
+  "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+  "date": "2003-11",
+  "text": ""
+ },
+ "sr71_boom_mass_kg": {
+  "value": 59810.5,
+  "unit": "kg",
+  "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "date": "2026-12-01",
+  "text": "Derived: published take-off mass less half the published fuel"
+ },
+ "x59_pldb": {
+  "value": 75,
+  "unit": "PLdB",
+  "url": "https://ntrs.nasa.gov/citations/20220015668",
+  "date": "2022-10-18",
+  "text": "NASA X-59 target, at Mach 1.4 and 55,000 ft"
+ },
+ "boomless_mach": {
+  "value": 1.3,
+  "unit": "Mach",
+  "url": "https://boomsupersonic.com/boomless-cruise",
+  "date": "2026-12-01",
+  "text": "Up to Mach 1.3; typically Mach 1.1 to 1.2, depending on temperature and wind"
+ },
+ "faa_law_today": {
+  "value": "Civil flight above Mach 1 over the United States is prohibited except under a special authorization for test and research",
+  "unit": "",
+  "url": "https://www.ecfr.gov/current/title-14/section-91.817",
+  "date": "2026-11-27",
+  "text": "14 CFR 91.817; law today"
+ },
+ "faa_boom_limit_pa": {
+  "value": 5.2668,
+  "unit": "Pa",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+  "date": "2026-07-02",
+  "text": "Proposed, not final: \"sonic boom overpressure at the surface does not exceed 0.11 pound per square foot\". 91 FR 40470; comments closed 2026-08-17; no final rule found by 2026-12-01"
+ },
+ "faa_nprm": {
+  "value": "FAA proposed on 2 July 2026 to replace the overland ban with a 0.11 psf surface overpressure limit. Not final.",
+  "unit": "",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+  "date": "2026-07-02",
+  "text": ""
+ },
+ "faa_low_boom": {
+  "value": "The proposal \"would not permit low-boom operations\" above 0.11 psf; FAA expects first operations to be Mach cutoff",
+  "unit": "",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+  "date": "2026-07-02",
+  "text": ""
+ },
+ "concorde_noise_lateral_epndb": {
+  "value": 112.0,
+  "unit": "EPNdB",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_36-1H.pdf",
+  "date": "2001-11-15",
+  "text": ""
+ },
+ "concorde_noise_flyover_epndb": {
+  "value": 119.5,
+  "unit": "EPNdB",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_36-1H.pdf",
+  "date": "2001-11-15",
+  "text": ""
+ },
+ "stage3_rule": {
+  "value": "Stage 3 lateral limit: 103 EPNdB at 882,000 lb, less 2.56 per halving of weight, floor 94",
+  "unit": "EPNdB",
+  "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+  "date": "2026-11-27",
+  "text": "14 CFR Part 36 Appendix B, B36.5(c)"
+ },
+ "stage5_rule": {
+  "value": "Stage 5: 17 EPNdB cumulative below Stage 3 across the three points, and at least 1 dB at each",
+  "unit": "EPNdB",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2017-10-04/pdf/2017-21092.pdf",
+  "date": "2017-10-04",
+  "text": ""
+ },
+ "supersonic_noise_rule": {
+  "value": "No Part 36 limit exists for a new supersonic type. FAA would write an aircraft-specific rule. The supersonic noise proposal ordered for December 2026 is not published; the regulatory agenda lists February 2027.",
+  "unit": "",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+  "date": "2026-07-02",
+  "text": ""
+ },
+ "house_bill_noise": {
+  "value": "A bill passed by the House (not law) would hold supersonic aircraft to the latest subsonic take-off and landing limits",
+  "unit": "",
+  "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3410eh/html/BILLS-119hr3410eh.htm",
+  "date": "2026-03-24",
+  "text": ""
+ },
+ "jet_fuel_usd_per_kg": {
+  "value": 1.3301104242616364,
+  "unit": "USD/kg",
+  "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPJK_PF4_RGC_DPG&f=W",
+  "date": "2026-11-25",
+  "text": "Derived from EIA Gulf Coast jet fuel at 4.028 USD per US gallon (week to 2026-11-13) at 0.80 kg per litre"
+ },
+ "cpi_2012": {
+  "value": 229.594,
+  "unit": "index",
+  "url": "https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "cpi_latest": {
+  "value": 337.511,
+  "unit": "index",
+  "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+  "date": "2026-11-10",
+  "text": "October 2026"
+ },
+ "fare_nyc_lon": {
+  "value": 4739,
+  "unit": "USD round trip",
+  "url": "https://www.fondtravels.com/blog/travel-tips/how-much-is-business-class-to-london",
+  "date": "2026-11-06",
+  "text": "Typical business-class fare, New York to London; a travel-site figure, not an airline quote"
+ },
+ "fare_mia_gru": {
+  "value": 3400,
+  "unit": "USD round trip",
+  "url": "https://www.businessclasssignal.com/routes/mia-to-gru",
+  "date": "2026-11",
+  "text": "Miami to Sao Paulo; a site estimate, not live fares"
+ },
+ "fare_sea_tyo": {
+  "value": 3960,
+  "unit": "USD round trip",
+  "url": "https://www.kayak.com/flight-routes/Business-Class-Seattle-Tacoma-Intl-SEA/Tokyo-TYO",
+  "date": "2026-12-01",
+  "text": "Seattle to Tokyo; aggregator average over two weeks"
+ },
+ "concorde_fare": {
+  "value": 12000,
+  "unit": "USD round trip, 2003",
+  "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+  "date": "2026-11-19",
+  "text": "Concorde, New York to London"
+ },
+ "concorde_dev_cost": {
+  "value": "1.5 to 2.1 billion GBP at 1976 prices",
+  "unit": "",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-11-25",
+  "text": ""
+ },
+ "a220_dev_cost": {
+  "value": 7000000000.0,
+  "unit": "USD",
+  "url": "https://en.wikipedia.org/wiki/Airbus_A220",
+  "date": "2026-12-01",
+  "text": "Clean-sheet small airliner"
+ },
+ "a350_dev_cost": {
+  "value": 15000000000.0,
+  "unit": "USD",
+  "url": "https://en.wikipedia.org/wiki/Airbus_A350",
+  "date": "2026-12-01",
+  "text": ""
+ },
+ "gtf_dev_cost": {
+  "value": 10000000000.0,
+  "unit": "USD",
+  "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_PW1000G",
+  "date": "2026-12-01",
+  "text": "Clean-sheet commercial engine"
+ },
+ "aerion_dev_cost": {
+  "value": 4000000000.0,
+  "unit": "USD",
+  "url": "https://aviationweek.com/business-aviation/aerion-as2-5-billion-supersonic-bet",
+  "date": "2020-11-16",
+  "text": "Company figure; insiders said 5 billion"
+ },
+ "hermeus_chimera": {
+  "value": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet",
+  "unit": "",
+  "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379836/",
+  "date": "2022-11-17",
+  "text": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet"
+ },
+ "hermeus_quarterhorse": {
+  "value": "Hermeus built its non-flying Quarterhorse Mk 0 in six months, flew the uncrewed Mk 1 in May 2025, and reached Mach 1.21 with Mk 2.1 in 2026, about eight years after the company was founded",
+  "unit": "",
+  "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+  "date": "2026-05-26",
+  "text": "Hermeus built its non-flying Quarterhorse Mk 0 in six months, flew the uncrewed Mk 1 in May 2025, and reached Mach 1.21 with Mk 2.1 in 2026, about eight years after the company was founded"
+ },
+ "boom_symphony": {
+  "value": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run",
+  "unit": "",
+  "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+  "date": "2026-11-24",
+  "text": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run"
+ },
+ "xb1_timeline": {
+  "value": "Boom's one-third-scale XB-1 first flew 7.4 years after it was unveiled and went supersonic 10.3 years after the company was founded",
+  "unit": "",
+  "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+  "date": "2026-10-30",
+  "text": "Boom's one-third-scale XB-1 first flew 7.4 years after it was unveiled and went supersonic 10.3 years after the company was founded"
+ },
+ "x59_timeline": {
+  "value": "NASA's X-59 flew 7.6 years after its build contract, about four years later than promised",
+  "unit": "",
+  "url": "https://news.lockheedmartin.com/2025-10-28-X-59-Soars-A-New-Era-in-Supersonic-Flight-Begins",
+  "date": "2025-10-28",
+  "text": "NASA's X-59 flew 7.6 years after its build contract, about four years later than promised"
+ },
+ "cert_time": {
+  "value": "From FAA application to type certificate: Gulfstream G500 6.3 years, Bombardier CSeries 6.5 years, HondaJet 9.2 years",
+  "unit": "",
+  "url": "https://gd.com/Articles/2018/07/20/gulfstream-g500-earns-both-type-and-production-certificates-from-faa",
+  "date": "2018-07-20",
+  "text": "From FAA application to type certificate: Gulfstream G500 6.3 years, Bombardier CSeries 6.5 years, HondaJet 9.2 years"
+ },
+ "boom_money": {
+  "value": "Boom has raised over 600 million dollars; developing Overture and its engine is estimated at 6 to 15 billion",
+  "unit": "",
+  "url": "https://research.contrary.com/report/boom-supersonic",
+  "date": "2025-02-23",
+  "text": "Boom has raised over 600 million dollars; developing Overture and its engine is estimated at 6 to 15 billion"
+ }
+}

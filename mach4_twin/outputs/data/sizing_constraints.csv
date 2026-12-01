@@ -1,7 +1,7 @@
 name,mach,alt,drives,required,available,mode,basis,ratio
-"Take-off, one engine failed",0.291695,0,core,268454,268439,afterburning turbojet,thrust/weight 0.412 with all engines,0.999943
-Transonic push,1.25,11000,core,117186,142032,afterburning turbojet,thrust/drag 1.25,1.21202
-"Supersonic climb, turbojet",2.2,16388.6,core,93775.3,118558,afterburning turbojet,thrust/drag 1.15,1.26428
-Mode transition,3.3,21567.1,both,96840.8,129359,transition,thrust/drag 1.15,1.33579
-"Supersonic climb, ramjet",4,24055.4,ram,96117.9,96178.8,ramjet,thrust/drag 1.15,1.00063
-Start of cruise,4,24000,ram,87800.6,97036.4,ramjet,thrust/drag 1.05,1.10519
+"Take-off, one engine failed",0.291695,0,core,253461,253420,turbojet,thrust/weight 0.412 with all engines,0.99984
+Transonic push,1.6,12331.4,core,108592,178226,afterburning turbojet,thrust/drag 1.25,1.64124
+Supersonic climb,2.6,18519,core,93160.3,138380,afterburning turbojet,thrust/drag 1.15,1.48539
+Top of climb,2.8,19464.6,ram,93856.9,139547,afterburning turbojet,thrust/drag 1.15,1.48681
+Start of cruise,3,20345.3,ram,86394.3,141389,afterburning turbojet,thrust/drag 1.05,1.63656
+Inlet can feed the core everywhere,nan,nan,ram,1,1.0184,,air supply / air demand,1.0184

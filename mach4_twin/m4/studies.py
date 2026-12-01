@@ -34,7 +34,7 @@ def climb_sweep(d: Design, step: float = 0.05) -> list:
             o["thrust_dry"], o["isp_dry"] = dry["thrust"], dry["isp"]
         else:
             o["thrust_dry"] = o["isp_dry"] = None
-        mass = d.mtow * (0.98 if M < 1 else 0.95 if M < 2 else 0.92 if M < 3 else 0.89)
+        mass = d.mtow * (0.97 if M < 1 else 0.93 if M < 2 else 0.88)
         o["drag_per_engine"] = d.aircraft.drag(M, alt, mass)[0] / d.a["n_engines"] if M >= 0.3 else None
         rows.append(o)
     return rows
@@ -94,6 +94,11 @@ def cruise_state(d: Design) -> dict:
 def ram_sweep(d: Design, cs: dict) -> list:
     """Throttle from zero to full at Mach 4, mid-cruise altitude."""
     return [d.engine.run(d.a["cruise_mach"], cs["alt"], i / 40) for i in range(41)]
+
+
+def ram_sweep_engine(d: Design, cs: dict) -> list:
+    """Kept for callers that want only the afterburner range (throttle 50% to 100%)."""
+    return ram_sweep(d, cs)[20:]
 
 
 def nozzle_sweep(d: Design, cs: dict) -> list:
@@ -190,8 +195,8 @@ BREAK_IT = (
     ("comp_eff", 2.0, 1.0, "Compressor blades worn or dirty"),
     ("comp_flow", 2.0, 1.0, "Compressor passes less air"),
     ("turb_eff", 2.0, 1.0, "Turbine blades eroded"),
-    ("inlet_recovery", 4.0, None, "Inlet loses pressure"),
-    ("ram_eff", 4.0, None, "Ram burner burns less completely"),
+    ("inlet_recovery", None, None, "Inlet loses pressure"),
+    ("ram_eff", None, None, "Afterburner burns less completely"),
 )
 
 
@@ -199,8 +204,10 @@ def break_it(d: Design, cs: dict, severities=(1, 2, 3, 4, 5), steps: int = 60, o
     """For each component and severity: inject the fault, stream noisy sensors, run the estimator."""
     out = []
     for key, mach, throttle, story in BREAK_IT:
-        alt = climb_altitude(d.a, mach) if throttle else cs["alt"]
-        throttle = throttle or cs["throttle"]
+        at_cruise = mach is None
+        mach = mach or d.a["cruise_mach"]
+        alt = cs["alt"] if at_cruise else climb_altitude(d.a, mach)
+        throttle = throttle or max(cs["throttle"], 0.75)      # afterburner lit, so its health can be seen
         healthy_o = d.engine.run(mach, alt, throttle)
         clean0 = read_model(healthy_o)
         for sev in severities:
@@ -217,7 +224,7 @@ def break_it(d: Design, cs: dict, severities=(1, 2, 3, 4, 5), steps: int = 60, o
                          for r in records] for k in sensors}
             out.append({
                 "component": key, "label": HEALTH_LABELS[key], "story": story, "severity": sev,
-                "mach": mach, "alt": alt, "throttle": throttle, "mode": healthy_o["mode"], "onset": onset,
+                "mach": mach, "alt": alt, "throttle": throttle, "mode": healthy_o["mode"], "onset": onset, "at_cruise": at_cruise,
                 "sensors": sensors, "drift_sigma": drift,
                 "estimate": {p: [100.0 * s["estimate"][p] for s in log] for p in ESTIMATED},
                 "final": {p: 100.0 * log[-1]["estimate"][p] for p in ESTIMATED},

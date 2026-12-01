@@ -26,7 +26,7 @@ class Nozzle:
     def ideal_exit(self, gas, Tt: float, Pt: float, f: float, P_outside: float):
         """Exit temperature and speed if the gas expands exactly to the outside pressure."""
         T_exit = gas.T_isentropic(Tt, P_outside / Pt, f)
-        speed = math.sqrt(2.0 * (gas.h(Tt, f) - gas.h(T_exit, f)))
+        speed = math.sqrt(max(2.0 * (gas.h(Tt, f) - gas.h(T_exit, f)), 0.0))
         return T_exit, speed
 
     def gross_thrust(self, mass_flow: float, speed: float, P_exit: float, P_outside: float,

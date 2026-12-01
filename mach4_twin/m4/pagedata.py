@@ -65,6 +65,44 @@ def snippets() -> dict:
     return out
 
 
+def program(R) -> dict:
+    """Aircraft-level results for the page: body, boom and noise, cost, plan."""
+    from .program import cite, src
+    growth = []
+    for r in R["growth"]:
+        row = {k: r.get(k) for k in ("seats", "closed", "mtow", "wing_area", "takeoff_thrust_each", "baseline_engines_needed",
+                                     "changes", "step", "geometry", "fuel_per_seat_km", "trip_time")}
+        if r["closed"]:
+            c200 = next(x for x in r["cost"]["by_quantity"] if x["quantity"] == 200)
+            row.update(fuel_total=r["masses"]["fuel_total"], ticket=c200["likely"]["flight"]["ticket"], price=c200["likely"]["price"])
+        growth.append(row)
+    compare = []
+    for name, key in (("Concorde", "concorde"), ("Boom Overture", "overture"), ("Gulfstream G700", "g700")):
+        if src(f"{key}_length_m") and src(f"{key}_span_m"):
+            compare.append({"name": name, "length": src(f"{key}_length_m"), "span": src(f"{key}_span_m"),
+                            "seats": src(f"{key}_seats"), "url": cite(f"{key}_length_m")["url"], "date": cite(f"{key}_length_m")["date"],
+                            "swept": key == "g700"})
+    b = R["boom"]
+    keys = ("faa_boom_limit_pa", "faa_law_today", "faa_low_boom", "concorde_boom_pa", "sr71_boom_pa", "concorde_boom_pldb", "x59_pldb",
+            "boomless_mach", "concorde_noise_lateral_epndb", "stage3_rule", "stage5_rule", "supersonic_noise_rule", "house_bill_noise",
+            "jet_fuel_usd_per_kg", "fare_nyc_lon", "fare_mia_gru", "fare_sea_tyo", "concorde_fare", "overture_price_usd",
+            "overture_dev_cost_company", "overture_dev_cost_analysts", "a350_dev_cost", "g700_cost_per_hour", "cpi_latest",
+            "concorde_mtow_kg", "sr71_mtow_kg", "xb1_timeline", "cert_time", "hermeus_chimera", "boom_symphony")
+    return {
+        "glance": R["glance"], "growth": growth, "compare": compare, "mach": R["mach_sweep"],
+        "boom": {"by_mach": b["by_mach"], "cruise": b["cruise"], "cutoff_mach": b["cutoff_mach"], "accuracy_pct": b["accuracy_pct"],
+                 "check": b["calibration"].get("check"), "limit_pa": src("faa_boom_limit_pa"), "concorde_pa": src("concorde_boom_pa"),
+                 "sr71_pa": src("sr71_boom_pa"), "concorde_pldb": src("concorde_boom_pldb"), "x59_pldb": src("x59_pldb")},
+        "noise": {**R["noise"], "concorde_level": src("concorde_noise_lateral_epndb")},
+        "route": R["route"], "cost": R["cost"],
+        "fares": [{"route": n, "one_way": src(k) / 2, "key": k} for k, n in (("fare_nyc_lon", "New York to London"),
+                  ("fare_mia_gru", "Miami to Sao Paulo"), ("fare_sea_tyo", "Seattle to Tokyo")) if src(k)],
+        "plan": R["plan"], "checks": R["aircraft_checks"],
+        "sources": {k: {"url": cite(k).get("url", ""), "date": cite(k).get("date", ""), "text": cite(k).get("text", ""),
+                        "value": cite(k).get("value")} for k in keys},
+    }
+
+
 def build(R) -> dict:
     d, a = R["design"], R["design"].a
     mis = d.mission
@@ -80,7 +118,8 @@ def build(R) -> dict:
             "cruise_alt": cs["alt"], "cruise_throttle": cs["throttle"], "transition": R["transition"],
             "comp_pr": a["comp_pr"], "lhv": a["fuel_lhv"], "fuel_stoich": a["fuel_stoich"],
             "fuel_t_tank": a["fuel_t_tank"], "fuel_limit_throttle": R["fuel_limit_throttle"],
-            "twin_accuracy": R["twin_accuracy"],
+            "twin_accuracy": R["twin_accuracy"], "use_bypass": a["use_bypass"],
+            "takeoff_afterburner": a["takeoff_afterburner"],
         },
         "limits": {k: a[k] for k in ("t4_max", "t3_max", "cit_max", "t7_max", "liner_t_max", "duct_t_max",
                                      "fuel_t_max", "epr_door_closed", "epr_door_open", "blade_t_max")},
@@ -103,4 +142,5 @@ def build(R) -> dict:
                        for r in R["validation"]],
         "constraints": [{k: r[k] for k in ("name", "mach", "required", "available", "ratio")} for r in d.constraints],
         "snippets": snippets(),
+        "program": program(R),
     })

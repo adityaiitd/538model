@@ -1,0 +1,2652 @@
+{
+ "glance": [
+  {
+   "q": "Does it carry 30 or more?",
+   "status": "yes",
+   "chapter": "body",
+   "answer": "Yes: 30 seats at 63 tonnes. The same engine, in threes or fours, serves up to 120 seats."
+  },
+  {
+   "q": "Does the range close?",
+   "chapter": "mission",
+   "status": "close",
+   "answer": "Nearly: 7,250 km of the 7,500 km asked."
+  },
+  {
+   "q": "Is the boom inside the limit?",
+   "status": "no",
+   "chapter": "boom",
+   "answer": "No. At Mach 3 it is about 8 times the FAA's proposed limit. Over land it must fly at about Mach 1.1."
+  },
+  {
+   "q": "Is airport noise inside the limit?",
+   "status": "no",
+   "chapter": "boom",
+   "answer": "No. About 19 dB too loud at take-off, even with the afterburner off. It needs a quiet nozzle or a bypass engine."
+  },
+  {
+   "q": "What does a ticket cost?",
+   "chapter": "cost",
+   "status": "no",
+   "answer": "About $4,834 one way to break even (range $3,749 to $7,603). Business class today is about $2,370."
+  },
+  {
+   "q": "What is finished in 12 months?",
+   "status": "close",
+   "chapter": "plan",
+   "answer": "An engine demonstrator on a test stand and a reviewed aircraft design. Not a passenger aircraft."
+  }
+ ],
+ "growth": [
+  {
+   "seats": 30,
+   "closed": true,
+   "mtow": 62788.0,
+   "wing_area": 156.97,
+   "takeoff_thrust_each": 126710.0,
+   "baseline_engines_needed": 2,
+   "changes": [
+    "none: this is the baseline"
+   ],
+   "step": "baseline",
+   "geometry": {
+    "seats": 30,
+    "abreast": 2,
+    "rows": 15,
+    "cabin_width": 1.72,
+    "diameter": 2.02,
+    "cabin_length": 19.45,
+    "cabin_start": 9.06,
+    "length": 37.6,
+    "fineness": 18.614,
+    "wing_area": 156.97,
+    "span": 17.27,
+    "root_chord": 16.832,
+    "tip_chord": 1.3466,
+    "wing_apex": 12.124,
+    "fin_height": 3.9752,
+    "nacelle_diameter": 1.503,
+    "nacelle_length": 8.2663,
+    "n_engines": 2,
+    "wet_ratio": 1.2465,
+    "fuel_volume_available": 50.234,
+    "fuel_volume_needed": 42.724,
+    "fuel_volume_margin": 0.17578
+   },
+   "fuel_per_seat_km": 0.14235,
+   "trip_time": 9987.5,
+   "fuel_total": 33752.0,
+   "ticket": 4834.2,
+   "price": 302500000.0
+  },
+  {
+   "seats": 40,
+   "closed": true,
+   "mtow": 84044.0,
+   "wing_area": 210.11,
+   "takeoff_thrust_each": 169610.0,
+   "baseline_engines_needed": 3,
+   "changes": [
+    "wider body (3 seats across)",
+    "new, larger wing",
+    "3 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 40,
+    "abreast": 3,
+    "rows": 14,
+    "cabin_width": 2.28,
+    "diameter": 2.58,
+    "cabin_length": 18.78,
+    "cabin_start": 10.74,
+    "length": 41.13,
+    "fineness": 15.942,
+    "wing_area": 210.11,
+    "span": 19.98,
+    "root_chord": 19.474,
+    "tip_chord": 1.5579,
+    "wing_apex": 12.604,
+    "fin_height": 4.7448,
+    "nacelle_diameter": 1.7389,
+    "nacelle_length": 9.5637,
+    "n_engines": 2,
+    "wet_ratio": 1.3011,
+    "fuel_volume_available": 87.081,
+    "fuel_volume_needed": 57.198,
+    "fuel_volume_margin": 0.52246
+   },
+   "fuel_per_seat_km": 0.14293,
+   "trip_time": 9987.1,
+   "fuel_total": 45186.0,
+   "ticket": 4459.3,
+   "price": 373560000.0
+  },
+  {
+   "seats": 50,
+   "closed": true,
+   "mtow": 93617.0,
+   "wing_area": 234.04,
+   "takeoff_thrust_each": 188920.0,
+   "baseline_engines_needed": 3,
+   "changes": [
+    "wider body (3 seats across)",
+    "new, larger wing",
+    "3 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 50,
+    "abreast": 3,
+    "rows": 17,
+    "cabin_width": 2.28,
+    "diameter": 2.58,
+    "cabin_length": 21.99,
+    "cabin_start": 10.74,
+    "length": 44.34,
+    "fineness": 17.186,
+    "wing_area": 234.04,
+    "span": 21.087,
+    "root_chord": 20.553,
+    "tip_chord": 1.6442,
+    "wing_apex": 13.861,
+    "fin_height": 4.922,
+    "nacelle_diameter": 1.8352,
+    "nacelle_length": 10.094,
+    "n_engines": 2,
+    "wet_ratio": 1.2592,
+    "fuel_volume_available": 96.102,
+    "fuel_volume_needed": 63.347,
+    "fuel_volume_margin": 0.51707
+   },
+   "fuel_per_seat_km": 0.12663,
+   "trip_time": 9997.9,
+   "fuel_total": 50044.0,
+   "ticket": 3868.4,
+   "price": 403770000.0
+  },
+  {
+   "seats": 60,
+   "closed": true,
+   "mtow": 104330.0,
+   "wing_area": 260.83,
+   "takeoff_thrust_each": 210550.0,
+   "baseline_engines_needed": 3,
+   "changes": [
+    "wider body (3 seats across)",
+    "new, larger wing",
+    "3 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 60,
+    "abreast": 3,
+    "rows": 20,
+    "cabin_width": 2.28,
+    "diameter": 2.58,
+    "cabin_length": 25.2,
+    "cabin_start": 10.74,
+    "length": 47.55,
+    "fineness": 18.43,
+    "wing_area": 260.83,
+    "span": 22.262,
+    "root_chord": 21.697,
+    "tip_chord": 1.7358,
+    "wing_apex": 15.078,
+    "fin_height": 5.1099,
+    "nacelle_diameter": 1.9374,
+    "nacelle_length": 10.656,
+    "n_engines": 2,
+    "wet_ratio": 1.2116,
+    "fuel_volume_available": 106.39,
+    "fuel_volume_needed": 70.31,
+    "fuel_volume_margin": 0.51322
+   },
+   "fuel_per_seat_km": 0.11712,
+   "trip_time": 10006.0,
+   "fuel_total": 55545.0,
+   "ticket": 3494.6,
+   "price": 437220000.0
+  },
+  {
+   "seats": 70,
+   "closed": true,
+   "mtow": 115850.0,
+   "wing_area": 289.63,
+   "takeoff_thrust_each": 233800.0,
+   "baseline_engines_needed": 3,
+   "changes": [
+    "wider body (3 seats across)",
+    "new, larger wing",
+    "3 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 70,
+    "abreast": 3,
+    "rows": 24,
+    "cabin_width": 2.28,
+    "diameter": 2.58,
+    "cabin_length": 29.38,
+    "cabin_start": 10.74,
+    "length": 51.73,
+    "fineness": 20.05,
+    "wing_area": 289.63,
+    "span": 23.458,
+    "root_chord": 22.864,
+    "tip_chord": 1.8291,
+    "wing_apex": 16.862,
+    "fin_height": 5.3013,
+    "nacelle_diameter": 2.0415,
+    "nacelle_length": 11.228,
+    "n_engines": 2,
+    "wet_ratio": 1.1871,
+    "fuel_volume_available": 118.4,
+    "fuel_volume_needed": 77.846,
+    "fuel_volume_margin": 0.52099
+   },
+   "fuel_per_seat_km": 0.11115,
+   "trip_time": 10011.0,
+   "fuel_total": 61498.0,
+   "ticket": 3244.2,
+   "price": 472730000.0
+  },
+  {
+   "seats": 80,
+   "closed": true,
+   "mtow": 141400.0,
+   "wing_area": 353.5,
+   "takeoff_thrust_each": 285360.0,
+   "baseline_engines_needed": 4,
+   "changes": [
+    "wider body (4 seats across)",
+    "new, larger wing",
+    "4 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 80,
+    "abreast": 4,
+    "rows": 20,
+    "cabin_width": 2.84,
+    "diameter": 3.14,
+    "cabin_length": 25.8,
+    "cabin_start": 12.42,
+    "length": 52.35,
+    "fineness": 16.672,
+    "wing_area": 353.5,
+    "span": 25.916,
+    "root_chord": 25.26,
+    "tip_chord": 2.0208,
+    "wing_apex": 15.749,
+    "fin_height": 6.0306,
+    "nacelle_diameter": 2.2554,
+    "nacelle_length": 12.405,
+    "n_engines": 2,
+    "wet_ratio": 1.1979,
+    "fuel_volume_available": 174.86,
+    "fuel_volume_needed": 95.379,
+    "fuel_volume_margin": 0.83335
+   },
+   "fuel_per_seat_km": 0.11916,
+   "trip_time": 10004.0,
+   "fuel_total": 75349.0,
+   "ticket": 3325.2,
+   "price": 551240000.0
+  },
+  {
+   "seats": 90,
+   "closed": true,
+   "mtow": 151490.0,
+   "wing_area": 378.74,
+   "takeoff_thrust_each": 305720.0,
+   "baseline_engines_needed": 4,
+   "changes": [
+    "wider body (4 seats across)",
+    "new, larger wing",
+    "4 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 90,
+    "abreast": 4,
+    "rows": 23,
+    "cabin_width": 2.84,
+    "diameter": 3.14,
+    "cabin_length": 29.01,
+    "cabin_start": 12.42,
+    "length": 55.56,
+    "fineness": 17.694,
+    "wing_area": 378.74,
+    "span": 26.825,
+    "root_chord": 26.146,
+    "tip_chord": 2.0916,
+    "wing_apex": 17.126,
+    "fin_height": 6.176,
+    "nacelle_diameter": 2.3345,
+    "nacelle_length": 12.84,
+    "n_engines": 2,
+    "wet_ratio": 1.1866,
+    "fuel_volume_available": 187.33,
+    "fuel_volume_needed": 101.9,
+    "fuel_volume_margin": 0.83841
+   },
+   "fuel_per_seat_km": 0.11316,
+   "trip_time": 10009.0,
+   "fuel_total": 80500.0,
+   "ticket": 3127.4,
+   "price": 580860000.0
+  },
+  {
+   "seats": 100,
+   "closed": true,
+   "mtow": 158160.0,
+   "wing_area": 395.39,
+   "takeoff_thrust_each": 319170.0,
+   "baseline_engines_needed": 4,
+   "changes": [
+    "wider body (4 seats across)",
+    "new, larger wing",
+    "4 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 100,
+    "abreast": 4,
+    "rows": 25,
+    "cabin_width": 2.84,
+    "diameter": 3.14,
+    "cabin_length": 31.25,
+    "cabin_start": 12.42,
+    "length": 57.8,
+    "fineness": 18.408,
+    "wing_area": 395.39,
+    "span": 27.409,
+    "root_chord": 26.714,
+    "tip_chord": 2.1371,
+    "wing_apex": 18.117,
+    "fin_height": 6.2694,
+    "nacelle_diameter": 2.3853,
+    "nacelle_length": 13.119,
+    "n_engines": 2,
+    "wet_ratio": 1.1825,
+    "fuel_volume_available": 195.85,
+    "fuel_volume_needed": 105.97,
+    "fuel_volume_margin": 0.84812
+   },
+   "fuel_per_seat_km": 0.10591,
+   "trip_time": 10017.0,
+   "fuel_total": 83720.0,
+   "ticket": 2911.4,
+   "price": 599850000.0
+  },
+  {
+   "seats": 110,
+   "closed": true,
+   "mtow": 171020.0,
+   "wing_area": 427.56,
+   "takeoff_thrust_each": 345140.0,
+   "baseline_engines_needed": 4,
+   "changes": [
+    "wider body (4 seats across)",
+    "new, larger wing",
+    "4 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 110,
+    "abreast": 4,
+    "rows": 28,
+    "cabin_width": 2.84,
+    "diameter": 3.14,
+    "cabin_length": 34.46,
+    "cabin_start": 12.42,
+    "length": 61.01,
+    "fineness": 19.43,
+    "wing_area": 427.56,
+    "span": 28.502,
+    "root_chord": 27.78,
+    "tip_chord": 2.2224,
+    "wing_apex": 19.383,
+    "fin_height": 6.4443,
+    "nacelle_diameter": 2.4804,
+    "nacelle_length": 13.642,
+    "n_engines": 2,
+    "wet_ratio": 1.1542,
+    "fuel_volume_available": 211.65,
+    "fuel_volume_needed": 114.47,
+    "fuel_volume_margin": 0.84901
+   },
+   "fuel_per_seat_km": 0.104,
+   "trip_time": 10019.0,
+   "fuel_total": 90431.0,
+   "ticket": 2820.3,
+   "price": 637330000.0
+  },
+  {
+   "seats": 120,
+   "closed": true,
+   "mtow": 179330.0,
+   "wing_area": 448.32,
+   "takeoff_thrust_each": 361890.0,
+   "baseline_engines_needed": 4,
+   "changes": [
+    "wider body (4 seats across)",
+    "new, larger wing",
+    "4 of the 30-seat engines, or 2 larger ones"
+   ],
+   "step": "new body and wing, same engine",
+   "geometry": {
+    "seats": 120,
+    "abreast": 4,
+    "rows": 30,
+    "cabin_width": 2.84,
+    "diameter": 3.14,
+    "cabin_length": 36.7,
+    "cabin_start": 12.42,
+    "length": 63.25,
+    "fineness": 20.143,
+    "wing_area": 448.32,
+    "span": 29.186,
+    "root_chord": 28.446,
+    "tip_chord": 2.2757,
+    "wing_apex": 20.313,
+    "fin_height": 6.5537,
+    "nacelle_diameter": 2.5399,
+    "nacelle_length": 13.97,
+    "n_engines": 2,
+    "wet_ratio": 1.1412,
+    "fuel_volume_available": 222.27,
+    "fuel_volume_needed": 119.71,
+    "fuel_volume_margin": 0.8567
+   },
+   "fuel_per_seat_km": 0.099698,
+   "trip_time": 10024.0,
+   "fuel_total": 94573.0,
+   "ticket": 2686.2,
+   "price": 660880000.0
+  }
+ ],
+ "compare": [
+  {
+   "name": "Concorde",
+   "length": 61.66,
+   "span": 25.6,
+   "seats": 100,
+   "url": "https://en.wikipedia.org/wiki/Concorde",
+   "date": "2026-11-25",
+   "swept": false
+  },
+  {
+   "name": "Boom Overture",
+   "length": 61,
+   "span": 32,
+   "seats": 80,
+   "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+   "date": "2026-11-19",
+   "swept": false
+  },
+  {
+   "name": "Gulfstream G700",
+   "length": 33.48,
+   "span": 31.39,
+   "seats": 19,
+   "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/",
+   "date": "2026",
+   "swept": true
+  }
+ ],
+ "mach": [
+  {
+   "mach": 2.0,
+   "payload_frac_at_asked_range": -0.0026995,
+   "closed": true,
+   "mtow": 266790.0,
+   "trip_time": 13803.0,
+   "trip_fuel": 142120.0,
+   "fuel_per_seat_km": 0.65345,
+   "cruise_ld": 7.5896,
+   "cruise_isp": 2345.3,
+   "cruise_alt": 18214.0,
+   "cruise_mass": 187890.0,
+   "empty": 108960.0,
+   "fuel_total": 154830.0,
+   "takeoff_thrust": 1076400.0,
+   "wing_area": 666.98,
+   "capture_area": 3.788
+  },
+  {
+   "mach": 2.2,
+   "payload_frac_at_asked_range": 0.011703,
+   "closed": true,
+   "mtow": 121820.0,
+   "trip_time": 12761.0,
+   "trip_fuel": 63389.0,
+   "fuel_per_seat_km": 0.29144,
+   "cruise_ld": 7.3349,
+   "cruise_isp": 2306.7,
+   "cruise_alt": 19214.0,
+   "cruise_mass": 86040.0,
+   "empty": 49748.0,
+   "fuel_total": 69069.0,
+   "takeoff_thrust": 490870.0,
+   "wing_area": 304.54,
+   "capture_area": 1.7339
+  },
+  {
+   "mach": 2.4,
+   "payload_frac_at_asked_range": 0.026221,
+   "closed": true,
+   "mtow": 78422.0,
+   "trip_time": 11857.0,
+   "trip_fuel": 39806.0,
+   "fuel_per_seat_km": 0.18302,
+   "cruise_ld": 7.1154,
+   "cruise_isp": 2281.9,
+   "cruise_alt": 20133.0,
+   "cruise_mass": 55555.0,
+   "empty": 32039.0,
+   "fuel_total": 43383.0,
+   "takeoff_thrust": 316010.0,
+   "wing_area": 196.05,
+   "capture_area": 1.1241
+  },
+  {
+   "mach": 2.6,
+   "payload_frac_at_asked_range": 0.037937,
+   "closed": true,
+   "mtow": 60646.0,
+   "trip_time": 11125.0,
+   "trip_fuel": 30114.0,
+   "fuel_per_seat_km": 0.13845,
+   "cruise_ld": 6.9222,
+   "cruise_isp": 2256.7,
+   "cruise_alt": 20983.0,
+   "cruise_mass": 43039.0,
+   "empty": 24819.0,
+   "fuel_total": 32826.0,
+   "takeoff_thrust": 244380.0,
+   "wing_area": 151.61,
+   "capture_area": 0.89615
+  },
+  {
+   "mach": 2.8,
+   "payload_frac_at_asked_range": 0.037303,
+   "closed": true,
+   "mtow": 61517.0,
+   "trip_time": 10496.0,
+   "trip_fuel": 30438.0,
+   "fuel_per_seat_km": 0.13995,
+   "cruise_ld": 6.7505,
+   "cruise_isp": 2179.0,
+   "cruise_alt": 21778.0,
+   "cruise_mass": 43387.0,
+   "empty": 25337.0,
+   "fuel_total": 33181.0,
+   "takeoff_thrust": 248290.0,
+   "wing_area": 153.79,
+   "capture_area": 1.0046
+  },
+  {
+   "mach": 3.0,
+   "payload_frac_at_asked_range": 0.036333,
+   "closed": true,
+   "mtow": 62788.0,
+   "trip_time": 9987.5,
+   "trip_fuel": 30961.0,
+   "fuel_per_seat_km": 0.14235,
+   "cruise_ld": 6.6046,
+   "cruise_isp": 2111.6,
+   "cruise_alt": 22524.0,
+   "cruise_mass": 43978.0,
+   "empty": 26036.0,
+   "fuel_total": 33752.0,
+   "takeoff_thrust": 253420.0,
+   "wing_area": 156.97,
+   "capture_area": 1.1354
+  }
+ ],
+ "boom": {
+  "by_mach": [
+   {
+    "mach": 1.0,
+    "alt": 12750.0,
+    "reaches_ground": false,
+    "overpressure": 0,
+    "pldb": null,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.1,
+    "alt": 12750.0,
+    "reaches_ground": false,
+    "overpressure": 0,
+    "pldb": null,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.2,
+    "alt": 12750.0,
+    "reaches_ground": true,
+    "overpressure": 56.838,
+    "pldb": 100.73,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.3,
+    "alt": 12750.0,
+    "reaches_ground": true,
+    "overpressure": 62.109,
+    "pldb": 101.5,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.4,
+    "alt": 12750.0,
+    "reaches_ground": true,
+    "overpressure": 65.276,
+    "pldb": 101.94,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.5,
+    "alt": 13260.0,
+    "reaches_ground": true,
+    "overpressure": 65.314,
+    "pldb": 101.94,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.6,
+    "alt": 14081.0,
+    "reaches_ground": true,
+    "overpressure": 63.603,
+    "pldb": 101.71,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.7,
+    "alt": 14853.0,
+    "reaches_ground": true,
+    "overpressure": 61.804,
+    "pldb": 101.46,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.8,
+    "alt": 15581.0,
+    "reaches_ground": true,
+    "overpressure": 60.017,
+    "pldb": 101.21,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 1.9,
+    "alt": 16270.0,
+    "reaches_ground": true,
+    "overpressure": 58.291,
+    "pldb": 100.95,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.0,
+    "alt": 16924.0,
+    "reaches_ground": true,
+    "overpressure": 56.647,
+    "pldb": 100.7,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.1,
+    "alt": 17546.0,
+    "reaches_ground": true,
+    "overpressure": 55.093,
+    "pldb": 100.46,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.2,
+    "alt": 18139.0,
+    "reaches_ground": true,
+    "overpressure": 53.63,
+    "pldb": 100.23,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.3,
+    "alt": 18705.0,
+    "reaches_ground": true,
+    "overpressure": 52.255,
+    "pldb": 100.0,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.4,
+    "alt": 19248.0,
+    "reaches_ground": true,
+    "overpressure": 50.964,
+    "pldb": 99.786,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.5,
+    "alt": 19769.0,
+    "reaches_ground": true,
+    "overpressure": 49.75,
+    "pldb": 99.577,
+    "cutoff_mach": 1.1533
+   },
+   {
+    "mach": 2.6,
+    "alt": 20269.0,
+    "reaches_ground": true,
+    "overpressure": 48.609,
+    "pldb": 99.375,
+    "cutoff_mach": 1.1527
+   },
+   {
+    "mach": 2.7,
+    "alt": 20751.0,
+    "reaches_ground": true,
+    "overpressure": 47.536,
+    "pldb": 99.181,
+    "cutoff_mach": 1.1515
+   },
+   {
+    "mach": 2.8,
+    "alt": 21215.0,
+    "reaches_ground": true,
+    "overpressure": 46.524,
+    "pldb": 98.994,
+    "cutoff_mach": 1.1502
+   },
+   {
+    "mach": 2.9,
+    "alt": 21662.0,
+    "reaches_ground": true,
+    "overpressure": 45.568,
+    "pldb": 98.814,
+    "cutoff_mach": 1.1491
+   },
+   {
+    "mach": 3.0,
+    "alt": 22095.0,
+    "reaches_ground": true,
+    "overpressure": 44.666,
+    "pldb": 98.64,
+    "cutoff_mach": 1.1479
+   }
+  ],
+  "cruise": {
+   "reaches_ground": true,
+   "overpressure": 44.026,
+   "pldb": 98.515,
+   "cutoff_mach": 1.1468
+  },
+  "cutoff_mach": 1.1533,
+  "accuracy_pct": 30,
+  "check": {
+   "name": "SR-71",
+   "model": 50.082,
+   "published": 43.092,
+   "error_pct": 16.222
+  },
+  "limit_pa": 5.2668,
+  "concorde_pa": 92.887,
+  "sr71_pa": 43.092,
+  "concorde_pldb": 105,
+  "x59_pldb": 75
+ },
+ "noise": {
+  "jet_speed": 946.5,
+  "thrust_total": 282880.0,
+  "stage3_lateral": 96.159,
+  "stage5_guide": 90.492,
+  "afterburner": false,
+  "ok": true,
+  "level": 109.25,
+  "over_stage3": 13.086,
+  "over_stage5": 18.753,
+  "concorde_jet_speed": 909.68,
+  "jet_speed_needed": 460.86,
+  "extra_air_needed": 1.0538,
+  "level_with_afterburner": 116.63,
+  "accuracy_db": 5,
+  "concorde_level": 112.0
+ },
+ "route": {
+  "route": "Chicago to London",
+  "distance": 6350000.0,
+  "quiet_mach": 1.1,
+  "cases": {
+   "fast everywhere": {
+    "time": 8166.9,
+    "fuel": 29549.0,
+    "segments": [
+     {
+      "kind": "land",
+      "where": "United States and Canada",
+      "from_km": 0,
+      "to_km": 2300.0,
+      "mach": 3.0
+     },
+     {
+      "kind": "sea",
+      "where": "North Atlantic",
+      "from_km": 2300.0,
+      "to_km": 5600.0,
+      "mach": 3.0
+     },
+     {
+      "kind": "land",
+      "where": "Ireland and Britain",
+      "from_km": 5600.0,
+      "to_km": 6350.0,
+      "mach": 3.0
+     }
+    ]
+   },
+   "quiet over land": {
+    "time": 14122.0,
+    "fuel": 36287.0,
+    "segments": [
+     {
+      "kind": "land",
+      "where": "United States and Canada",
+      "from_km": 0,
+      "to_km": 2300.0,
+      "mach": 1.1
+     },
+     {
+      "kind": "sea",
+      "where": "North Atlantic",
+      "from_km": 2300.0,
+      "to_km": 5600.0,
+      "mach": 3.0
+     },
+     {
+      "kind": "land",
+      "where": "Ireland and Britain",
+      "from_km": 5600.0,
+      "to_km": 6350.0,
+      "mach": 1.1
+     }
+    ]
+   },
+   "subsonic over land": {
+    "time": 15755.0,
+    "fuel": 33320.0,
+    "segments": [
+     {
+      "kind": "land",
+      "where": "United States and Canada",
+      "from_km": 0,
+      "to_km": 2300.0,
+      "mach": 0.92
+     },
+     {
+      "kind": "sea",
+      "where": "North Atlantic",
+      "from_km": 2300.0,
+      "to_km": 5600.0,
+      "mach": 3.0
+     },
+     {
+      "kind": "land",
+      "where": "Ireland and Britain",
+      "from_km": 5600.0,
+      "to_km": 6350.0,
+      "mach": 0.92
+     }
+    ]
+   }
+  },
+  "airliner_time": 26811.0,
+  "fuel_available": 30966.0,
+  "note": "Land and sea distances are an approximate split of the great-circle route (assumed)."
+ },
+ "cost": {
+  "seats": 30,
+  "block_hours": 3.1743,
+  "range_km": 7250.0,
+  "load_factor": 0.75,
+  "by_quantity": [
+   {
+    "quantity": 50,
+    "parts": {
+     "airframe_development": 11136000000.0,
+     "tooling": 2599500000.0,
+     "engine_development": 3000000000.0,
+     "engineering_hours": 35986000.0,
+     "manufacturing_hours_per_aircraft": 533460.0,
+     "engines_per_aircraft": 29158000.0,
+     "inflation_factor": 1.47
+    },
+    "low": {
+     "development": 11802000000.0,
+     "unit_production": 194490000.0,
+     "price": 495100000.0,
+     "flight": {
+      "fuel": 32945.0,
+      "maintenance": 7904.0,
+      "crew": 5677.0,
+      "aircraft": 50291.0,
+      "other": 15882.0,
+      "total": 112700.0,
+      "ticket": 5008.9,
+      "per_seat_km": 0.69088,
+      "flights_per_year": 1102.6,
+      "per_flight_hour": 35504.0
+     }
+    },
+    "likely": {
+     "development": 16736000000.0,
+     "unit_production": 228810000.0,
+     "price": 648050000.0,
+     "flight": {
+      "fuel": 41182.0,
+      "maintenance": 10539.0,
+      "crew": 5677.0,
+      "aircraft": 76799.0,
+      "other": 19620.0,
+      "total": 153820.0,
+      "ticket": 6836.2,
+      "per_seat_km": 0.94293,
+      "flights_per_year": 945.09,
+      "per_flight_hour": 48457.0
+     }
+    },
+    "high": {
+     "development": 30724000000.0,
+     "unit_production": 308890000.0,
+     "price": 1061900000.0,
+     "flight": {
+      "fuel": 53536.0,
+      "maintenance": 15808.0,
+      "crew": 5677.0,
+      "aircraft": 171600.0,
+      "other": 30862.0,
+      "total": 277480.0,
+      "ticket": 12333.0,
+      "per_seat_km": 1.7011,
+      "flights_per_year": 693.07,
+      "per_flight_hour": 87416.0
+     }
+    }
+   },
+   {
+    "quantity": 100,
+    "parts": {
+     "airframe_development": 12082000000.0,
+     "tooling": 3119300000.0,
+     "engine_development": 3000000000.0,
+     "engineering_hours": 40291000.0,
+     "manufacturing_hours_per_aircraft": 415940.0,
+     "engines_per_aircraft": 29158000.0,
+     "inflation_factor": 1.47
+    },
+    "low": {
+     "development": 12901000000.0,
+     "unit_production": 163660000.0,
+     "price": 336570000.0,
+     "flight": {
+      "fuel": 32945.0,
+      "maintenance": 7904.0,
+      "crew": 5677.0,
+      "aircraft": 34188.0,
+      "other": 14271.0,
+      "total": 94986.0,
+      "ticket": 4221.6,
+      "per_seat_km": 0.58229,
+      "flights_per_year": 1102.6,
+      "per_flight_hour": 29923.0
+     }
+    },
+    "likely": {
+     "development": 18202000000.0,
+     "unit_production": 192540000.0,
+     "price": 430740000.0,
+     "flight": {
+      "fuel": 41182.0,
+      "maintenance": 10539.0,
+      "crew": 5677.0,
+      "aircraft": 51046.0,
+      "other": 17044.0,
+      "total": 125490.0,
+      "ticket": 5577.2,
+      "per_seat_km": 0.76927,
+      "flights_per_year": 945.09,
+      "per_flight_hour": 39532.0
+     }
+    },
+    "high": {
+     "development": 33363000000.0,
+     "unit_production": 259930000.0,
+     "price": 682590000.0,
+     "flight": {
+      "fuel": 53536.0,
+      "maintenance": 15808.0,
+      "crew": 5677.0,
+      "aircraft": 110310.0,
+      "other": 24733.0,
+      "total": 210060.0,
+      "ticket": 9336.0,
+      "per_seat_km": 1.2877,
+      "flights_per_year": 693.07,
+      "per_flight_hour": 66176.0
+     }
+    }
+   },
+   {
+    "quantity": 200,
+    "parts": {
+     "airframe_development": 13141000000.0,
+     "tooling": 3743000000.0,
+     "engine_development": 3000000000.0,
+     "engineering_hours": 45110000.0,
+     "manufacturing_hours_per_aircraft": 324310.0,
+     "engines_per_aircraft": 29158000.0,
+     "inflation_factor": 1.47
+    },
+    "low": {
+     "development": 14163000000.0,
+     "unit_production": 139070000.0,
+     "price": 241380000.0,
+     "flight": {
+      "fuel": 32945.0,
+      "maintenance": 7904.0,
+      "crew": 5677.0,
+      "aircraft": 24518.0,
+      "other": 13304.0,
+      "total": 84349.0,
+      "ticket": 3748.9,
+      "per_seat_km": 0.51708,
+      "flights_per_year": 1102.6,
+      "per_flight_hour": 26573.0
+     }
+    },
+    "likely": {
+     "development": 19884000000.0,
+     "unit_production": 163620000.0,
+     "price": 302500000.0,
+     "flight": {
+      "fuel": 41182.0,
+      "maintenance": 10539.0,
+      "crew": 5677.0,
+      "aircraft": 35848.0,
+      "other": 15525.0,
+      "total": 108770.0,
+      "ticket": 4834.2,
+      "per_seat_km": 0.66679,
+      "flights_per_year": 945.09,
+      "per_flight_hour": 34266.0
+     }
+    },
+    "high": {
+     "development": 36392000000.0,
+     "unit_production": 220880000.0,
+     "price": 463270000.0,
+     "flight": {
+      "fuel": 53536.0,
+      "maintenance": 15808.0,
+      "crew": 5677.0,
+      "aircraft": 74865.0,
+      "other": 21189.0,
+      "total": 171070.0,
+      "ticket": 7603.3,
+      "per_seat_km": 1.0487,
+      "flights_per_year": 693.07,
+      "per_flight_hour": 53894.0
+     }
+    }
+   },
+   {
+    "quantity": 300,
+    "parts": {
+     "airframe_development": 13819000000.0,
+     "tooling": 4164300000.0,
+     "engine_development": 3000000000.0,
+     "engineering_hours": 48192000.0,
+     "manufacturing_hours_per_aircraft": 280380.0,
+     "engines_per_aircraft": 29158000.0,
+     "inflation_factor": 1.47
+    },
+    "low": {
+     "development": 14987000000.0,
+     "unit_production": 127050000.0,
+     "price": 203560000.0,
+     "flight": {
+      "fuel": 32945.0,
+      "maintenance": 7904.0,
+      "crew": 5677.0,
+      "aircraft": 20678.0,
+      "other": 12920.0,
+      "total": 80124.0,
+      "ticket": 3561.1,
+      "per_seat_km": 0.49118,
+      "flights_per_year": 1102.6,
+      "per_flight_hour": 25242.0
+     }
+    },
+    "likely": {
+     "development": 20983000000.0,
+     "unit_production": 149480000.0,
+     "price": 252330000.0,
+     "flight": {
+      "fuel": 41182.0,
+      "maintenance": 10539.0,
+      "crew": 5677.0,
+      "aircraft": 29903.0,
+      "other": 14930.0,
+      "total": 102230.0,
+      "ticket": 4543.6,
+      "per_seat_km": 0.6267,
+      "flights_per_year": 945.09,
+      "per_flight_hour": 32206.0
+     }
+    },
+    "high": {
+     "development": 38369000000.0,
+     "unit_production": 201790000.0,
+     "price": 379140000.0,
+     "flight": {
+      "fuel": 53536.0,
+      "maintenance": 15808.0,
+      "crew": 5677.0,
+      "aircraft": 61270.0,
+      "other": 19829.0,
+      "total": 156120.0,
+      "ticket": 6938.7,
+      "per_seat_km": 0.95706,
+      "flights_per_year": 693.07,
+      "per_flight_hour": 49183.0
+     }
+    }
+   },
+   {
+    "quantity": 500,
+    "parts": {
+     "airframe_development": 14738000000.0,
+     "tooling": 4763000000.0,
+     "engine_development": 3000000000.0,
+     "engineering_hours": 52377000.0,
+     "manufacturing_hours_per_aircraft": 233400.0,
+     "engines_per_aircraft": 29158000.0,
+     "inflation_factor": 1.47
+    },
+    "low": {
+     "development": 16126000000.0,
+     "unit_production": 113980000.0,
+     "price": 168170000.0,
+     "flight": {
+      "fuel": 32945.0,
+      "maintenance": 7904.0,
+      "crew": 5677.0,
+      "aircraft": 17082.0,
+      "other": 12561.0,
+      "total": 76169.0,
+      "ticket": 3385.3,
+      "per_seat_km": 0.46694,
+      "flights_per_year": 1102.6,
+      "per_flight_hour": 23996.0
+     }
+    },
+    "likely": {
+     "development": 22501000000.0,
+     "unit_production": 134090000.0,
+     "price": 205960000.0,
+     "flight": {
+      "fuel": 41182.0,
+      "maintenance": 10539.0,
+      "crew": 5677.0,
+      "aircraft": 24408.0,
+      "other": 14381.0,
+      "total": 96186.0,
+      "ticket": 4274.9,
+      "per_seat_km": 0.58964,
+      "flights_per_year": 945.09,
+      "per_flight_hour": 30301.0
+     }
+    },
+    "high": {
+     "development": 41103000000.0,
+     "unit_production": 181030000.0,
+     "price": 302720000.0,
+     "flight": {
+      "fuel": 53536.0,
+      "maintenance": 15808.0,
+      "crew": 5677.0,
+      "aircraft": 48919.0,
+      "other": 18594.0,
+      "total": 142530.0,
+      "ticket": 6334.9,
+      "per_seat_km": 0.87377,
+      "flights_per_year": 693.07,
+      "per_flight_hour": 44903.0
+     }
+    }
+   }
+  ],
+  "fuel_price": 1.3301,
+  "inflation": 1.47
+ },
+ "fares": [
+  {
+   "route": "New York to London",
+   "one_way": 2369.5,
+   "key": "fare_nyc_lon"
+  },
+  {
+   "route": "Miami to Sao Paulo",
+   "one_way": 1700.0,
+   "key": "fare_mia_gru"
+  },
+  {
+   "route": "Seattle to Tokyo",
+   "one_way": 1980.0,
+   "key": "fare_sea_tyo"
+  }
+ ],
+ "plan": {
+  "gates": [
+   {
+    "id": "G1",
+    "month": 3,
+    "name": "Requirements and digital twin frozen",
+    "deliver": "Mission, seat count and cruise speed fixed. This model extended to a bypass engine and checked against Concorde and SR-71.",
+    "status": "proven",
+    "evidence": "This project: the present model was built and validated in days.",
+    "kill": "The twin cannot reproduce Concorde's and the SR-71's published fuel fractions within 10%.",
+    "url": "",
+    "date": ""
+   },
+   {
+    "id": "G2",
+    "month": 6,
+    "name": "Concept review",
+    "deliver": "Aircraft and engine concept on paper: outer shape, engine cycle, weights, boom and noise predictions, cost and a route network that works with a quiet overland leg.",
+    "status": "proven",
+    "evidence": "Standard conceptual-design phase; small teams routinely finish it in months.",
+    "kill": "No route network closes commercially with subsonic or Mach 1.1 flight over land.",
+    "url": "",
+    "date": ""
+   },
+   {
+    "id": "G3",
+    "month": 12,
+    "name": "Engine demonstrator on a test stand",
+    "deliver": "An existing turbojet core with this design's inlet, afterburner and quiet nozzle at reduced scale, run on the ground. Preliminary design review of the aircraft.",
+    "status": "plausible",
+    "evidence_key": "hermeus_chimera",
+    "kill": "The quiet nozzle misses its jet-noise target by more than 5 dB, or the inlet will not start reliably.",
+    "evidence": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet",
+    "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379836/",
+    "date": "2022-11-17"
+   },
+   {
+    "id": "G4",
+    "month": 24,
+    "name": "Subscale flight demonstrator",
+    "deliver": "An uncrewed aircraft flying the inlet, engine and nozzle supersonically, with boom measurements on the ground.",
+    "status": "plausible",
+    "evidence_key": "hermeus_quarterhorse",
+    "kill": "Measured boom or fuel burn is more than 15% worse than the twin predicts.",
+    "evidence": "Hermeus built its non-flying Quarterhorse Mk 0 in six months, flew the uncrewed Mk 1 in May 2025, and reached Mach 1.21 with Mk 2.1 in 2026, about eight years after the company was founded",
+    "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+    "date": "2026-05-26"
+   },
+   {
+    "id": "G5",
+    "month": 48,
+    "name": "Full-scale engine certified for flight test; prototype rolls out",
+    "deliver": "A new Mach 3 civil engine at full size, and the first passenger-size airframe.",
+    "status": "needs a breakthrough",
+    "evidence_key": "boom_symphony",
+    "kill": "Engine fuel consumption misses by more than 5%, which the range cannot absorb.",
+    "evidence": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run",
+    "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+    "date": "2026-11-24"
+   },
+   {
+    "id": "G6",
+    "month": 66,
+    "name": "First flight of the passenger aircraft",
+    "deliver": "Prototype in the air; flight-test campaign begins.",
+    "status": "needs a breakthrough",
+    "evidence_key": "xb1_timeline",
+    "kill": "Empty weight comes in more than 5% over, which the design cannot absorb at this range.",
+    "evidence": "Boom's one-third-scale XB-1 first flew 7.4 years after it was unveiled and went supersonic 10.3 years after the company was founded",
+    "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+    "date": "2026-10-30"
+   },
+   {
+    "id": "G7",
+    "month": 108,
+    "name": "Type certificate and first passengers",
+    "deliver": "FAA certification, including noise rules that do not exist yet, then entry into service.",
+    "status": "needs a breakthrough",
+    "evidence_key": "cert_time",
+    "kill": "The final noise rules require a different engine, or overland rules stay at the proposed limit and no route network works.",
+    "evidence": "From FAA application to type certificate: Gulfstream G500 6.3 years, Bombardier CSeries 6.5 years, HondaJet 9.2 years",
+    "url": "https://gd.com/Articles/2018/07/20/gulfstream-g500-earns-both-type-and-production-certificates-from-faa",
+    "date": "2018-07-20"
+   }
+  ],
+  "what_changed": [
+   {
+    "what": "Design and simulation software",
+    "saves": "Months of concept and preliminary design; fewer wind-tunnel entries.",
+    "evidence": "This project: a validated engine, mission and twin model in days.",
+    "real": "proven",
+    "does_not_fix": "Hardware still has to be built and tested; simulation does not certify anything.",
+    "url": "",
+    "date": ""
+   },
+   {
+    "what": "Additive manufacturing of engine and structural parts",
+    "saves": "Tooling lead time on demonstrators.",
+    "evidence_key": "hermeus_chimera",
+    "real": "plausible",
+    "does_not_fix": "Production-rate manufacturing and certified material properties.",
+    "evidence": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet",
+    "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379836/",
+    "date": "2022-11-17"
+   },
+   {
+    "what": "Existing engine cores for demonstrators",
+    "saves": "Years on the first running engine.",
+    "evidence_key": "hermeus_chimera",
+    "real": "proven",
+    "does_not_fix": "No existing core is a certifiable Mach 3 civil engine. The production engine is still new.",
+    "evidence": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet",
+    "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379836/",
+    "date": "2022-11-17"
+   },
+   {
+    "what": "The FAA's proposal to lift the overland ban",
+    "saves": "Opens US overland routes to Mach-cutoff flight.",
+    "evidence_key": "faa_nprm",
+    "real": "plausible",
+    "does_not_fix": "It is not final, it allows only about Mach 1.1 to 1.3 over land, and airport noise rules for new supersonic types are unwritten.",
+    "evidence": "FAA proposed on 2 July 2026 to replace the overland ban with a 0.11 psf surface overpressure limit. Not final.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+    "date": "2026-07-02"
+   },
+   {
+    "what": "Private capital for hard-tech aviation",
+    "saves": "Nothing on the calendar by itself.",
+    "evidence_key": "boom_money",
+    "real": "plausible",
+    "does_not_fix": "The sums raised so far are a small fraction of what an airliner programme has cost.",
+    "evidence": "Boom has raised over 600 million dollars; developing Overture and its engine is estimated at 6 to 15 billion",
+    "url": "https://research.contrary.com/report/boom-supersonic",
+    "date": "2025-02-23"
+   }
+  ],
+  "still_applies": {
+   "physics": [
+    "yes",
+    "A Mach 3 boom is far above the proposed overland limit, and the dry turbojet is far too loud at take-off. Both need a design answer, not a waiver."
+   ],
+   "engine supply": [
+    "yes",
+    "No certifiable Mach 3 civil engine exists. This is the item that ended Aerion and reset Boom."
+   ],
+   "money": [
+    "yes",
+    "The cost model puts development in the tens of billions of dollars; no supersonic start-up has raised a tenth of that."
+   ],
+   "regulation": [
+    "partly",
+    "Better than at any time since 1973, but the overland rule is only proposed and the airport-noise rule is unwritten."
+   ],
+   "market": [
+    "unknown",
+    "The break-even ticket is well above business class on the routes checked. Demand at that price is unproven."
+   ],
+   "execution": [
+    "ours to control",
+    "The only cause a team fully owns: scope discipline and testing early."
+   ]
+  },
+  "why_we_win": [
+   {
+    "cause": "engine supply",
+    "claim": "Design the aircraft around an engine we can demonstrate in 12 months on an existing core, instead of waiting for a supplier.",
+    "counter": "A demonstrator on a borrowed core is not a certifiable engine. Boom reached the same point and still has no flight engine.",
+    "settles": "A full-size core run meeting fuel-consumption and noise targets by month 48."
+   },
+   {
+    "cause": "physics",
+    "claim": "Accept Mach-cutoff speed over land and Mach 3 over water, so the boom rule is met by operation, not by an unproven low-boom shape.",
+    "counter": "Slow overland legs erase much of the time saving on routes that start inland, and the fast design is inefficient at Mach 1.1.",
+    "settles": "A route-by-route time and cost table against today's flights (the route study in this report is the first row)."
+   },
+   {
+    "cause": "money",
+    "claim": "Stage the spend behind test results: each gate is funded only when the previous kill test passes.",
+    "counter": "The last two gates still cost billions, and staged programmes take longer, which is itself what kills them.",
+    "settles": "Signed launch orders with deposits before the full-scale engine is committed."
+   },
+   {
+    "cause": "regulation",
+    "claim": "Certify to rules as they are written, and keep the aircraft compliant with the stricter of the proposed limits.",
+    "counter": "The airport-noise rule for new supersonic aircraft does not exist; designing to a guess can mean redesigning the engine.",
+    "settles": "A published FAA noise standard, or an agreed special condition, before the engine design freezes."
+   },
+   {
+    "cause": "market",
+    "claim": "Start at 30 seats, where the aircraft is smallest and cheapest to prove, and grow.",
+    "counter": "Thirty seats spreads the development cost over few tickets; the cost model shows the ticket price falling with size and numbers built.",
+    "settles": "The cost per seat at 30, 50 and 80 seats in this report, tested against what customers will sign for."
+   },
+   {
+    "cause": "execution",
+    "claim": "A living digital twin keeps every design decision tied to a number that is re-computed in a minute.",
+    "counter": "Tools did not sink earlier programmes; engines, money and rules did.",
+    "settles": "Whether gate dates are met."
+   }
+  ],
+  "programs": [
+   {
+    "name": "Concorde (BAC / Aerospatiale)",
+    "start": 1962,
+    "outcome": "Flew and entered service 13.1 years after the treaty; technical success, commercial failure (14 aircraft in airline service with two state-linked airlines); retired 2003.",
+    "built": "20 (2 prototypes, 2 pre-production, 16 production; 14 entered airline service) per BAE Systems heritage page",
+    "milestones": [
+     {
+      "what": "Anglo-French treaty signed (programme start)",
+      "year": 1962,
+      "url": "https://heritage.baesystems.com/page/bac-concorde",
+      "date": "1962-11-29"
+     },
+     {
+      "what": "First flight (Concorde 001, Toulouse)",
+      "year": 1969,
+      "url": "https://heritage.baesystems.com/page/bac-concorde",
+      "date": "1969-03-02"
+     },
+     {
+      "what": "First supersonic flight (Concorde 001)",
+      "year": 1969,
+      "url": "https://heritage.baesystems.com/page/bac-concorde",
+      "date": "1969-10-01"
+     },
+     {
+      "what": "French certificate of airworthiness",
+      "year": 1975,
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "1975-10-09"
+     },
+     {
+      "what": "UK CAA certification",
+      "year": 1975,
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "1975-12-05"
+     },
+     {
+      "what": "Entry into passenger service (British Airways and Air France)",
+      "year": 1976,
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "1976-01-21"
+     },
+     {
+      "what": "Air France Flight 4590 crash; service suspended until November 2001",
+      "year": 2000,
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "2000-07-25"
+     },
+     {
+      "what": "British Airways and Air France announce retirement",
+      "year": 2003,
+      "url": "https://www.irishtimes.com/news/concorde-to-be-taken-out-of-service-1.471398",
+      "date": "2003-04-10"
+     },
+     {
+      "what": "Last commercial flight (British Airways)",
+      "year": 2003,
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "2003-10-24"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Development cost estimated at GBP 150-170 million when the Anglo-French agreement was signed",
+      "when": "1962-11",
+      "url": "https://api.parliament.uk/historic-hansard/written_answers/1967/feb/10/concord-aircraft-cost"
+     },
+     {
+      "what": "Early UK STAC studies projected supersonic service in 1968 (short range) or 1970 (transatlantic); official treaty-era service-date promise: not found",
+      "when": "late 1950s studies",
+      "url": "https://en.wikipedia.org/wiki/Concorde"
+     },
+     {
+      "what": "As delivered: Mach 2.02 cruise, 92-128 passengers",
+      "when": "as built",
+      "url": "https://en.wikipedia.org/wiki/Concorde"
+     }
+    ],
+    "money": [
+     {
+      "what": "Original development estimate at treaty signing (1962)",
+      "value": "GBP 150-170 million (1962 estimate)",
+      "url": "https://api.parliament.uk/historic-hansard/written_answers/1967/feb/10/concord-aircraft-cost"
+     },
+     {
+      "what": "Development estimate as of February 1967",
+      "value": "GBP 450 million plus GBP 50 million contingency",
+      "url": "https://api.parliament.uk/historic-hansard/written_answers/1967/feb/10/concord-aircraft-cost"
+     },
+     {
+      "what": "Manufacturers' total development cost, UK plus France, to completion of programme",
+      "value": "GBP 1,137 million (GBP 1,062m actual to 1977-12-31 plus GBP 75m estimated); UK share GBP 575m, French share GBP 562m",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1978/may/08/concorde"
+     }
+    ],
+    "causes": {
+     "money": {
+      "why": "Development estimate rose from GBP 150-170 million (1962) to GBP 1,137 million (1978 figure); governments carried the cost.",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1978/may/08/concorde",
+      "date": "1978-05-08"
+     },
+     "regulation": {
+      "why": "Sonic boom limited flights over land; the US, India and Malaysia restricted supersonic overflight on noise grounds.",
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "page edit date not retrieved; accessed 2026-12-01"
+     },
+     "market": {
+      "why": "74 options from 16 airlines at first flight were mostly cancelled 1972-75, linked to the 1973 oil crisis and efficient wide-bodies like the 747.",
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "page edit date not retrieved; accessed 2026-12-01"
+     },
+     "physics": {
+      "why": "High fuel use hurt sales, alongside high development costs and rising ticket-price competition.",
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "date": "page edit date not retrieved; accessed 2026-12-01"
+     }
+    }
+   },
+   {
+    "name": "Tupolev Tu-144",
+    "start": 1963,
+    "outcome": "Flew first (two months before Concorde) but carried passengers for only seven months: 55 passenger flights (Wikipedia; NASA fact sheet says 102 passenger flights). Cancelled 1983.",
+    "built": "16 airworthy aircraft (prototype, 1 pre-production, 9 Tu-144S, 5 Tu-144D) plus one unfinished",
+    "milestones": [
+     {
+      "what": "Development begins",
+      "year": 1963,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1963-07-26"
+     },
+     {
+      "what": "First flight (prototype)",
+      "year": 1968,
+      "url": "https://www.nasa.gov/centers/dryden/pdf/120315main_FS-062-DFRC.pdf",
+      "date": "1968-12-31"
+     },
+     {
+      "what": "First supersonic flight",
+      "year": 1969,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1969-06-05"
+     },
+     {
+      "what": "First commercial transport to exceed Mach 2",
+      "year": 1970,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1970-05-26"
+     },
+     {
+      "what": "Paris Air Show crash of first production Tu-144S",
+      "year": 1973,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1973-06-03"
+     },
+     {
+      "what": "Cargo/mail service starts (Moscow-Alma-Ata)",
+      "year": 1975,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1975-12-26"
+     },
+     {
+      "what": "Type certificate",
+      "year": 1977,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1977-10-29"
+     },
+     {
+      "what": "Passenger service starts (Aeroflot)",
+      "year": 1977,
+      "url": "https://www.nasa.gov/centers/dryden/pdf/120315main_FS-062-DFRC.pdf",
+      "date": "1977-11-01"
+     },
+     {
+      "what": "Tu-144D crash-landing on pre-delivery test flight",
+      "year": 1978,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1978-05-23"
+     },
+     {
+      "what": "Last scheduled passenger flight",
+      "year": 1978,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1978-06-01"
+     },
+     {
+      "what": "Programme cancelled by decree",
+      "year": 1983,
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "1983-07-01"
+     },
+     {
+      "what": "NASA/Tupolev Tu-144LL research flights (first phase June 1996 to Feb 1998, 19 flights; follow-on Sept 1998 to April 1999)",
+      "year": 1996,
+      "url": "https://www.nasa.gov/centers/dryden/pdf/120315main_FS-062-DFRC.pdf",
+      "date": "1996-06"
+     }
+    ],
+    "promised": [
+     {
+      "what": "1963 decree: first flight in 1968; plan for five flying prototypes in four years with first aircraft ready in 1966",
+      "when": "1963-07",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144"
+     },
+     {
+      "what": "As built: about Mach 2 cruise (2,125-2,200 km/h), 150 passengers",
+      "when": "as built",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144"
+     }
+    ],
+    "money": [
+     {
+      "what": "Total Soviet programme cost",
+      "value": "not found",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144"
+     },
+     {
+      "what": "Tu-144LL modification for NASA research programme (as stated by Wikipedia)",
+      "value": "USD 350 million (1990s)",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144"
+     }
+    ],
+    "causes": {
+     "execution": {
+      "why": "Tu-144S logged more than 226 failures in 102 flights and 181 flight hours, 80 of them in flight; two fatal accidents (1973, 1978).",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "2026-11-21 (page last edited)"
+     },
+     "engine supply": {
+      "why": "NK-144 afterburning turbofan burned too much fuel, limiting range to about 2,500 km; replacement RD-36-51 took long to reach acceptable efficiency and reliability.",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "2026-11-21 (page last edited)"
+     },
+     "physics": {
+      "why": "Range with full payload reached 5,330 km versus 6,470 km for Concorde; airframe cracking found at 70% of design load in 1976 tests.",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "2026-11-21 (page last edited)"
+     },
+     "market": {
+      "why": "Only one route flown about weekly; Aeroflot favoured the Il-86; high fuel prices and weak Western interest hurt the case.",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+      "date": "2026-11-21 (page last edited)"
+     }
+    }
+   },
+   {
+    "name": "Boeing 2707 (US SST)",
+    "start": 1963,
+    "outcome": "Cancelled in 1971 after 7.8 years and about USD 868 million of federal spending, before any prototype flew. 122 delivery positions from 26 airlines had been reserved (1969).",
+    "built": "0 flown; two prototypes started but never completed; full-scale mock-up only",
+    "milestones": [
+     {
+      "what": "Kennedy announces US SST program",
+      "year": 1963,
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+      "date": "1963-06-05"
+     },
+     {
+      "what": "Boeing selected over Lockheed L-2000",
+      "year": 1967,
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+      "date": "1967-01-01"
+     },
+     {
+      "what": "Swing-wing abandoned for fixed delta after weight and range problems",
+      "year": 1968,
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+      "date": "1968-10"
+     },
+     {
+      "what": "Work on mock-up and two prototypes begins, two years behind schedule",
+      "year": 1969,
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+      "date": "1969-09"
+     },
+     {
+      "what": "Senate takes up the SST funding question (Congressional Record: before the Senate today)",
+      "year": 1971,
+      "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html",
+      "date": "1971-03-24"
+     },
+     {
+      "what": "Senate votes 51-46 to end funding; Boeing cancels development",
+      "year": 1971,
+      "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+      "date": "1971-03"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Government goal: cruise faster than Mach 2.2, at least 150 passengers, New York-Paris range",
+      "when": "1963-06",
+      "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827"
+     },
+     {
+      "what": "Boeing plan: about Mach 3 class cruise, 250-300 seats; prototype first flight early 1970, flight testing late 1972, certification mid-1974",
+      "when": "1967-01",
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707"
+     },
+     {
+      "what": "Final 2707-300 fixed-wing design reduced to 234 seats",
+      "when": "1968-10 onward",
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707"
+     }
+    ],
+    "money": [
+     {
+      "what": "Federal money already spent on the SST at the time of the Senate vote (Sen. Muskie, Congressional Record)",
+      "value": "USD 868 million (as of 1971-03-24)",
+      "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html"
+     },
+     {
+      "what": "Additional appropriation at stake in the vote",
+      "value": "USD 134 million (1971)",
+      "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html"
+     },
+     {
+      "what": "Further money estimated to get two prototypes flying",
+      "value": "at least USD 500 million more (1971 dollars)",
+      "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827"
+     }
+    ],
+    "causes": {
+     "physics": {
+      "why": "Swing-wing mechanism became too heavy (titanium pivot section 4,600 lb); range fell short; redesign to fixed delta put the prototype two years behind.",
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+      "date": "2026-11-25 (page last edited)"
+     },
+     "regulation": {
+      "why": "Sonic boom opposition (1964 Oklahoma City tests drew 9,594 complaints), ozone and airport-noise concerns drove political opposition.",
+      "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+      "date": "2026-11-25 (page last edited)"
+     },
+     "money": {
+      "why": "Senate refused another USD 134 million after USD 868 million had been spent; at least USD 500 million more was needed to fly prototypes.",
+      "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html",
+      "date": "1971-03-24"
+     },
+     "market": {
+      "why": "Doubts about commercial prospects and reliance on government money; the market to repay development costs was questioned.",
+      "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+      "date": "2024-02-19"
+     }
+    }
+   },
+   {
+    "name": "Aerion (SBJ, then AS2)",
+    "start": 2003,
+    "outcome": "Shut down 2021-05-21, about 18 years after launch, without building an aircraft, despite an USD 11.2 billion claimed backlog.",
+    "built": "0 (no aircraft built; five test aircraft had been planned for 2023-2025)",
+    "milestones": [
+     {
+      "what": "Company launched",
+      "year": 2003,
+      "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+      "date": "2003"
+     },
+     {
+      "what": "SBJ unveiled at NBAA",
+      "year": 2004,
+      "url": "https://en.wikipedia.org/wiki/Aerion_SBJ",
+      "date": "2004"
+     },
+     {
+      "what": "AS2 announced (redesign of SBJ)",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2014-05"
+     },
+     {
+      "what": "Airbus partnership",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2014-09"
+     },
+     {
+      "what": "Flexjet firm order for 20 AS2 (USD 2.4 billion)",
+      "year": 2015,
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2015-11"
+     },
+     {
+      "what": "Lockheed Martin MoU replaces Airbus",
+      "year": 2017,
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2017-12"
+     },
+     {
+      "what": "Boeing investment announced, replacing Lockheed",
+      "year": 2019,
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2019-02-05"
+     },
+     {
+      "what": "Boeing and Spirit AeroSystems disband AS2 engineering teams",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2020-06"
+     },
+     {
+      "what": "Aerion ceases operations",
+      "year": 2021,
+      "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+      "date": "2021-05-21"
+     }
+    ],
+    "promised": [
+     {
+      "what": "SBJ: Mach 1.6, 8-12 passengers, about USD 80 million; introduction targeted for 2011",
+      "when": "2004",
+      "url": "https://en.wikipedia.org/wiki/Aerion_SBJ"
+     },
+     {
+      "what": "SBJ: flight testing from 2019, market entry 2021",
+      "when": "2013-10",
+      "url": "https://en.wikipedia.org/wiki/Aerion_SBJ"
+     },
+     {
+      "what": "AS2: Mach 1.6 (later Mach 1.4), 12 passengers, USD 100 million-plus; first flight late 2018/early 2019, certification 2021",
+      "when": "2014-05",
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2"
+     }
+    ],
+    "money": [
+     {
+      "what": "Invested by May 2014",
+      "value": "over USD 100 million (2014)",
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2"
+     },
+     {
+      "what": "Invested by September 2020",
+      "value": "over USD 500 million (2020)",
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2"
+     },
+     {
+      "what": "Spent on engine development as of January 2020",
+      "value": "about USD 1 billion (2020)",
+      "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html"
+     }
+    ],
+    "causes": {
+     "money": {
+      "why": "Company statement: it proved hugely challenging to close the scheduled, necessary large new capital requirements to start AS2 production.",
+      "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+      "date": "2021-05-21"
+     },
+     "execution": {
+      "why": "Partner churn: Airbus (2014), Lockheed Martin (2017), Boeing (2019); Boeing and Spirit disbanded AS2 teams in June 2020.",
+      "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+      "date": "2026-11-07 (page last edited)"
+     },
+     "market": {
+      "why": "Pandemic hit partners and suppliers; Boeing, a 40% holder, faced 737 MAX grounding and a nearly USD 12 billion 2020 loss.",
+      "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+      "date": "2021-05 (day not shown)"
+     },
+     "engine supply": {
+      "why": "About USD 1 billion had been spent on engine development by January 2020.",
+      "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+      "date": "2021-05-21"
+     }
+    }
+   },
+   {
+    "name": "Spike Aerospace S-512",
+    "start": 2013,
+    "outcome": "About 13 years after first announcement, no S-512 has been built or flown; every promised date (2018, 2021, 2023) was missed; company still active with no schedule.",
+    "built": "0 full-scale aircraft; one subsonic subscale demonstrator (SX-1.2) flown in 2017",
+    "milestones": [
+     {
+      "what": "First dated public coverage of S-512",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Spike_S-512",
+      "date": "2013-12-27"
+     },
+     {
+      "what": "Seven short flights of subsonic, subscale SX-1.2 demonstrator reported",
+      "year": 2017,
+      "url": "https://www.airport-technology.com/news/newsspike-aerospace-conducts-test-flight-of-sx-12-demonstrator-aircraft-5946216",
+      "date": "2017-10"
+     },
+     {
+      "what": "Programme revived by founder; S-512 described as never built nor flown",
+      "year": 2025,
+      "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+      "date": "2025-05"
+     },
+     {
+      "what": "Company says it is continuing S-512 Diplomat studies; no dates given",
+      "year": 2025,
+      "url": "https://avweb.com/aviation-news/spike-aerospace-proceeds-with-supersonic-jet/",
+      "date": "2025-08"
+     },
+     {
+      "what": "First flight of S-512",
+      "year": 2026,
+      "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+      "date": "never (not achieved as of 2026-12-01)"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Launch the aircraft by December 2018 (Mach 1.6 cruise, 18 passengers)",
+      "when": "2014-02",
+      "url": "https://en.wikipedia.org/wiki/Spike_S-512"
+     },
+     {
+      "what": "Subsonic scale prototype in summer 2017, supersonic demonstrator by end 2018, certification 2023",
+      "when": "2017-01",
+      "url": "https://en.wikipedia.org/wiki/Spike_S-512"
+     },
+     {
+      "what": "S-512 first flight early 2021, deliveries from 2023; Mach 1.6, up to 22 passengers, 6,200-mile range",
+      "when": "2017-10",
+      "url": "https://www.airport-technology.com/news/newsspike-aerospace-conducts-test-flight-of-sx-12-demonstrator-aircraft-5946216"
+     }
+    ],
+    "money": [
+     {
+      "what": "Total raised or spent",
+      "value": "not found",
+      "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate"
+     }
+    ],
+    "causes": {
+     "execution": {
+      "why": "Stated cause not found. AIN reports earlier plans for first flight in 2021 and deliveries in 2023 did not happen; aircraft never built.",
+      "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+      "date": "2025-05-15"
+     },
+     "money": {
+      "why": "Funding level not found in public sources; no disclosed investment round located.",
+      "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+      "date": "2025-05-15"
+     },
+     "regulation": {
+      "why": "Design aims to meet strict limits on supersonic flight over land; no stated link between regulation and the delays was found.",
+      "url": "https://avweb.com/aviation-news/spike-aerospace-proceeds-with-supersonic-jet/",
+      "date": "2025-08-18"
+     }
+    }
+   },
+   {
+    "name": "Exosonic",
+    "start": 2019,
+    "outcome": "Wound down in November 2024 after about five years, having flown only a subscale subsonic drone.",
+    "built": "0 supersonic aircraft; one subscale subsonic UAV demonstrator flown",
+    "milestones": [
+     {
+      "what": "Founded",
+      "year": 2019,
+      "url": "https://techcrunch.com/?p=2912756",
+      "date": "2019"
+     },
+     {
+      "what": "US Air Force contract for low-boom executive transport concept (value undisclosed in source)",
+      "year": 2020,
+      "url": "https://flightglobal.com/fixed-wing/exosonic-developing-low-boom-supersonic-jet-possibly-to-serve-as-air-force-one/139972.article",
+      "date": "2020-09-01 (reported)"
+     },
+     {
+      "what": "Subscale, subsonic EX-3M Trident UAV demonstrator test flight",
+      "year": 2024,
+      "url": "https://www.aerotime.aero/articles/supersonic-flight-startup-exosonic-closes-down-after-running-out-of-funds/amp",
+      "date": "2024-04"
+     },
+     {
+      "what": "Company announces it is winding down",
+      "year": 2024,
+      "url": "https://techcrunch.com/?p=2912756",
+      "date": "2024-11-08"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Mach 1.8, 70-seat low-boom airliner able to fly supersonic overland; to market in the mid-2030s",
+      "when": "2020-09",
+      "url": "https://flightglobal.com/fixed-wing/exosonic-developing-low-boom-supersonic-jet-possibly-to-serve-as-air-force-one/139972.article"
+     },
+     {
+      "what": "First flight date for the airliner",
+      "when": "not found",
+      "url": "https://flightglobal.com/fixed-wing/exosonic-developing-low-boom-supersonic-jet-possibly-to-serve-as-air-force-one/139972.article"
+     }
+    ],
+    "money": [
+     {
+      "what": "Venture capital raised",
+      "value": "over USD 4.5 million (as of 2024)",
+      "url": "https://techcrunch.com/?p=2912756"
+     },
+     {
+      "what": "Venture capital raised (alternative figure)",
+      "value": "USD 6.5 million (as of 2024)",
+      "url": "https://www.aerotime.aero/articles/supersonic-flight-startup-exosonic-closes-down-after-running-out-of-funds/amp"
+     },
+     {
+      "what": "US Air Force SBIR/AFWERX awards",
+      "value": "several small grants; total not found",
+      "url": "https://techcrunch.com/?p=2912756"
+     }
+    ],
+    "causes": {
+     "money": {
+      "why": "Company said that without further customer support it could not sustain the cash needs to make further advancements.",
+      "url": "https://techcrunch.com/?p=2912756",
+      "date": "2024-11-08"
+     },
+     "market": {
+      "why": "Cited the valley of death between R&D and commercialization; only small Air Force SBIR grants, no larger contract.",
+      "url": "https://techcrunch.com/?p=2912756",
+      "date": "2024-11-08"
+     }
+    }
+   },
+   {
+    "name": "Hermeus (Chimera engine, Quarterhorse)",
+    "start": 2018,
+    "outcome": "Active. Supersonic (Mach 1.21) about 8 years after founding; original near-Mach 5 by 2026 goal not met; fastest achieved speed is far below the Mach 5 target.",
+    "built": "Mk 0 (ground only), Mk 1 (flew 2025), Mk 2.1 (flew, supersonic 2026); Mk 2.2 in build and test as of May 2026",
+    "milestones": [
+     {
+      "what": "Company founded",
+      "year": 2018,
+      "url": "https://en.wikipedia.org/wiki/Hermeus",
+      "date": "2018"
+     },
+     {
+      "what": "USD 60 million Air Force/venture funding for Quarterhorse flight test programme",
+      "year": 2021,
+      "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+      "date": "2021"
+     },
+     {
+      "what": "Chimera turbojet-to-ramjet transition demonstrated on ground (Notre Dame Turbomachinery Laboratory)",
+      "year": 2022,
+      "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/",
+      "date": "2022-11-17 (announced)"
+     },
+     {
+      "what": "Quarterhorse Mk 0 (non-flying) ground test campaign completed",
+      "year": 2024,
+      "url": "https://www.twz.com/iron-bird-rig-for-quarterhourse-hypersonic-jet-completes-tests",
+      "date": "2024-01-04 (reported)"
+     },
+     {
+      "what": "Quarterhorse Mk 1 first flight (subsonic, Edwards AFB)",
+      "year": 2025,
+      "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+      "date": "2025-05-21"
+     },
+     {
+      "what": "Quarterhorse Mk 2.1 first flight (subsonic, Spaceport America)",
+      "year": 2026,
+      "url": "https://aiaa.org/2026/03/03/hermeus-achieves-first-flight-of-mk-2-1-supersonic-aircraft/",
+      "date": "2026-03-02"
+     },
+     {
+      "what": "Series C: USD 350 million at USD 1 billion valuation",
+      "year": 2026,
+      "url": "https://builtin.com/articles/hermeus-raises-350m-series-c-20260408",
+      "date": "2026-04-07"
+     },
+     {
+      "what": "Mk 2.1 first supersonic flight, Mach 1.21, on its third flight",
+      "year": 2026,
+      "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+      "date": "2026-05-26 (announced)"
+     },
+     {
+      "what": "Flight above Mach 2.5 or ramjet-powered flight",
+      "year": 2026,
+      "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+      "date": "not achieved as of 2026-12-01"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Original Quarterhorse goal: autonomous reusable vehicle at near-Mach 5 by 2026",
+      "when": "date of promise not found (reported 2025-05-27 as the original goal)",
+      "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/"
+     },
+     {
+      "what": "Mk 1 to fly in 2024; Mk 2 supersonic below Mach 3; Mk 3 above Mach 3 with in-flight turbojet-to-ramjet transition",
+      "when": "2024-01",
+      "url": "https://www.twz.com/iron-bird-rig-for-quarterhourse-hypersonic-jet-completes-tests"
+     },
+     {
+      "what": "Quarterhorse to roll out in 2023",
+      "when": "2022-11",
+      "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/"
+     }
+    ],
+    "money": [
+     {
+      "what": "Chimera engine design, build and test",
+      "value": "USD 18 million over 21 months (2022)",
+      "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/"
+     },
+     {
+      "what": "Air Force Research Laboratory contracts",
+      "value": "USD 1.5 million (2020), then USD 60 million (2021)",
+      "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/"
+     },
+     {
+      "what": "Series B",
+      "value": "USD 100 million (March 2022)",
+      "url": "https://en.wikipedia.org/wiki/Hermeus"
+     }
+    ],
+    "causes": {
+     "execution": {
+      "why": "First flight slipped from 2023 to summer 2024 to May 2025; Mk 2 supersonic target slipped from end-2025 to May 2026. Stated causes not found.",
+      "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+      "date": "2025-05-27"
+     },
+     "physics": {
+      "why": "Mk 2 uses a precooled F100 targeting Mach 2.5; ramjet flight above Mach 3.3 with Chimera II is left to the later, unflown Mk 3.",
+      "url": "https://en.wikipedia.org/wiki/Hermeus",
+      "date": "2026-11-22 (page last edited)"
+     }
+    }
+   },
+   {
+    "name": "NASA X-59 (QueSST / Quesst)",
+    "start": 2016,
+    "outcome": "Flew 7.6 years after the build contract (about 4 years later than promised) and went supersonic 8.2 years after contract; acoustic validation and community overflights still ahead.",
+    "built": "1",
+    "milestones": [
+     {
+      "what": "USD 247.5 million cost-plus-incentive-fee build contract to Lockheed Martin (sole bidder)",
+      "year": 2018,
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft",
+      "date": "2018-04-03"
+     },
+     {
+      "what": "NASA delays first flight to 2024",
+      "year": 2023,
+      "url": "https://aiaa.org/2023/10/13/nasa-delays-test-flights-of-x-59-to-2024/",
+      "date": "2023-10-13 (reported)"
+     },
+     {
+      "what": "First flight (subsonic, Palmdale to Edwards)",
+      "year": 2025,
+      "url": "https://news.lockheedmartin.com/2025-10-28-X-59-Soars-A-New-Era-in-Supersonic-Flight-Begins",
+      "date": "2025-10-28"
+     },
+     {
+      "what": "First supersonic flight (about Mach 1.1, 43,400 ft)",
+      "year": 2026,
+      "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+      "date": "2026-06-05"
+     },
+     {
+      "what": "First flight at mission conditions (Mach 1.4, 55,000 ft)",
+      "year": 2026,
+      "url": "https://www.nasa.gov/blogs/quesst/2026/06/12/x-59-blog-061226/",
+      "date": "2026-06-12"
+     },
+     {
+      "what": "Community overflights",
+      "year": 2026,
+      "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+      "date": "not yet started as of June 2026 sources; date not found"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Aircraft delivered to NASA in late 2021; community overflights from mid-2022; 55,000 ft, about 940 mph, 75 PLdB thump",
+      "when": "2018-04-03",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft"
+     },
+     {
+      "what": "Baseline: first flight November 2021 (management agreement), January 2022 (agency commitment); life-cycle cost USD 583 million",
+      "when": "2018-11",
+      "url": "https://oig.nasa.gov/docs/IG-20-015.pdf"
+     },
+     {
+      "what": "Contractor estimate for first flight revised from April 2021 to August 2021",
+      "when": "2020-02",
+      "url": "https://oig.nasa.gov/docs/IG-20-015.pdf"
+     }
+    ],
+    "money": [
+     {
+      "what": "Build contract value at award",
+      "value": "USD 247.5 million (2018)",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft"
+     },
+     {
+      "what": "Agency Baseline Commitment life-cycle cost",
+      "value": "USD 583 million (2018 baseline)",
+      "url": "https://oig.nasa.gov/docs/IG-20-015.pdf"
+     },
+     {
+      "what": "Lockheed Martin estimate at completion",
+      "value": "USD 284 million as of February 2020 (15% increase)",
+      "url": "https://oig.nasa.gov/docs/IG-20-015.pdf"
+     }
+    ],
+    "causes": {
+     "execution": {
+      "why": "NASA IG: delays resulted primarily from Lockheed Martin's inability to accurately define and execute near-term schedule plans.",
+      "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+      "date": "2020-05-06"
+     },
+     "money": {
+      "why": "Contract payments reached USD 518 million, more than double the USD 247.5 million budget cited in 2018.",
+      "url": "https://aopa.org/news-and-media/all-news/2025/october/30/nasa-x59-makes-first-flight",
+      "date": "2025-10-30"
+     }
+    }
+   },
+   {
+    "name": "Boom Supersonic (XB-1, Overture, Symphony)",
+    "start": 2014,
+    "outcome": "Active. XB-1 went supersonic 10.3 years after founding. Overture has no prototype; 2029 service judged unachievable by United; company now leads with Superpower turbines sharing the Symphony core.",
+    "built": "1 XB-1 demonstrator (retired 2025); 1 Sprint Core prototype engine core (fired 2026-11-21); 0 Overture aircraft; 0 complete Symphony engines",
+    "milestones": [
+     {
+      "what": "Company founded",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/Boom_Technology",
+      "date": "2014-09-26"
+     },
+     {
+      "what": "XB-1 design unveiled",
+      "year": 2016,
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2016-11-15"
+     },
+     {
+      "what": "XB-1 rollout",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2020-10-07"
+     },
+     {
+      "what": "Rolls-Royce withdraws from Overture engine work",
+      "year": 2022,
+      "url": "https://www.bloomberg.com/news/articles/2022-09-08/supersonic-flight-dealt-blow-as-rolls-royce-pulls-out-of-boom",
+      "date": "2022-09-08 (reported)"
+     },
+     {
+      "what": "Boom announces its own Symphony engine",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+      "date": "2022-12-13"
+     },
+     {
+      "what": "XB-1 first flight (Mojave)",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2024-03-22"
+     },
+     {
+      "what": "Overture Superfactory (Greensboro) construction completed",
+      "year": 2024,
+      "url": "https://www.airdatanews.com/united-ceo-says-boom-supersonic-airliner-wont-be-ready-this-decade/",
+      "date": "2024"
+     },
+     {
+      "what": "XB-1 first supersonic flight (Mach 1.1)",
+      "year": 2025,
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2025-01-28"
+     },
+     {
+      "what": "XB-1 final flight; programme concluded",
+      "year": 2025,
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2025-02-10"
+     },
+     {
+      "what": "Superpower gas-turbine product announced with USD 300 million round and Crusoe order for 29 units",
+      "year": 2025,
+      "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers",
+      "date": "2025-12-09"
+     },
+     {
+      "what": "Crusoe ends the USD 1.25 billion Superpower order",
+      "year": 2026,
+      "url": "https://www.techrepublic.com/article/news-crusoe-boom-turbine-deal/",
+      "date": "2026-09-25"
+     },
+     {
+      "what": "Superpower turbine factory unveiled in Centennial, Colorado (planned USD 150 million)",
+      "year": 2026,
+      "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+      "date": "2026-10-22"
+     },
+     {
+      "what": "United CEO says Overture service will not happen in 2029",
+      "year": 2026,
+      "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+      "date": "2026-10-28"
+     },
+     {
+      "what": "First firing of Symphony/Superpower Sprint Core prototype (compressor, combustor, HP turbine together)",
+      "year": 2026,
+      "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+      "date": "2026-11-21"
+     },
+     {
+      "what": "Overture rollout and first flight",
+      "year": 2026,
+      "url": "https://www.airdatanews.com/united-ceo-says-boom-supersonic-airliner-wont-be-ready-this-decade/",
+      "date": "not achieved as of 2026-12-01; no prototype completed"
+     }
+    ],
+    "promised": [
+     {
+      "what": "Mach 2.2 airliner; prototype to fly by late 2017; Virgin option on 10 aircraft",
+      "when": "2016-03-23",
+      "url": "https://techcrunch.com/2016/03/23/boom-the-startup-that-wants-to-build-supersonic-planes-just-signed-a-massive-deal-with-virgin"
+     },
+     {
+      "what": "XB-1 first flight late 2017; airliner with about 45-55 seats",
+      "when": "2016-11-16",
+      "url": "https://fortune.com/2016/11/16/boom-aviation-startup-xb1-revive-supersonic-air-travel/"
+     },
+     {
+      "what": "Airliner introduction scheduled for 2023",
+      "when": "2017-06",
+      "url": "https://en.wikipedia.org/wiki/Boom_Overture"
+     }
+    ],
+    "money": [
+     {
+      "what": "Total investment by January 2019",
+      "value": "USD 200 million (2019)",
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1"
+     },
+     {
+      "what": "Total raised as stated by Wikipedia",
+      "value": "over USD 600 million (as of 2025)",
+      "url": "https://en.wikipedia.org/wiki/Boom_Technology"
+     },
+     {
+      "what": "Series B round led by Darsana Capital Partners",
+      "value": "USD 300 million (December 2025)",
+      "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers"
+     }
+    ],
+    "causes": {
+     "engine supply": {
+      "why": "Symphony was announced after Rolls-Royce, Pratt & Whitney, GE, CFM and Safran declined to develop a new engine, citing high capital costs.",
+      "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+      "date": "page edit date not retrieved; accessed 2026-12-01"
+     },
+     "money": {
+      "why": "Development and certification of airliner and engine were estimated at USD 6 billion in 2019, requiring further investors.",
+      "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+      "date": "page edit date not retrieved; accessed 2026-12-01"
+     },
+     "market": {
+      "why": "Launch turbine customer Crusoe ended its USD 1.25 billion order in September 2026; replacement deliveries are company projections.",
+      "url": "https://www.techrepublic.com/article/news-crusoe-boom-turbine-deal/",
+      "date": "2026-09-28"
+     },
+     "execution": {
+      "why": "XB-1 first flight slipped from late 2017 to March 2024 through engine change, added stability augmentation and safety upgrades.",
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2026-10-30 (page last edited)"
+     },
+     "physics": {
+      "why": "XB-1 2018 delay attributed to challenging aerodynamics and an engine variant change (J85-21 to J85-15).",
+      "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+      "date": "2026-10-30 (page last edited)"
+     },
+     "regulation": {
+      "why": "United's CEO cited development and FAA certification hurdles when saying 2029 service will not happen.",
+      "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+      "date": "2026-11-02"
+     }
+    }
+   }
+  ],
+  "causes": [
+   "physics",
+   "engine supply",
+   "money",
+   "regulation",
+   "market",
+   "execution"
+  ],
+  "in_6_months": "A reviewed concept: outer shape, engine cycle, weights, boom, noise and cost, all computed and checked against real aircraft.",
+  "in_12_months": "A reduced-scale engine demonstrator running on a test stand and a preliminary design review of the aircraft.",
+  "not_in_12_months": "A passenger aircraft. First flight of anything passenger-sized has taken every earlier programme many years, and certification several more."
+ },
+ "checks": [
+  {
+   "aircraft": "Concorde",
+   "ok": true,
+   "mach": 2.02,
+   "range_km": 7222.8,
+   "fuel_fraction_model": 0.53787,
+   "fuel_fraction_published": 0.51699,
+   "error_pct": 4.0371,
+   "cruise_isp_model": 2273.6,
+   "closed": true,
+   "mtow_model": 165560.0,
+   "mtow_published": 185070,
+   "note": "Published figure is total fuel capacity; model figure is trip fuel for the published range."
+  },
+  {
+   "aircraft": "SR-71A",
+   "ok": true,
+   "mach": 3.2,
+   "range_km": 5230,
+   "fuel_fraction_model": 0.42624,
+   "fuel_fraction_published": 0.46675,
+   "error_pct": -8.6783,
+   "cruise_isp_model": 1977.5,
+   "closed": true,
+   "mtow_model": 8492.0,
+   "mtow_published": 78018,
+   "note": "Published figure is total fuel capacity; model figure is trip fuel for the published range."
+  }
+ ],
+ "sources": {
+  "faa_boom_limit_pa": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+   "date": "2026-07-02",
+   "text": "Proposed, not final: \"sonic boom overpressure at the surface does not exceed 0.11 pound per square foot\". 91 FR 40470; comments closed 2026-08-17; no final rule found by 2026-12-01",
+   "value": 5.2668
+  },
+  "faa_law_today": {
+   "url": "https://www.ecfr.gov/current/title-14/section-91.817",
+   "date": "2026-11-27",
+   "text": "14 CFR 91.817; law today",
+   "value": "Civil flight above Mach 1 over the United States is prohibited except under a special authorization for test and research"
+  },
+  "faa_low_boom": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+   "date": "2026-07-02",
+   "text": "",
+   "value": "The proposal \"would not permit low-boom operations\" above 0.11 psf; FAA expects first operations to be Mach cutoff"
+  },
+  "concorde_boom_pa": {
+   "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+   "date": "2003-11",
+   "text": "1.94 psf at Mach 2 and 52,000 ft",
+   "value": 92.887
+  },
+  "sr71_boom_pa": {
+   "url": "https://www.nasa.gov/wp-content/uploads/2021/09/120274main_fs-016-dfrc.pdf",
+   "date": "2003-11",
+   "text": "0.9 psf at Mach 3 and 80,000 ft",
+   "value": 43.092
+  },
+  "concorde_boom_pldb": {
+   "url": "https://www.nasa.gov/centers-and-facilities/armstrong/sonic-boom-heads-for-a-thump/",
+   "date": "2012-05-08",
+   "text": "",
+   "value": 105
+  },
+  "x59_pldb": {
+   "url": "https://ntrs.nasa.gov/citations/20220015668",
+   "date": "2022-10-18",
+   "text": "NASA X-59 target, at Mach 1.4 and 55,000 ft",
+   "value": 75
+  },
+  "boomless_mach": {
+   "url": "https://boomsupersonic.com/boomless-cruise",
+   "date": "2026-12-01",
+   "text": "Up to Mach 1.3; typically Mach 1.1 to 1.2, depending on temperature and wind",
+   "value": 1.3
+  },
+  "concorde_noise_lateral_epndb": {
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_36-1H.pdf",
+   "date": "2001-11-15",
+   "text": "",
+   "value": 112.0
+  },
+  "stage3_rule": {
+   "url": "https://www.ecfr.gov/current/title-14/part-36/appendix-Appendix%20B%20to%20Part%2036",
+   "date": "2026-11-27",
+   "text": "14 CFR Part 36 Appendix B, B36.5(c)",
+   "value": "Stage 3 lateral limit: 103 EPNdB at 882,000 lb, less 2.56 per halving of weight, floor 94"
+  },
+  "stage5_rule": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2017-10-04/pdf/2017-21092.pdf",
+   "date": "2017-10-04",
+   "text": "",
+   "value": "Stage 5: 17 EPNdB cumulative below Stage 3 across the three points, and at least 1 dB at each"
+  },
+  "supersonic_noise_rule": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
+   "date": "2026-07-02",
+   "text": "",
+   "value": "No Part 36 limit exists for a new supersonic type. FAA would write an aircraft-specific rule. The supersonic noise proposal ordered for December 2026 is not published; the regulatory agenda lists February 2027."
+  },
+  "house_bill_noise": {
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3410eh/html/BILLS-119hr3410eh.htm",
+   "date": "2026-03-24",
+   "text": "",
+   "value": "A bill passed by the House (not law) would hold supersonic aircraft to the latest subsonic take-off and landing limits"
+  },
+  "jet_fuel_usd_per_kg": {
+   "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPJK_PF4_RGC_DPG&f=W",
+   "date": "2026-11-25",
+   "text": "Derived from EIA Gulf Coast jet fuel at 4.028 USD per US gallon (week to 2026-11-13) at 0.80 kg per litre",
+   "value": 1.3301
+  },
+  "fare_nyc_lon": {
+   "url": "https://www.fondtravels.com/blog/travel-tips/how-much-is-business-class-to-london",
+   "date": "2026-11-06",
+   "text": "Typical business-class fare, New York to London; a travel-site figure, not an airline quote",
+   "value": 4739
+  },
+  "fare_mia_gru": {
+   "url": "https://www.businessclasssignal.com/routes/mia-to-gru",
+   "date": "2026-11",
+   "text": "Miami to Sao Paulo; a site estimate, not live fares",
+   "value": 3400
+  },
+  "fare_sea_tyo": {
+   "url": "https://www.kayak.com/flight-routes/Business-Class-Seattle-Tacoma-Intl-SEA/Tokyo-TYO",
+   "date": "2026-12-01",
+   "text": "Seattle to Tokyo; aggregator average over two weeks",
+   "value": 3960
+  },
+  "concorde_fare": {
+   "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+   "date": "2026-11-19",
+   "text": "Concorde, New York to London",
+   "value": 12000
+  },
+  "overture_price_usd": {
+   "url": "https://www.twz.com/36952/boom-rolls-out-its-xb-1-baby-boom-supersonic-demonstrator",
+   "date": "2020-10-07",
+   "text": "",
+   "value": 200000000.0
+  },
+  "overture_dev_cost_company": {
+   "url": "https://theaircurrent.com/aircraft-development/united-airlines-boom-supersonic-overture/",
+   "date": "2021-06-03",
+   "text": "Boom chief executive's estimate",
+   "value": 8000000000.0
+  },
+  "overture_dev_cost_analysts": {
+   "url": "https://research.contrary.com/report/boom-supersonic",
+   "date": "2025-02-23",
+   "text": "Analysts: over 10 to 15 billion",
+   "value": 12500000000.0
+  },
+  "a350_dev_cost": {
+   "url": "https://en.wikipedia.org/wiki/Airbus_A350",
+   "date": "2026-12-01",
+   "text": "",
+   "value": 15000000000.0
+  },
+  "g700_cost_per_hour": {
+   "url": "https://www.guardianjet.com/jet-aircraft-online-tools/compare-jet-aircraft",
+   "date": "2026",
+   "text": "",
+   "value": 8260.4
+  },
+  "cpi_latest": {
+   "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+   "date": "2026-11-10",
+   "text": "October 2026",
+   "value": 337.51
+  },
+  "concorde_mtow_kg": {
+   "url": "https://en.wikipedia.org/wiki/Concorde",
+   "date": "2026-11-25",
+   "text": "",
+   "value": 185070
+  },
+  "sr71_mtow_kg": {
+   "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+   "date": "2026-12-01",
+   "text": "",
+   "value": 78018
+  },
+  "xb1_timeline": {
+   "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+   "date": "2026-10-30",
+   "text": "Boom's one-third-scale XB-1 first flew 7.4 years after it was unveiled and went supersonic 10.3 years after the company was founded",
+   "value": "Boom's one-third-scale XB-1 first flew 7.4 years after it was unveiled and went supersonic 10.3 years after the company was founded"
+  },
+  "cert_time": {
+   "url": "https://gd.com/Articles/2018/07/20/gulfstream-g500-earns-both-type-and-production-certificates-from-faa",
+   "date": "2018-07-20",
+   "text": "From FAA application to type certificate: Gulfstream G500 6.3 years, Bombardier CSeries 6.5 years, HondaJet 9.2 years",
+   "value": "From FAA application to type certificate: Gulfstream G500 6.3 years, Bombardier CSeries 6.5 years, HondaJet 9.2 years"
+  },
+  "hermeus_chimera": {
+   "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379836/",
+   "date": "2022-11-17",
+   "text": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet",
+   "value": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet"
+  },
+  "boom_symphony": {
+   "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+   "date": "2026-11-24",
+   "text": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run",
+   "value": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run"
+  }
+ }
+}

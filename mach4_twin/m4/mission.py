@@ -36,6 +36,14 @@ def climb_altitude(a, mach: float) -> float:
     return max(11000.0, altitude_from_pressure(a["q_climb"] / (0.7 * mach * mach)))
 
 
+def cruise_band(a):
+    """Lowest and highest cruise altitude [m]."""
+    if a["cruise_alt_auto"]:
+        lo = climb_altitude(a, a["cruise_mach"])
+        return lo, lo + 3500.0
+    return a["cruise_alt_min"], a["cruise_alt_max"]
+
+
 def energy_height(mach: float, alt: float) -> float:
     V = mach * isa(alt)[3]
     return alt + V * V / (2.0 * G0)
@@ -95,14 +103,15 @@ class Mission:
         """Ground roll from brake release to lift-off, at full power."""
         v_lof = self.ac.liftoff_speed()
         m_lof = v_lof / isa(0.0)[3]
-        o = self._point(0.5 * m_lof, 0.0, 1.0)
+        power = 1.0 if self.a["takeoff_afterburner"] else 0.5
+        o = self._point(0.5 * m_lof, 0.0, power)
         thrust = self.n * o["thrust"]
         # rolling friction 0.03; mean air drag over the roll taken as a quarter of lift-off drag (assumed)
         accel = thrust / mass - 0.03 * G0 - 0.25 * G0 / self.a["ld_takeoff"]
         t = v_lof / accel
         s = 0.5 * v_lof * t
         fuel = self.n * o["fuel_flow"] * t
-        self._log(res, "take-off", 0.0, 0.0, mass, 0.0, 0.0, self._point(0.0, 0.0, 1.0), 0.0, 0.0, 1.0)
+        self._log(res, "take-off", 0.0, 0.0, mass, 0.0, 0.0, self._point(0.0, 0.0, power), 0.0, 0.0, power)
         res.fuel["take-off"], res.dist["take-off"], res.time["take-off"] = fuel, s, t
         res.cruise["v_liftoff"] = v_lof
         res.cruise["ground_roll"] = s
@@ -151,7 +160,7 @@ class Mission:
     def _cruise_alt(self, mass):
         a, M = self.a, self.a["cruise_mach"]
         p = mass * G0 / (0.7 * M * M * self.ac.wing_area * self.ac.cl_best(M))
-        return clip(altitude_from_pressure(p), a["cruise_alt_min"], a["cruise_alt_max"])
+        return clip(altitude_from_pressure(p), *cruise_band(a))
 
     def cruise_point(self, mass):
         """Throttle that makes thrust equal drag at Mach 4 for the current mass."""
@@ -215,7 +224,7 @@ class Mission:
 
         range_m = a["range_km"] * 1e3
         # Descent distance barely depends on mass, so estimate it once, then refine once.
-        dm, da = self._descent_nodes(0.5 * (a["cruise_alt_min"] + a["cruise_alt_max"]), 0.2)
+        dm, da = self._descent_nodes(sum(cruise_band(a)) / 2.0, 0.2)
         s_desc = self._path(res, "descent", dm, da, 0.0, 0.0, 0.7 * mass, True, record=False)[1]
         if s + s_desc >= range_m:
             res.flags.append("climb and descent alone exceed the design range")

@@ -1,0 +1,1582 @@
+{
+ "generated": "2026-12-01",
+ "notes": [
+  "Every value is taken from the cited public source; 'not found' means no public source was located in this pass, not that the figure is zero.",
+  "elapsed_years on milestones is arithmetic from the programme start_basis date to the milestone date (X-59: from the 2018 build contract). Year-only starts use mid-year.",
+  "source_date for Wikipedia pages is the page's last-edit date where retrieved; otherwise marked as accessed 2026-12-01.",
+  "Known conflicts: Tu-144 passenger flights 55 (Wikipedia) vs 102 (NASA fact sheet); Exosonic funding USD 4.5m+ (TechCrunch) vs USD 6.5m (AeroTime); Concorde development cost GBP 1,137m (Hansard 1978) vs about GBP 1.3bn (BAE) vs GBP 1.5-2.1bn programme total (Wikipedia).",
+  "Items resting on secondary reporting only: Scholl 'a year or two later' quote and Greensboro factory idle (insidedeeptech citing Colorado Sun, 2026-10-23); Hermeus Series C equity/debt split; Boeing 2707 Senate tally 51-46 (Jalopnik; one outlet gives 49-48)."
+ ],
+ "programs": [
+  {
+   "name": "Concorde (BAC / Aerospatiale)",
+   "start_year": 1962,
+   "start_basis": "Anglo-French treaty signed 1962-11-29",
+   "promised": [
+    {
+     "what": "Development cost estimated at GBP 150-170 million when the Anglo-French agreement was signed",
+     "when": "1962-11",
+     "url": "https://api.parliament.uk/historic-hansard/written_answers/1967/feb/10/concord-aircraft-cost",
+     "source_date": "1967-02-10"
+    },
+    {
+     "what": "Early UK STAC studies projected supersonic service in 1968 (short range) or 1970 (transatlantic); official treaty-era service-date promise: not found",
+     "when": "late 1950s studies",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "what": "As delivered: Mach 2.02 cruise, 92-128 passengers",
+     "when": "as built",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Anglo-French treaty signed (programme start)",
+     "date": "1962-11-29",
+     "url": "https://heritage.baesystems.com/page/bac-concorde",
+     "source_date": "undated page; copyright 2026",
+     "elapsed_years": 0.0
+    },
+    {
+     "what": "First flight (Concorde 001, Toulouse)",
+     "date": "1969-03-02",
+     "url": "https://heritage.baesystems.com/page/bac-concorde",
+     "source_date": "undated page; copyright 2026",
+     "elapsed_years": 6.3
+    },
+    {
+     "what": "First supersonic flight (Concorde 001)",
+     "date": "1969-10-01",
+     "url": "https://heritage.baesystems.com/page/bac-concorde",
+     "source_date": "undated page; copyright 2026",
+     "elapsed_years": 6.8
+    },
+    {
+     "what": "French certificate of airworthiness",
+     "date": "1975-10-09",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01",
+     "elapsed_years": 12.9
+    },
+    {
+     "what": "UK CAA certification",
+     "date": "1975-12-05",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01",
+     "elapsed_years": 13.0
+    },
+    {
+     "what": "Entry into passenger service (British Airways and Air France)",
+     "date": "1976-01-21",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01",
+     "elapsed_years": 13.1
+    },
+    {
+     "what": "Air France Flight 4590 crash; service suspended until November 2001",
+     "date": "2000-07-25",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01",
+     "elapsed_years": 37.7
+    },
+    {
+     "what": "British Airways and Air France announce retirement",
+     "date": "2003-04-10",
+     "url": "https://www.irishtimes.com/news/concorde-to-be-taken-out-of-service-1.471398",
+     "source_date": "2003-04-10",
+     "elapsed_years": 40.4
+    },
+    {
+     "what": "Last commercial flight (British Airways)",
+     "date": "2003-10-24",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01",
+     "elapsed_years": 40.9
+    }
+   ],
+   "money": [
+    {
+     "what": "Original development estimate at treaty signing (1962)",
+     "value": "GBP 150-170 million (1962 estimate)",
+     "url": "https://api.parliament.uk/historic-hansard/written_answers/1967/feb/10/concord-aircraft-cost",
+     "source_date": "1967-02-10"
+    },
+    {
+     "what": "Development estimate as of February 1967",
+     "value": "GBP 450 million plus GBP 50 million contingency",
+     "url": "https://api.parliament.uk/historic-hansard/written_answers/1967/feb/10/concord-aircraft-cost",
+     "source_date": "1967-02-10"
+    },
+    {
+     "what": "Manufacturers' total development cost, UK plus France, to completion of programme",
+     "value": "GBP 1,137 million (GBP 1,062m actual to 1977-12-31 plus GBP 75m estimated); UK share GBP 575m, French share GBP 562m",
+     "url": "https://api.parliament.uk/historic-hansard/written-answers/1978/may/08/concorde",
+     "source_date": "1978-05-08"
+    },
+    {
+     "what": "UK manufacturers' production cost vs production receipts (to end 1978)",
+     "value": "GBP 352 million cost vs GBP 139 million receipts",
+     "url": "https://api.parliament.uk/historic-hansard/written-answers/1978/may/08/concorde",
+     "source_date": "1978-05-08"
+    },
+    {
+     "what": "Total programme cost through March 1976 as stated by Wikipedia",
+     "value": "GBP 1.5-2.1 billion (1976 pounds)",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "what": "British Airways write-off on retirement",
+     "value": "GBP 84 million (year ended March 2003)",
+     "url": "https://www.irishtimes.com/news/concorde-to-be-taken-out-of-service-1.471398",
+     "source_date": "2003-04-10"
+    }
+   ],
+   "built": "20 (2 prototypes, 2 pre-production, 16 production; 14 entered airline service) per BAE Systems heritage page",
+   "outcome": "Flew and entered service 13.1 years after the treaty; technical success, commercial failure (14 aircraft in airline service with two state-linked airlines); retired 2003.",
+   "causes": [
+    {
+     "category": "money",
+     "explanation": "Development estimate rose from GBP 150-170 million (1962) to GBP 1,137 million (1978 figure); governments carried the cost.",
+     "url": "https://api.parliament.uk/historic-hansard/written-answers/1978/may/08/concorde",
+     "source_date": "1978-05-08"
+    },
+    {
+     "category": "regulation",
+     "explanation": "Sonic boom limited flights over land; the US, India and Malaysia restricted supersonic overflight on noise grounds.",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "category": "market",
+     "explanation": "74 options from 16 airlines at first flight were mostly cancelled 1972-75, linked to the 1973 oil crisis and efficient wide-bodies like the 747.",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "category": "physics",
+     "explanation": "High fuel use hurt sales, alongside high development costs and rising ticket-price competition.",
+     "url": "https://en.wikipedia.org/wiki/Concorde",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "category": "market",
+     "explanation": "2003 retirement: BA cited falling passenger revenue against rising maintenance costs amid a premium-travel downturn.",
+     "url": "https://www.irishtimes.com/news/concorde-to-be-taken-out-of-service-1.471398",
+     "source_date": "2003-04-10"
+    },
+    {
+     "category": "money",
+     "explanation": "An enhanced maintenance programme recommended after talks with Airbus could not be justified given falling revenue.",
+     "url": "https://www.irishtimes.com/news/concorde-to-be-taken-out-of-service-1.471398",
+     "source_date": "2003-04-10"
+    }
+   ]
+  },
+  {
+   "name": "Tupolev Tu-144",
+   "start_year": 1963,
+   "start_basis": "Soviet air ministry began development 1963-07-26, ten days after Council of Ministers approval",
+   "promised": [
+    {
+     "what": "1963 decree: first flight in 1968; plan for five flying prototypes in four years with first aircraft ready in 1966",
+     "when": "1963-07",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    },
+    {
+     "what": "As built: about Mach 2 cruise (2,125-2,200 km/h), 150 passengers",
+     "when": "as built",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Development begins",
+     "date": "1963-07-26",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 0.0
+    },
+    {
+     "what": "First flight (prototype)",
+     "date": "1968-12-31",
+     "url": "https://www.nasa.gov/centers/dryden/pdf/120315main_FS-062-DFRC.pdf",
+     "source_date": "2005-06-30",
+     "elapsed_years": 5.4
+    },
+    {
+     "what": "First supersonic flight",
+     "date": "1969-06-05",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 5.9
+    },
+    {
+     "what": "First commercial transport to exceed Mach 2",
+     "date": "1970-05-26",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 6.8
+    },
+    {
+     "what": "Paris Air Show crash of first production Tu-144S",
+     "date": "1973-06-03",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 9.9
+    },
+    {
+     "what": "Cargo/mail service starts (Moscow-Alma-Ata)",
+     "date": "1975-12-26",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 12.4
+    },
+    {
+     "what": "Type certificate",
+     "date": "1977-10-29",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 14.3
+    },
+    {
+     "what": "Passenger service starts (Aeroflot)",
+     "date": "1977-11-01",
+     "url": "https://www.nasa.gov/centers/dryden/pdf/120315main_FS-062-DFRC.pdf",
+     "source_date": "2005-06-30",
+     "elapsed_years": 14.3
+    },
+    {
+     "what": "Tu-144D crash-landing on pre-delivery test flight",
+     "date": "1978-05-23",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 14.8
+    },
+    {
+     "what": "Last scheduled passenger flight",
+     "date": "1978-06-01",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 14.9
+    },
+    {
+     "what": "Programme cancelled by decree",
+     "date": "1983-07-01",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)",
+     "elapsed_years": 19.9
+    },
+    {
+     "what": "NASA/Tupolev Tu-144LL research flights (first phase June 1996 to Feb 1998, 19 flights; follow-on Sept 1998 to April 1999)",
+     "date": "1996-06",
+     "url": "https://www.nasa.gov/centers/dryden/pdf/120315main_FS-062-DFRC.pdf",
+     "source_date": "2005-06-30",
+     "elapsed_years": 32.9
+    }
+   ],
+   "money": [
+    {
+     "what": "Total Soviet programme cost",
+     "value": "not found",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    },
+    {
+     "what": "Tu-144LL modification for NASA research programme (as stated by Wikipedia)",
+     "value": "USD 350 million (1990s)",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    }
+   ],
+   "built": "16 airworthy aircraft (prototype, 1 pre-production, 9 Tu-144S, 5 Tu-144D) plus one unfinished",
+   "outcome": "Flew first (two months before Concorde) but carried passengers for only seven months: 55 passenger flights (Wikipedia; NASA fact sheet says 102 passenger flights). Cancelled 1983.",
+   "causes": [
+    {
+     "category": "execution",
+     "explanation": "Tu-144S logged more than 226 failures in 102 flights and 181 flight hours, 80 of them in flight; two fatal accidents (1973, 1978).",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    },
+    {
+     "category": "engine supply",
+     "explanation": "NK-144 afterburning turbofan burned too much fuel, limiting range to about 2,500 km; replacement RD-36-51 took long to reach acceptable efficiency and reliability.",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    },
+    {
+     "category": "physics",
+     "explanation": "Range with full payload reached 5,330 km versus 6,470 km for Concorde; airframe cracking found at 70% of design load in 1976 tests.",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    },
+    {
+     "category": "market",
+     "explanation": "Only one route flown about weekly; Aeroflot favoured the Il-86; high fuel prices and weak Western interest hurt the case.",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    },
+    {
+     "category": "execution",
+     "explanation": "Parallel projects (Tu-154, Tu-204, Tu-22M, Tu-160) overstretched the Tupolev bureau.",
+     "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144",
+     "source_date": "2026-11-21 (page last edited)"
+    }
+   ]
+  },
+  {
+   "name": "Boeing 2707 (US SST)",
+   "start_year": 1963,
+   "start_basis": "President Kennedy announced the National Supersonic Transport program 1963-06-05",
+   "promised": [
+    {
+     "what": "Government goal: cruise faster than Mach 2.2, at least 150 passengers, New York-Paris range",
+     "when": "1963-06",
+     "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+     "source_date": "2024-02-19"
+    },
+    {
+     "what": "Boeing plan: about Mach 3 class cruise, 250-300 seats; prototype first flight early 1970, flight testing late 1972, certification mid-1974",
+     "when": "1967-01",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)"
+    },
+    {
+     "what": "Final 2707-300 fixed-wing design reduced to 234 seats",
+     "when": "1968-10 onward",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Kennedy announces US SST program",
+     "date": "1963-06-05",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)",
+     "elapsed_years": 0.0
+    },
+    {
+     "what": "Boeing selected over Lockheed L-2000",
+     "date": "1967-01-01",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)",
+     "elapsed_years": 3.6
+    },
+    {
+     "what": "Swing-wing abandoned for fixed delta after weight and range problems",
+     "date": "1968-10",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)",
+     "elapsed_years": 5.3
+    },
+    {
+     "what": "Work on mock-up and two prototypes begins, two years behind schedule",
+     "date": "1969-09",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)",
+     "elapsed_years": 6.2
+    },
+    {
+     "what": "Senate takes up the SST funding question (Congressional Record: before the Senate today)",
+     "date": "1971-03-24",
+     "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html",
+     "source_date": "1971-03-24",
+     "elapsed_years": 7.8
+    },
+    {
+     "what": "Senate votes 51-46 to end funding; Boeing cancels development",
+     "date": "1971-03",
+     "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+     "source_date": "2024-02-19",
+     "elapsed_years": 7.7
+    },
+    {
+     "what": "First flight",
+     "date": "never (not achieved)",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)"
+    }
+   ],
+   "money": [
+    {
+     "what": "Federal money already spent on the SST at the time of the Senate vote (Sen. Muskie, Congressional Record)",
+     "value": "USD 868 million (as of 1971-03-24)",
+     "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html",
+     "source_date": "1971-03-24"
+    },
+    {
+     "what": "Additional appropriation at stake in the vote",
+     "value": "USD 134 million (1971)",
+     "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html",
+     "source_date": "1971-03-24"
+    },
+    {
+     "what": "Further money estimated to get two prototypes flying",
+     "value": "at least USD 500 million more (1971 dollars)",
+     "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+     "source_date": "2024-02-19"
+    },
+    {
+     "what": "Projected development cost at program start, government to cover up to 75%",
+     "value": "USD 750 million (1963)",
+     "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+     "source_date": "2024-02-19"
+    }
+   ],
+   "built": "0 flown; two prototypes started but never completed; full-scale mock-up only",
+   "outcome": "Cancelled in 1971 after 7.8 years and about USD 868 million of federal spending, before any prototype flew. 122 delivery positions from 26 airlines had been reserved (1969).",
+   "causes": [
+    {
+     "category": "physics",
+     "explanation": "Swing-wing mechanism became too heavy (titanium pivot section 4,600 lb); range fell short; redesign to fixed delta put the prototype two years behind.",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)"
+    },
+    {
+     "category": "regulation",
+     "explanation": "Sonic boom opposition (1964 Oklahoma City tests drew 9,594 complaints), ozone and airport-noise concerns drove political opposition.",
+     "url": "https://en.wikipedia.org/wiki/Boeing_2707",
+     "source_date": "2026-11-25 (page last edited)"
+    },
+    {
+     "category": "money",
+     "explanation": "Senate refused another USD 134 million after USD 868 million had been spent; at least USD 500 million more was needed to fly prototypes.",
+     "url": "https://abacus.bates.edu/muskie-archives/ajcr/1971/SST%20Debate.html",
+     "source_date": "1971-03-24"
+    },
+    {
+     "category": "market",
+     "explanation": "Doubts about commercial prospects and reliance on government money; the market to repay development costs was questioned.",
+     "url": "https://jalopnik.com/president-kennedy-s-pursuit-for-a-supersonic-airliner-w-1851264827",
+     "source_date": "2024-02-19"
+    }
+   ]
+  },
+  {
+   "name": "Aerion (SBJ, then AS2)",
+   "start_year": 2003,
+   "start_basis": "Aerion launched in 2003, backed by Robert Bass",
+   "promised": [
+    {
+     "what": "SBJ: Mach 1.6, 8-12 passengers, about USD 80 million; introduction targeted for 2011",
+     "when": "2004",
+     "url": "https://en.wikipedia.org/wiki/Aerion_SBJ",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "SBJ: flight testing from 2019, market entry 2021",
+     "when": "2013-10",
+     "url": "https://en.wikipedia.org/wiki/Aerion_SBJ",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "AS2: Mach 1.6 (later Mach 1.4), 12 passengers, USD 100 million-plus; first flight late 2018/early 2019, certification 2021",
+     "when": "2014-05",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "AS2 service entry 2023",
+     "when": "2015-09",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "AS2 first flight mid-2023, certification late 2025, service early 2026",
+     "when": "2017-12",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "AS2 first flight 2024, service 2026",
+     "when": "2020-04",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "AS2 first flight pushed to 2025",
+     "when": "2020-06",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Company launched",
+     "date": "2003",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    },
+    {
+     "what": "SBJ unveiled at NBAA",
+     "date": "2004",
+     "url": "https://en.wikipedia.org/wiki/Aerion_SBJ",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "AS2 announced (redesign of SBJ)",
+     "date": "2014-05",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)",
+     "elapsed_years": 10.8
+    },
+    {
+     "what": "Airbus partnership",
+     "date": "2014-09",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)",
+     "elapsed_years": 11.2
+    },
+    {
+     "what": "Flexjet firm order for 20 AS2 (USD 2.4 billion)",
+     "date": "2015-11",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)",
+     "elapsed_years": 12.3
+    },
+    {
+     "what": "Lockheed Martin MoU replaces Airbus",
+     "date": "2017-12",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)",
+     "elapsed_years": 14.4
+    },
+    {
+     "what": "Boeing investment announced, replacing Lockheed",
+     "date": "2019-02-05",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)",
+     "elapsed_years": 15.6
+    },
+    {
+     "what": "Boeing and Spirit AeroSystems disband AS2 engineering teams",
+     "date": "2020-06",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)",
+     "elapsed_years": 16.9
+    },
+    {
+     "what": "Aerion ceases operations",
+     "date": "2021-05-21",
+     "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+     "source_date": "2021-05-21",
+     "elapsed_years": 17.9
+    },
+    {
+     "what": "First flight",
+     "date": "never (not achieved)",
+     "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+     "source_date": "2021-05-21"
+    }
+   ],
+   "money": [
+    {
+     "what": "Invested by May 2014",
+     "value": "over USD 100 million (2014)",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "Invested by September 2020",
+     "value": "over USD 500 million (2020)",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "Spent on engine development as of January 2020",
+     "value": "about USD 1 billion (2020)",
+     "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+     "source_date": "2021-05-21"
+    },
+    {
+     "what": "Estimated AS2 development cost",
+     "value": "USD 4 billion (2018/2020 estimate), USD 5 billion (2020 estimate)",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "what": "Claimed sales backlog at shutdown",
+     "value": "USD 11.2 billion (2021)",
+     "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+     "source_date": "2021-05-21"
+    },
+    {
+     "what": "Boeing stake",
+     "value": "reported several hundred million USD for 40% (2019)",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    },
+    {
+     "what": "Planned Melbourne, Florida headquarters complex",
+     "value": "USD 300 million (2020-21)",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    },
+    {
+     "what": "Total capital raised",
+     "value": "not found",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    }
+   ],
+   "built": "0 (no aircraft built; five test aircraft had been planned for 2023-2025)",
+   "outcome": "Shut down 2021-05-21, about 18 years after launch, without building an aircraft, despite an USD 11.2 billion claimed backlog.",
+   "causes": [
+    {
+     "category": "money",
+     "explanation": "Company statement: it proved hugely challenging to close the scheduled, necessary large new capital requirements to start AS2 production.",
+     "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+     "source_date": "2021-05-21"
+    },
+    {
+     "category": "money",
+     "explanation": "Estimated cost to market rose to about USD 5 billion; investors would not fund the jump from design to production; SPAC merger did not close.",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    },
+    {
+     "category": "execution",
+     "explanation": "Partner churn: Airbus (2014), Lockheed Martin (2017), Boeing (2019); Boeing and Spirit disbanded AS2 teams in June 2020.",
+     "url": "https://en.wikipedia.org/wiki/Aerion_AS2",
+     "source_date": "2026-11-07 (page last edited)"
+    },
+    {
+     "category": "market",
+     "explanation": "Pandemic hit partners and suppliers; Boeing, a 40% holder, faced 737 MAX grounding and a nearly USD 12 billion 2020 loss.",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    },
+    {
+     "category": "engine supply",
+     "explanation": "About USD 1 billion had been spent on engine development by January 2020.",
+     "url": "https://www.cnbc.com/2021/05/21/aerion-supersonic-shuts-down-ending-plans-for-silent-business-jets.html",
+     "source_date": "2021-05-21"
+    },
+    {
+     "category": "engine supply",
+     "explanation": "GE Aviation stopped development of the bespoke Affinity engine for the Mach 1.4 AS2 and moved the team to other programmes.",
+     "url": "https://www.bjtonline.com/business-jet-news/what-happened-at-aerion",
+     "source_date": "2021-05 (day not shown)"
+    }
+   ]
+  },
+  {
+   "name": "Spike Aerospace S-512",
+   "start_year": 2013,
+   "start_basis": "Earliest dated public coverage cited is 2013-12-27; company founding date not found",
+   "promised": [
+    {
+     "what": "Launch the aircraft by December 2018 (Mach 1.6 cruise, 18 passengers)",
+     "when": "2014-02",
+     "url": "https://en.wikipedia.org/wiki/Spike_S-512",
+     "source_date": "2026-11-01 (page last edited)"
+    },
+    {
+     "what": "Subsonic scale prototype in summer 2017, supersonic demonstrator by end 2018, certification 2023",
+     "when": "2017-01",
+     "url": "https://en.wikipedia.org/wiki/Spike_S-512",
+     "source_date": "2026-11-01 (page last edited)"
+    },
+    {
+     "what": "S-512 first flight early 2021, deliveries from 2023; Mach 1.6, up to 22 passengers, 6,200-mile range",
+     "when": "2017-10",
+     "url": "https://www.airport-technology.com/news/newsspike-aerospace-conducts-test-flight-of-sx-12-demonstrator-aircraft-5946216",
+     "source_date": "2017-10-10"
+    },
+    {
+     "what": "No target dates for first flight, certification or service are given",
+     "when": "2025-08",
+     "url": "https://avweb.com/aviation-news/spike-aerospace-proceeds-with-supersonic-jet/",
+     "source_date": "2025-08-18"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "First dated public coverage of S-512",
+     "date": "2013-12-27",
+     "url": "https://en.wikipedia.org/wiki/Spike_S-512",
+     "source_date": "2026-11-01 (page last edited)",
+     "elapsed_years": 0.0
+    },
+    {
+     "what": "Seven short flights of subsonic, subscale SX-1.2 demonstrator reported",
+     "date": "2017-10",
+     "url": "https://www.airport-technology.com/news/newsspike-aerospace-conducts-test-flight-of-sx-12-demonstrator-aircraft-5946216",
+     "source_date": "2017-10-10",
+     "elapsed_years": 3.8
+    },
+    {
+     "what": "Programme revived by founder; S-512 described as never built nor flown",
+     "date": "2025-05",
+     "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+     "source_date": "2025-05-15",
+     "elapsed_years": 11.3
+    },
+    {
+     "what": "Company says it is continuing S-512 Diplomat studies; no dates given",
+     "date": "2025-08",
+     "url": "https://avweb.com/aviation-news/spike-aerospace-proceeds-with-supersonic-jet/",
+     "source_date": "2025-08-18",
+     "elapsed_years": 11.6
+    },
+    {
+     "what": "First flight of S-512",
+     "date": "never (not achieved as of 2026-12-01)",
+     "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+     "source_date": "2025-05-15"
+    }
+   ],
+   "money": [
+    {
+     "what": "Total raised or spent",
+     "value": "not found",
+     "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+     "source_date": "2025-05-15"
+    }
+   ],
+   "built": "0 full-scale aircraft; one subsonic subscale demonstrator (SX-1.2) flown in 2017",
+   "outcome": "About 13 years after first announcement, no S-512 has been built or flown; every promised date (2018, 2021, 2023) was missed; company still active with no schedule.",
+   "causes": [
+    {
+     "category": "execution",
+     "explanation": "Stated cause not found. AIN reports earlier plans for first flight in 2021 and deliveries in 2023 did not happen; aircraft never built.",
+     "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+     "source_date": "2025-05-15"
+    },
+    {
+     "category": "money",
+     "explanation": "Funding level not found in public sources; no disclosed investment round located.",
+     "url": "https://www.ainonline.com/aviation-news/business-aviation/2025-05-15/spike-aerospace-resurfaces-supersonic-bizjet-candidate",
+     "source_date": "2025-05-15"
+    },
+    {
+     "category": "regulation",
+     "explanation": "Design aims to meet strict limits on supersonic flight over land; no stated link between regulation and the delays was found.",
+     "url": "https://avweb.com/aviation-news/spike-aerospace-proceeds-with-supersonic-jet/",
+     "source_date": "2025-08-18"
+    }
+   ]
+  },
+  {
+   "name": "Exosonic",
+   "start_year": 2019,
+   "start_basis": "Founded 2019 by Norris Tie; Y Combinator Winter 2020",
+   "promised": [
+    {
+     "what": "Mach 1.8, 70-seat low-boom airliner able to fly supersonic overland; to market in the mid-2030s",
+     "when": "2020-09",
+     "url": "https://flightglobal.com/fixed-wing/exosonic-developing-low-boom-supersonic-jet-possibly-to-serve-as-air-force-one/139972.article",
+     "source_date": "2020-09-01"
+    },
+    {
+     "what": "First flight date for the airliner",
+     "when": "not found",
+     "url": "https://flightglobal.com/fixed-wing/exosonic-developing-low-boom-supersonic-jet-possibly-to-serve-as-air-force-one/139972.article",
+     "source_date": "2020-09-01"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Founded",
+     "date": "2019",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08"
+    },
+    {
+     "what": "US Air Force contract for low-boom executive transport concept (value undisclosed in source)",
+     "date": "2020-09-01 (reported)",
+     "url": "https://flightglobal.com/fixed-wing/exosonic-developing-low-boom-supersonic-jet-possibly-to-serve-as-air-force-one/139972.article",
+     "source_date": "2020-09-01",
+     "elapsed_years": 1.2
+    },
+    {
+     "what": "Subscale, subsonic EX-3M Trident UAV demonstrator test flight",
+     "date": "2024-04",
+     "url": "https://www.aerotime.aero/articles/supersonic-flight-startup-exosonic-closes-down-after-running-out-of-funds/amp",
+     "source_date": "2024-11 (exact day not shown)",
+     "elapsed_years": 4.8
+    },
+    {
+     "what": "Company announces it is winding down",
+     "date": "2024-11-08",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08",
+     "elapsed_years": 5.4
+    },
+    {
+     "what": "First supersonic flight",
+     "date": "never (not achieved)",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08"
+    }
+   ],
+   "money": [
+    {
+     "what": "Venture capital raised",
+     "value": "over USD 4.5 million (as of 2024)",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08"
+    },
+    {
+     "what": "Venture capital raised (alternative figure)",
+     "value": "USD 6.5 million (as of 2024)",
+     "url": "https://www.aerotime.aero/articles/supersonic-flight-startup-exosonic-closes-down-after-running-out-of-funds/amp",
+     "source_date": "2024-11 (exact day not shown)"
+    },
+    {
+     "what": "US Air Force SBIR/AFWERX awards",
+     "value": "several small grants; total not found",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08"
+    }
+   ],
+   "built": "0 supersonic aircraft; one subscale subsonic UAV demonstrator flown",
+   "outcome": "Wound down in November 2024 after about five years, having flown only a subscale subsonic drone.",
+   "causes": [
+    {
+     "category": "money",
+     "explanation": "Company said that without further customer support it could not sustain the cash needs to make further advancements.",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08"
+    },
+    {
+     "category": "market",
+     "explanation": "Cited the valley of death between R&D and commercialization; only small Air Force SBIR grants, no larger contract.",
+     "url": "https://techcrunch.com/?p=2912756",
+     "source_date": "2024-11-08"
+    }
+   ]
+  },
+  {
+   "name": "Hermeus (Chimera engine, Quarterhorse)",
+   "start_year": 2018,
+   "start_basis": "Company founded 2018",
+   "promised": [
+    {
+     "what": "Original Quarterhorse goal: autonomous reusable vehicle at near-Mach 5 by 2026",
+     "when": "date of promise not found (reported 2025-05-27 as the original goal)",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27"
+    },
+    {
+     "what": "Mk 1 to fly in 2024; Mk 2 supersonic below Mach 3; Mk 3 above Mach 3 with in-flight turbojet-to-ramjet transition",
+     "when": "2024-01",
+     "url": "https://www.twz.com/iron-bird-rig-for-quarterhourse-hypersonic-jet-completes-tests",
+     "source_date": "2024-01-04"
+    },
+    {
+     "what": "Quarterhorse to roll out in 2023",
+     "when": "2022-11",
+     "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/",
+     "source_date": "2022-11-17"
+    },
+    {
+     "what": "Quarterhorse first flight planned for 2023, then pushed to summer 2024",
+     "when": "2022-2024",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27"
+    },
+    {
+     "what": "Quarterhorse Mk 2 to fly by end of 2025 and reach supersonic speed",
+     "when": "2025-05",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27"
+    },
+    {
+     "what": "Mk 2 expected to exceed Mach 2.5 (F100-based); Mk 3 targets above Mach 3.3 with Chimera II",
+     "when": "as of 2026-11",
+     "url": "https://en.wikipedia.org/wiki/Hermeus",
+     "source_date": "2026-11-22 (page last edited)"
+    },
+    {
+     "what": "Halcyon Mach 5 passenger aircraft: listed only as a concept; no dates found",
+     "when": "not found",
+     "url": "https://en.wikipedia.org/wiki/Hermeus",
+     "source_date": "2026-11-22 (page last edited)"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Company founded",
+     "date": "2018",
+     "url": "https://en.wikipedia.org/wiki/Hermeus",
+     "source_date": "2026-11-22 (page last edited)"
+    },
+    {
+     "what": "USD 60 million Air Force/venture funding for Quarterhorse flight test programme",
+     "date": "2021",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27"
+    },
+    {
+     "what": "Chimera turbojet-to-ramjet transition demonstrated on ground (Notre Dame Turbomachinery Laboratory)",
+     "date": "2022-11-17 (announced)",
+     "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/",
+     "source_date": "2022-11-17",
+     "elapsed_years": 4.4
+    },
+    {
+     "what": "Quarterhorse Mk 0 (non-flying) ground test campaign completed",
+     "date": "2024-01-04 (reported)",
+     "url": "https://www.twz.com/iron-bird-rig-for-quarterhourse-hypersonic-jet-completes-tests",
+     "source_date": "2024-01-04",
+     "elapsed_years": 5.5
+    },
+    {
+     "what": "Quarterhorse Mk 1 first flight (subsonic, Edwards AFB)",
+     "date": "2025-05-21",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27",
+     "elapsed_years": 6.9
+    },
+    {
+     "what": "Quarterhorse Mk 2.1 first flight (subsonic, Spaceport America)",
+     "date": "2026-03-02",
+     "url": "https://aiaa.org/2026/03/03/hermeus-achieves-first-flight-of-mk-2-1-supersonic-aircraft/",
+     "source_date": "2026-03-03",
+     "elapsed_years": 7.7
+    },
+    {
+     "what": "Series C: USD 350 million at USD 1 billion valuation",
+     "date": "2026-04-07",
+     "url": "https://builtin.com/articles/hermeus-raises-350m-series-c-20260408",
+     "source_date": "2026-04-08",
+     "elapsed_years": 7.8
+    },
+    {
+     "what": "Mk 2.1 first supersonic flight, Mach 1.21, on its third flight",
+     "date": "2026-05-26 (announced)",
+     "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+     "source_date": "2026-05-26",
+     "elapsed_years": 7.9
+    },
+    {
+     "what": "Flight above Mach 2.5 or ramjet-powered flight",
+     "date": "not achieved as of 2026-12-01",
+     "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+     "source_date": "2026-05-26"
+    }
+   ],
+   "money": [
+    {
+     "what": "Chimera engine design, build and test",
+     "value": "USD 18 million over 21 months (2022)",
+     "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/",
+     "source_date": "2022-11-17"
+    },
+    {
+     "what": "Air Force Research Laboratory contracts",
+     "value": "USD 1.5 million (2020), then USD 60 million (2021)",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27"
+    },
+    {
+     "what": "Series B",
+     "value": "USD 100 million (March 2022)",
+     "url": "https://en.wikipedia.org/wiki/Hermeus",
+     "source_date": "2026-11-22 (page last edited)"
+    },
+    {
+     "what": "Series C",
+     "value": "USD 350 million (April 2026; reported as USD 200m equity plus USD 150m debt)",
+     "url": "https://builtin.com/articles/hermeus-raises-350m-series-c-20260408",
+     "source_date": "2026-04-08"
+    },
+    {
+     "what": "Total capital raised after Series C",
+     "value": "over USD 500 million (April 2026)",
+     "url": "https://builtin.com/articles/hermeus-raises-350m-series-c-20260408",
+     "source_date": "2026-04-08"
+    }
+   ],
+   "built": "Mk 0 (ground only), Mk 1 (flew 2025), Mk 2.1 (flew, supersonic 2026); Mk 2.2 in build and test as of May 2026",
+   "outcome": "Active. Supersonic (Mach 1.21) about 8 years after founding; original near-Mach 5 by 2026 goal not met; fastest achieved speed is far below the Mach 5 target.",
+   "causes": [
+    {
+     "category": "execution",
+     "explanation": "First flight slipped from 2023 to summer 2024 to May 2025; Mk 2 supersonic target slipped from end-2025 to May 2026. Stated causes not found.",
+     "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+     "source_date": "2025-05-27"
+    },
+    {
+     "category": "physics",
+     "explanation": "Mk 2 uses a precooled F100 targeting Mach 2.5; ramjet flight above Mach 3.3 with Chimera II is left to the later, unflown Mk 3.",
+     "url": "https://en.wikipedia.org/wiki/Hermeus",
+     "source_date": "2026-11-22 (page last edited)"
+    }
+   ]
+  },
+  {
+   "name": "NASA X-59 (QueSST / Quesst)",
+   "start_year": 2016,
+   "start_basis": "Quiet Supersonic Transport project announced 2016 (per AOPA); build contract awarded 2018-04-03; elapsed_years are counted from the 2018 build contract",
+   "promised": [
+    {
+     "what": "Aircraft delivered to NASA in late 2021; community overflights from mid-2022; 55,000 ft, about 940 mph, 75 PLdB thump",
+     "when": "2018-04-03",
+     "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft",
+     "source_date": "2018-04-03"
+    },
+    {
+     "what": "Baseline: first flight November 2021 (management agreement), January 2022 (agency commitment); life-cycle cost USD 583 million",
+     "when": "2018-11",
+     "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+     "source_date": "2020-05-06"
+    },
+    {
+     "what": "Contractor estimate for first flight revised from April 2021 to August 2021",
+     "when": "2020-02",
+     "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+     "source_date": "2020-05-06"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "USD 247.5 million cost-plus-incentive-fee build contract to Lockheed Martin (sole bidder)",
+     "date": "2018-04-03",
+     "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft",
+     "source_date": "2018-04-03",
+     "elapsed_years": 0.0
+    },
+    {
+     "what": "NASA delays first flight to 2024",
+     "date": "2023-10-13 (reported)",
+     "url": "https://aiaa.org/2023/10/13/nasa-delays-test-flights-of-x-59-to-2024/",
+     "source_date": "2023-10-13",
+     "elapsed_years": 5.5
+    },
+    {
+     "what": "First flight (subsonic, Palmdale to Edwards)",
+     "date": "2025-10-28",
+     "url": "https://news.lockheedmartin.com/2025-10-28-X-59-Soars-A-New-Era-in-Supersonic-Flight-Begins",
+     "source_date": "2025-10-28",
+     "elapsed_years": 7.6
+    },
+    {
+     "what": "First supersonic flight (about Mach 1.1, 43,400 ft)",
+     "date": "2026-06-05",
+     "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+     "source_date": "2026-06-05",
+     "elapsed_years": 8.2
+    },
+    {
+     "what": "First flight at mission conditions (Mach 1.4, 55,000 ft)",
+     "date": "2026-06-12",
+     "url": "https://www.nasa.gov/blogs/quesst/2026/06/12/x-59-blog-061226/",
+     "source_date": "2026-06-12",
+     "elapsed_years": 8.2
+    },
+    {
+     "what": "Community overflights",
+     "date": "not yet started as of June 2026 sources; date not found",
+     "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+     "source_date": "2026-06-05"
+    }
+   ],
+   "money": [
+    {
+     "what": "Build contract value at award",
+     "value": "USD 247.5 million (2018)",
+     "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft",
+     "source_date": "2018-04-03"
+    },
+    {
+     "what": "Agency Baseline Commitment life-cycle cost",
+     "value": "USD 583 million (2018 baseline)",
+     "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+     "source_date": "2020-05-06"
+    },
+    {
+     "what": "Lockheed Martin estimate at completion",
+     "value": "USD 284 million as of February 2020 (15% increase)",
+     "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+     "source_date": "2020-05-06"
+    },
+    {
+     "what": "NASA contract payments since 2018 (Reuters tally, as cited by AOPA)",
+     "value": "USD 518 million (as of October 2025)",
+     "url": "https://aopa.org/news-and-media/all-news/2025/october/30/nasa-x59-makes-first-flight",
+     "source_date": "2025-10-30"
+    }
+   ],
+   "built": "1",
+   "outcome": "Flew 7.6 years after the build contract (about 4 years later than promised) and went supersonic 8.2 years after contract; acoustic validation and community overflights still ahead.",
+   "causes": [
+    {
+     "category": "execution",
+     "explanation": "NASA IG: delays resulted primarily from Lockheed Martin's inability to accurately define and execute near-term schedule plans.",
+     "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+     "source_date": "2020-05-06"
+    },
+    {
+     "category": "execution",
+     "explanation": "NASA IG: hiring qualified technical staff was hard, subcontractor parts arrived late, with supplier delivery delays and poor parts quality.",
+     "url": "https://oig.nasa.gov/docs/IG-20-015.pdf",
+     "source_date": "2020-05-06"
+    },
+    {
+     "category": "execution",
+     "explanation": "NASA cited several technical challenges identified over the course of 2023 when slipping first flight to 2024.",
+     "url": "https://aiaa.org/2023/10/13/nasa-delays-test-flights-of-x-59-to-2024/",
+     "source_date": "2023-10-13"
+    },
+    {
+     "category": "execution",
+     "explanation": "In early 2024 NASA said extra time was needed to fully integrate systems; date tied to the flight readiness review.",
+     "url": "https://aiaa.org/2024/01/25/nasa-s-x-59-moves-past-delays-towards-first-flight-this-year/",
+     "source_date": "2024-01-25"
+    },
+    {
+     "category": "money",
+     "explanation": "Contract payments reached USD 518 million, more than double the USD 247.5 million budget cited in 2018.",
+     "url": "https://aopa.org/news-and-media/all-news/2025/october/30/nasa-x59-makes-first-flight",
+     "source_date": "2025-10-30"
+    }
+   ]
+  },
+  {
+   "name": "Boom Supersonic (XB-1, Overture, Symphony)",
+   "start_year": 2014,
+   "start_basis": "Company founded 2014-09-26",
+   "promised": [
+    {
+     "what": "Mach 2.2 airliner; prototype to fly by late 2017; Virgin option on 10 aircraft",
+     "when": "2016-03-23",
+     "url": "https://techcrunch.com/2016/03/23/boom-the-startup-that-wants-to-build-supersonic-planes-just-signed-a-massive-deal-with-virgin",
+     "source_date": "2016-03-23"
+    },
+    {
+     "what": "XB-1 first flight late 2017; airliner with about 45-55 seats",
+     "when": "2016-11-16",
+     "url": "https://fortune.com/2016/11/16/boom-aviation-startup-xb1-revive-supersonic-air-travel/",
+     "source_date": "2016-11-16"
+    },
+    {
+     "what": "Airliner introduction scheduled for 2023",
+     "when": "2017-06",
+     "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "what": "XB-1 flight tests in late 2018, then 2019",
+     "when": "2017-06 and 2018-07",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)"
+    },
+    {
+     "what": "XB-1 first flight 2020; Overture Mach 2.2, 55-75 seats, first passengers 2025-2027",
+     "when": "2019-06-19",
+     "url": "https://www.flightglobal.com/strategy/paris-boom-xb-1-schedule-slips-while-jal-eyes-overture/133222.article",
+     "source_date": "2019-06-19"
+    },
+    {
+     "what": "XB-1 first flight 2021; Overture rollout 2025, type certification 2029, flights 2030",
+     "when": "2020-10-07",
+     "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "what": "United deal: Overture rollout 2025, first flight 2026, passenger service 2029",
+     "when": "2021-06-03",
+     "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+     "source_date": "2026-11-02"
+    },
+    {
+     "what": "With Symphony: production 2024, rollout 2026, first flight 2027, certification 2029",
+     "when": "2022-12",
+     "url": "https://www.airdatanews.com/united-ceo-says-boom-supersonic-airliner-wont-be-ready-this-decade/",
+     "source_date": "2026-11-02"
+    },
+    {
+     "what": "Symphony core prototype testing to begin in 2026; Series B said to fully fund Symphony development",
+     "when": "2025-12-09",
+     "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers",
+     "source_date": "2025-12-09"
+    },
+    {
+     "what": "Current Overture spec: Mach 1.7, 60-80 passengers, 4,250 nmi; no rollout, first-flight or service dates on Boom's Overture page",
+     "when": "2026-12-01 (accessed)",
+     "url": "https://boomsupersonic.com/overture",
+     "source_date": "undated page; accessed 2026-12-01"
+    },
+    {
+     "what": "Superpower turbine: first deliveries mid-2027, 25 units a year in 2028, 50 in 2029",
+     "when": "2026-10",
+     "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+     "source_date": "2026-11-02"
+    },
+    {
+     "what": "Latest official Overture first-flight date",
+     "when": "not found (2029 service was still the official timeline per United's CEO on 2026-10-28)",
+     "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+     "source_date": "2026-11-02"
+    }
+   ],
+   "milestones": [
+    {
+     "what": "Company founded",
+     "date": "2014-09-26",
+     "url": "https://en.wikipedia.org/wiki/Boom_Technology",
+     "source_date": "2026-11-25 (page last edited)",
+     "elapsed_years": 0.0
+    },
+    {
+     "what": "XB-1 design unveiled",
+     "date": "2016-11-15",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)",
+     "elapsed_years": 2.1
+    },
+    {
+     "what": "XB-1 rollout",
+     "date": "2020-10-07",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)",
+     "elapsed_years": 6.0
+    },
+    {
+     "what": "Rolls-Royce withdraws from Overture engine work",
+     "date": "2022-09-08 (reported)",
+     "url": "https://www.bloomberg.com/news/articles/2022-09-08/supersonic-flight-dealt-blow-as-rolls-royce-pulls-out-of-boom",
+     "source_date": "2022-09-08",
+     "elapsed_years": 8.0
+    },
+    {
+     "what": "Boom announces its own Symphony engine",
+     "date": "2022-12-13",
+     "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01",
+     "elapsed_years": 8.2
+    },
+    {
+     "what": "XB-1 first flight (Mojave)",
+     "date": "2024-03-22",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)",
+     "elapsed_years": 9.5
+    },
+    {
+     "what": "Overture Superfactory (Greensboro) construction completed",
+     "date": "2024",
+     "url": "https://www.airdatanews.com/united-ceo-says-boom-supersonic-airliner-wont-be-ready-this-decade/",
+     "source_date": "2026-11-02"
+    },
+    {
+     "what": "XB-1 first supersonic flight (Mach 1.1)",
+     "date": "2025-01-28",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)",
+     "elapsed_years": 10.3
+    },
+    {
+     "what": "XB-1 final flight; programme concluded",
+     "date": "2025-02-10",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)",
+     "elapsed_years": 10.4
+    },
+    {
+     "what": "Superpower gas-turbine product announced with USD 300 million round and Crusoe order for 29 units",
+     "date": "2025-12-09",
+     "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers",
+     "source_date": "2025-12-09",
+     "elapsed_years": 11.2
+    },
+    {
+     "what": "Crusoe ends the USD 1.25 billion Superpower order",
+     "date": "2026-09-25",
+     "url": "https://www.techrepublic.com/article/news-crusoe-boom-turbine-deal/",
+     "source_date": "2026-09-28",
+     "elapsed_years": 12.0
+    },
+    {
+     "what": "Superpower turbine factory unveiled in Centennial, Colorado (planned USD 150 million)",
+     "date": "2026-10-22",
+     "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+     "source_date": "2026-11-02",
+     "elapsed_years": 12.1
+    },
+    {
+     "what": "United CEO says Overture service will not happen in 2029",
+     "date": "2026-10-28",
+     "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+     "source_date": "2026-11-02",
+     "elapsed_years": 12.1
+    },
+    {
+     "what": "First firing of Symphony/Superpower Sprint Core prototype (compressor, combustor, HP turbine together)",
+     "date": "2026-11-21",
+     "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+     "source_date": "2026-11-24",
+     "elapsed_years": 12.2
+    },
+    {
+     "what": "Overture rollout and first flight",
+     "date": "not achieved as of 2026-12-01; no prototype completed",
+     "url": "https://www.airdatanews.com/united-ceo-says-boom-supersonic-airliner-wont-be-ready-this-decade/",
+     "source_date": "2026-11-02"
+    }
+   ],
+   "money": [
+    {
+     "what": "Total investment by January 2019",
+     "value": "USD 200 million (2019)",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)"
+    },
+    {
+     "what": "Total raised as stated by Wikipedia",
+     "value": "over USD 600 million (as of 2025)",
+     "url": "https://en.wikipedia.org/wiki/Boom_Technology",
+     "source_date": "2026-11-25 (page last edited)"
+    },
+    {
+     "what": "Series B round led by Darsana Capital Partners",
+     "value": "USD 300 million (December 2025)",
+     "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers",
+     "source_date": "2025-12-09"
+    },
+    {
+     "what": "Cumulative total raised after the December 2025 round",
+     "value": "not found in a primary source",
+     "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers",
+     "source_date": "2025-12-09"
+    },
+    {
+     "what": "Estimated development and certification cost of airliner and engine",
+     "value": "USD 6 billion (2019 estimate)",
+     "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "what": "Superpower backlog claimed at launch, later lost",
+     "value": "over USD 1.25 billion (December 2025); Crusoe order ended September 2026",
+     "url": "https://www.techrepublic.com/article/news-crusoe-boom-turbine-deal/",
+     "source_date": "2026-09-28"
+    },
+    {
+     "what": "XB-1 programme cost",
+     "value": "not found",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)"
+    },
+    {
+     "what": "New funding in 2026",
+     "value": "not found (no 2026 round located)",
+     "url": "https://www.insidedeeptech.com/boom-supersonic-overture-symphony-superpower-full-guide/",
+     "source_date": "2026-11-25"
+    }
+   ],
+   "built": "1 XB-1 demonstrator (retired 2025); 1 Sprint Core prototype engine core (fired 2026-11-21); 0 Overture aircraft; 0 complete Symphony engines",
+   "outcome": "Active. XB-1 went supersonic 10.3 years after founding. Overture has no prototype; 2029 service judged unachievable by United; company now leads with Superpower turbines sharing the Symphony core.",
+   "causes": [
+    {
+     "category": "engine supply",
+     "explanation": "Symphony was announced after Rolls-Royce, Pratt & Whitney, GE, CFM and Safran declined to develop a new engine, citing high capital costs.",
+     "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "category": "engine supply",
+     "explanation": "The 2021 plan had first flight in 2026; the December 2022 Symphony plan moved rollout to 2026 and first flight to 2027.",
+     "url": "https://www.airdatanews.com/united-ceo-says-boom-supersonic-airliner-wont-be-ready-this-decade/",
+     "source_date": "2026-11-02"
+    },
+    {
+     "category": "engine supply",
+     "explanation": "First core firing came about a year later than the late-2025 target; fan and low-pressure stages are still to be added.",
+     "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+     "source_date": "2026-11-24"
+    },
+    {
+     "category": "money",
+     "explanation": "Development and certification of airliner and engine were estimated at USD 6 billion in 2019, requiring further investors.",
+     "url": "https://en.wikipedia.org/wiki/Boom_Overture",
+     "source_date": "page edit date not retrieved; accessed 2026-12-01"
+    },
+    {
+     "category": "money",
+     "explanation": "Boom says Superpower turbine revenue will finance Overture certification and delivery; the USD 300 million round funds Symphony development.",
+     "url": "https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers",
+     "source_date": "2025-12-09"
+    },
+    {
+     "category": "market",
+     "explanation": "Launch turbine customer Crusoe ended its USD 1.25 billion order in September 2026; replacement deliveries are company projections.",
+     "url": "https://www.techrepublic.com/article/news-crusoe-boom-turbine-deal/",
+     "source_date": "2026-09-28"
+    },
+    {
+     "category": "execution",
+     "explanation": "XB-1 first flight slipped from late 2017 to March 2024 through engine change, added stability augmentation and safety upgrades.",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)"
+    },
+    {
+     "category": "physics",
+     "explanation": "XB-1 2018 delay attributed to challenging aerodynamics and an engine variant change (J85-21 to J85-15).",
+     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+     "source_date": "2026-10-30 (page last edited)"
+    },
+    {
+     "category": "regulation",
+     "explanation": "United's CEO cited development and FAA certification hurdles when saying 2029 service will not happen.",
+     "url": "https://www.aerotime.aero/articles/united-ceo-boom-overture-supersonic-jet-delay",
+     "source_date": "2026-11-02"
+    },
+    {
+     "category": "regulation",
+     "explanation": "US civil overland supersonic flight remains prohibited under 14 CFR 91.817; FAA only proposed a 0.11 psf boom limit on 2026-07-02.",
+     "url": "https://www.dlapiper.com/en-us/insights/publications/2026/07/proposed-faa-rule-would-allow-civil-supersonic-flight",
+     "source_date": "2026-07-06"
+    },
+    {
+     "category": "execution",
+     "explanation": "Secondary reports: Greensboro Overture factory idle while Boom prioritises turbines; Scholl said Overture might be a year or two later.",
+     "url": "https://www.insidedeeptech.com/boom-supersonic-overture-symphony-superpower-full-guide/",
+     "source_date": "2026-11-25"
+    }
+   ]
+  }
+ ],
+ "speed_evidence": [
+  {
+   "claim": "Hermeus Chimera engine: time and cost from start to ground test",
+   "value": "Designed, built and tested in 21 months for USD 18 million; turbojet-to-ramjet transition shown on the ground",
+   "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/",
+   "source_date": "2022-11-17"
+  },
+  {
+   "claim": "Hermeus Chimera base engine",
+   "value": "Built around an off-the-shelf J85 turbojet; about 15% of parts 3D printed; mode switch took about five seconds",
+   "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379855/",
+   "source_date": "2022-11-17"
+  },
+  {
+   "claim": "Hermeus Quarterhorse Mk 0 (non-flying)",
+   "value": "Designed and built in six months; all test objectives completed in 37 days of testing at AEDC, Tennessee; reported 2024-01-04",
+   "url": "https://www.twz.com/iron-bird-rig-for-quarterhourse-hypersonic-jet-completes-tests",
+   "source_date": "2024-01-04"
+  },
+  {
+   "claim": "Hermeus Quarterhorse Mk 1 first flight",
+   "value": "2025-05-21 at Edwards AFB; company says clean-sheet design to flight-ready in just over a year; flew about a year later than the summer 2024 target",
+   "url": "https://www.defensenews.com/air/2025/05/27/hermeus-notches-first-flight-of-quarterhorse-high-speed-aircraft/",
+   "source_date": "2025-05-27"
+  },
+  {
+   "claim": "Hermeus Quarterhorse Mk 2.1 first flight",
+   "value": "2026-03-02 at Spaceport America, about nine months after Mk 1's first flight",
+   "url": "https://aiaa.org/2026/03/03/hermeus-achieves-first-flight-of-mk-2-1-supersonic-aircraft/",
+   "source_date": "2026-03-03"
+  },
+  {
+   "claim": "Hermeus Quarterhorse Mk 2.1 first supersonic flight",
+   "value": "Mach 1.21 on its third flight, announced 2026-05-26; under three months after first flight and 364 days after Mk 1's first flight",
+   "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+   "source_date": "2026-05-26"
+  },
+  {
+   "claim": "Hermeus Quarterhorse Mk 2.2 / Mk 2.3 status",
+   "value": "Mk 2.2 being built and tested, Mk 2.3 to follow; no flight date found",
+   "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+   "source_date": "2026-05-26"
+  },
+  {
+   "claim": "Boom XB-1: programme start",
+   "value": "Company founded 2014-09-26; XB-1 design unveiled 2016-11-15 with first flight then planned for late 2017; internal XB-1 start date not found",
+   "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+   "source_date": "2026-10-30 (page last edited)"
+  },
+  {
+   "claim": "Boom XB-1: rollout",
+   "value": "2020-10-07 (3.9 years after unveiling)",
+   "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+   "source_date": "2026-10-30 (page last edited)"
+  },
+  {
+   "claim": "Boom XB-1: first flight",
+   "value": "2024-03-22 (7.4 years after unveiling; 3.5 years after rollout)",
+   "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+   "source_date": "2026-10-30 (page last edited)"
+  },
+  {
+   "claim": "Boom XB-1: first supersonic flight",
+   "value": "2025-01-28, Mach 1.1 (8.2 years after unveiling; 10.3 years after company founding)",
+   "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
+   "source_date": "2026-10-30 (page last edited)"
+  },
+  {
+   "claim": "Boom Symphony engine: announcement to first core firing",
+   "value": "Announced 2022-12-13; Sprint Core first fired 2026-11-21 (3.9 years); full engine not yet built",
+   "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
+   "source_date": "2026-11-24"
+  },
+  {
+   "claim": "NASA X-59: contract date",
+   "value": "2018-04-03, USD 247.5 million, delivery promised late 2021",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-contract-to-build-quieter-supersonic-aircraft",
+   "source_date": "2018-04-03"
+  },
+  {
+   "claim": "NASA X-59: first flight date",
+   "value": "2025-10-28 (7.6 years after contract)",
+   "url": "https://news.lockheedmartin.com/2025-10-28-X-59-Soars-A-New-Era-in-Supersonic-Flight-Begins",
+   "source_date": "2025-10-28"
+  },
+  {
+   "claim": "NASA X-59: first supersonic flight",
+   "value": "2026-06-05 (8.2 years after contract)",
+   "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+   "source_date": "2026-06-05"
+  },
+  {
+   "claim": "FAA type certification, HondaJet HA-420: application date",
+   "value": "Applied 2006-10-11 (clean-sheet light business jet, Part 23)",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2015-04-01/pdf/2015-07502.pdf",
+   "source_date": "2015-04-01"
+  },
+  {
+   "claim": "FAA type certification, HondaJet HA-420: certificate date",
+   "value": "FAA type certificate presented 2015-12-09: 9.2 years after application",
+   "url": "https://www.ainonline.com/aviation-news/business-aviation/2015-12-10/faa-type-certificate-issued-ha-420-hondajet",
+   "source_date": "2015-12-10"
+  },
+  {
+   "claim": "FAA type certification, Gulfstream GVII-G500: application date",
+   "value": "Applied 2012-03-29 (clean-sheet large business jet, Part 25)",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2015-10-05/pdf/2015-25276.pdf",
+   "source_date": "2015-10-05"
+  },
+  {
+   "claim": "FAA type certification, Gulfstream GVII-G500: certificate date",
+   "value": "FAA type and production certificates 2018-07-20: 6.3 years after application",
+   "url": "https://gd.com/Articles/2018/07/20/gulfstream-g500-earns-both-type-and-production-certificates-us-federal",
+   "source_date": "2018-07-20"
+  },
+  {
+   "claim": "FAA type certification, Bombardier CSeries BD-500 (now Airbus A220): FAA application date",
+   "value": "Applied to FAA 2009-12-10 (clean-sheet transport, Part 25)",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2014-09-12/pdf/2014-21789.pdf",
+   "source_date": "2014-09-12"
+  },
+  {
+   "claim": "FAA type certification, Bombardier CS100: validation date",
+   "value": "Transport Canada type certificate December 2015; FAA and EASA type validation announced 2016-06-15: 6.5 years after FAA application",
+   "url": "https://www.ainonline.com/aviation-news/air-transport/2016-06-16/bombardier-cs100-gains-faa-easa-approval",
+   "source_date": "2016-06-16"
+  },
+  {
+   "claim": "US overland supersonic rule (context for civil certification)",
+   "value": "FAA NPRM 'Enabling Supersonic Overland Flight' published 2026-07-02 (91 FR 40470) under EO 14304 of 2025-06-06; proposes 0.11 psf boom limit in place of the ban; comments closed 2026-08-17; not final",
+   "url": "https://www.dlapiper.com/en-us/insights/publications/2026/07/proposed-faa-rule-would-allow-civil-supersonic-flight",
+   "source_date": "2026-07-06"
+  }
+ ]
+}

@@ -39,7 +39,7 @@ HEALTH_LABELS = {
     "inlet_recovery": "Inlet pressure recovery", "comp_eff": "Compressor efficiency",
     "comp_flow": "Compressor flow capacity", "turb_eff": "Turbine efficiency",
     "turb_flow": "Turbine flow capacity", "burner_eff": "Main-burner efficiency",
-    "ram_eff": "Ram-burner efficiency", "nozzle_cv": "Nozzle velocity coefficient",
+    "ram_eff": "Afterburner efficiency", "nozzle_cv": "Nozzle velocity coefficient",
 }
 
 
@@ -179,7 +179,7 @@ class Engine:
         else:
             mfr = None
             m_bleed = 0.0
-            m_supply = 0.92 * gas.throat(Tt2, Pt2)[3] * a["inlet_throat_frac"] * sz.capture_area
+            m_supply = 0.92 * gas.throat(Tt2, Pt2)[3] * (a["inlet_throat_frac"] + a["inlet_aux_frac"]) * sz.capture_area
 
         # --- core: compressor, burner, turbine ----------------------------------------
         door_core = clip((a["cit_max"] - Tt2) / (a["cit_max"] - a["cit_close_start"]), 0.0, 1.0)
@@ -217,7 +217,9 @@ class Engine:
             door_byp, excess = 0.0, 0.0
         else:
             excess = max(m_supply - m_core, 0.0)
-            if not core_on:
+            if not a["use_bypass"]:
+                door_byp = 0.0 if core_on else 1.0
+            elif not core_on:
                 door_byp = 1.0
             else:
                 door_byp = clip((a["epr_door_closed"] - epr) / (a["epr_door_closed"] - a["epr_door_open"]), 0.0, 1.0)

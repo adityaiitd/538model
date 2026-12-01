@@ -7,8 +7,8 @@ const fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
 const PAGE = 'file://' + path.join(ROOT, 'walkthrough', 'index.html');
-const CHAPTERS = ['start', 'atmosphere', 'inlet', 'compressor', 'burner', 'turbine', 'ram', 'nozzle', 'cooling', 'twin', 'mission', 'trust'];
-const SLIDER = { start: 2.9, atmosphere: 20, inlet: 3.2, compressor: 20, burner: 30, turbine: 2.6, ram: 3.0, nozzle: 24, cooling: 12, mission: 30 };
+const CHAPTERS = ['glance', 'start', 'atmosphere', 'inlet', 'compressor', 'burner', 'turbine', 'ram', 'nozzle', 'cooling', 'twin', 'mission', 'body', 'boom', 'cost', 'plan', 'trust'];
+const SLIDER = { start: 2.2, atmosphere: 18, inlet: 2.6, compressor: 20, burner: 30, turbine: 2.4, ram: 34, nozzle: 24, cooling: 12, mission: 30, body: 2, boom: 20, cost: 2, plan: 2 };
 
 async function shoot(browser, outDir, opts) {
   const ctx = await browser.newContext({ viewport: opts.viewport, deviceScaleFactor: opts.scale, colorScheme: opts.scheme });

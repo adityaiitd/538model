@@ -21,7 +21,7 @@ import json
 import time
 from pathlib import Path
 
-from m4 import pagedata, plots, report, studies
+from m4 import cost, pagedata, plan, plots, program, program_report, report, studies
 from m4.architecture import trade
 from m4.assumptions import Assumptions
 from m4.engine import HEALTH_LABELS
@@ -105,6 +105,19 @@ def main(argv=None):
     R["mission_twin"] = studies.mission_twin(design, DATA / "sensor_stream_sample.csv")
     R["twin_accuracy"] = max(abs(b["final"][b["component"]] + b["severity"]) for b in R["break_it"])
 
+    stage("Aircraft studies: seats, cruise speed, boom, noise, route, cost, plan")
+    R["growth"] = program.growth_study(a)
+    R["geometry"] = R["growth"][0]["geometry"]
+    R["mach_sweep"] = program.mach_sweep(a, closure["range_asked"])
+    R["boom"] = program.boom_study(a, design, R["geometry"], R["mach_sweep"])
+    R["noise"] = program.noise_study(a, design)
+    R["route"] = program.route_study(a, design)
+    R["aircraft_checks"] = program.aircraft_checks(a)
+    R["cost"] = R["growth"][0]["cost"]
+    R["plan"] = plan.plan()
+    R["sources"] = program.curated()
+    R["glance"] = program_report.glance(R)
+
     if args.quick:
         stage("Sensitivity study skipped (--quick)")
         R["sensitivity"] = []
@@ -147,6 +160,8 @@ def main(argv=None):
 
     stage("Writing the report")
     (DOCS / "design_report.md").write_text(report.design_report(R))
+    program_report.write_all(R, DOCS, PLOTS)
+    (DATA / "program.json").write_text(json.dumps(pagedata._r(pagedata.program(R), 5), indent=1))
     if R["sensitivity"]:
         (DOCS / "assumptions.md").write_text(report.assumptions_doc(R))
 

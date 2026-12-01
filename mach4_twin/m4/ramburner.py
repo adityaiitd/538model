@@ -33,6 +33,6 @@ class RamBurner:
             f_add = max(self.f_max - f_in, 0.0)
             T_out = temperature_after_fuel(gas, T_in, f_in, f_add, self.lhv, efficiency)
         heating_loss = 0.5 * gas.gamma(T_in, f_in) * mach_in ** 2 * (T_out / T_in - 1.0)
-        P_out = P_in * self.pi_cold * (1.0 - heating_loss)
+        P_out = P_in * self.pi_cold * (1.0 - min(heating_loss, 0.5))
         return T_out, P_out, f_in + f_add
     # [/tutorial]

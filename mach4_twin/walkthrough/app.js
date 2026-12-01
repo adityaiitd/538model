@@ -52,6 +52,9 @@ const GLOSS = {
   face: ['Engine face', 'The front of the compressor, where the inlet ends.'],
   twin: ['Digital twin', 'A computer model kept in step with one particular real machine by its sensor readings, so it can report that machine\'s condition.'],
   thrust: ['Thrust', 'The forward push an engine gives.'],
+  boom: ['Sonic boom', 'The thump heard on the ground when the shock waves from an aircraft flying faster than sound pass over.'],
+  decibel: ['Decibel (dB)', 'A unit of loudness. Ten more decibels sounds about twice as loud.'],
+  breakeven: ['Break-even', 'The price at which income just covers cost.'],
   kn: ['Kilonewton (kN)', 'A unit of force. One kilonewton is roughly the weight of 100 kilograms.'],
   isp: ['Specific impulse', 'A measure of fuel efficiency: how many seconds one kilogram of fuel can hold up one kilogram of weight. Higher is better.'],
   drag: ['Drag', 'The force of the air resisting the aircraft\'s motion.'],
@@ -115,7 +118,7 @@ function tcol(T, a) {
 /* ---------- the cutaway ---------- */
 const PARTS = {
   air: [0.0, 0.10, 'OUTSIDE AIR'], inlet: [0.085, 0.40, 'INLET'], compressor: [0.405, 0.53, 'COMPRESSOR'],
-  burner: [0.53, 0.59, 'BURNER'], turbine: [0.59, 0.665, 'TURBINE'], ram: [0.385, 0.85, 'RAM DUCT + RAM BURNER'],
+  burner: [0.53, 0.59, 'BURNER'], turbine: [0.59, 0.665, 'TURBINE'], ram: META.use_bypass ? [0.385, 0.85, 'RAM DUCT + RAM BURNER'] : [0.665, 0.85, 'AFTERBURNER'],
   nozzle: [0.84, 1.0, 'NOZZLE'],
 };
 const HEALTH_PART = { comp_eff: 'compressor', comp_flow: 'compressor', turb_eff: 'turbine', turb_flow: 'turbine', inlet_recovery: 'inlet', ram_eff: 'ram' };
@@ -128,13 +131,17 @@ const Stage = (() => {
   const X = x => padL + x * (W - padL - padR), Y = (r, s) => cy - s * r * R;
   const poly = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const a = pts[i - 1], b = pts[i]; return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return pts[pts.length - 1][1]; };
   let xTip = 0.1, rT = 0.6, rE = 0.9, G = {};
+  const BY = !!META.use_bypass, RW = BY ? 0.88 : 0.66;
   function geometry() {
     const m = S.mach || 0;
     xTip = 0.085 + 0.03 * (m / 4);
-    rT = clamp(0.88 * Math.sqrt((S.a8 || 0.5) / META.duct_area), 0.34, 0.86);
-    rE = clamp(0.88 * 0.8 * Math.sqrt((S.a9 || 0.6) / META.duct_area), rT, 1.08);
+    rT = clamp(RW * Math.sqrt((S.a8 || 0.5) / META.duct_area), 0.3, RW - 0.02);
+    rE = clamp(RW * 0.8 * Math.sqrt((S.a9 || 0.6) / META.duct_area), rT, BY ? 1.08 : 0.95);
     G.spike = [[xTip, 0], [0.27, 0.46], [0.33, 0.42], [0.40, 0.20], [0.64, 0.20], [0.70, 0]];
-    G.wall = [[0.235, 0.80], [0.30, 0.84], [0.40, 0.88], [0.84, 0.88], [0.905, rT], [1.0, rE]];
+    G.wall = BY ? [[0.235, 0.80], [0.30, 0.84], [0.40, 0.88], [0.84, 0.88], [0.905, rT], [1.0, rE]]
+      : [[0.235, 0.80], [0.30, 0.80], [0.40, 0.56], [0.70, 0.56], [0.74, 0.66], [0.84, 0.66], [0.905, rT], [1.0, rE]];
+    G.skin = BY ? [[0.235, 0.80], [0.34, 1.0], [0.86, 1.0], [1.0, Math.max(rE + 0.05, 0.9)]]
+      : [[0.235, 0.80], [0.32, 0.90], [0.42, 0.70], [0.70, 0.70], [0.75, 0.80], [0.86, 0.80], [1.0, Math.max(rE + 0.05, 0.72)]];
     const r0 = 0.80 * Math.sqrt(S.capture_ratio == null ? 1.0 : clamp(S.capture_ratio, 0.4, 1));
     G.capture = [[0, r0], [0.235, 0.80]];
   }
@@ -166,7 +173,7 @@ const Stage = (() => {
     if (!p.route) p.route = u < prof.c ? 1 : (u < prof.c + prof.b ? 2 : 3);
     if (p.route === 3) {  /* dumped overboard through vents */
       const t = clamp((x - 0.385) / 0.06, 0, 1);
-      return [lerp(pre, 1.06 + 0.10 * u, t), S.Tt2, S.P0 * 1.5];
+      return [lerp(pre, (BY ? 1.06 : 0.96) + 0.10 * u, t), S.Tt2, S.P0 * 1.5];
     }
     const cfrac = prof.c > 0 ? clamp(u / prof.c, 0, 1) : 0, bfrac = prof.b > 0 ? clamp((u - prof.c) / prof.b, 0, 1) : 0;
     const merged = p.route === 1 ? cfrac * prof.cs : prof.cs + bfrac * (1 - prof.cs);
@@ -217,9 +224,10 @@ const Stage = (() => {
     if (ramHeat > 0.02) {
       const g = ctx.createLinearGradient(X(0.70), 0, X(1.12), 0);
       g.addColorStop(0, tcol(s.Tt7, 0)); g.addColorStop(0.18, tcol(s.Tt7, 0.42 * ramHeat)); g.addColorStop(0.62, tcol(s.Tt7, 0.30 * ramHeat)); g.addColorStop(1, tcol(s.T9, 0));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(X(0.70), Y(0.84, 1));
-      [[0.84, 0.86], [0.905, rT * 0.96], [1.0, rE * 0.96], [1.12, rE * 1.02]].forEach(p => ctx.lineTo(X(p[0]), Y(p[1], 1)));
-      [[1.12, rE * 1.02], [1.0, rE * 0.96], [0.905, rT * 0.96], [0.84, 0.86], [0.70, 0.84]].forEach(p => ctx.lineTo(X(p[0]), Y(p[1], -1)));
+      const w70 = wallR(0.70) * 0.95, w84 = wallR(0.84) * 0.97;
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(X(0.70), Y(w70, 1));
+      [[0.76, w84], [0.84, w84], [0.905, rT * 0.96], [1.0, rE * 0.96], [1.12, rE * 1.02]].forEach(p => ctx.lineTo(X(p[0]), Y(p[1], 1)));
+      [[1.12, rE * 1.02], [1.0, rE * 0.96], [0.905, rT * 0.96], [0.84, w84], [0.76, w84], [0.70, w70]].forEach(p => ctx.lineTo(X(p[0]), Y(p[1], -1)));
       ctx.closePath(); ctx.fill();
     }
     if (core && s.Tt4 > s.Tt3 + 50) [1, -1].forEach(sg => {
@@ -237,8 +245,8 @@ const Stage = (() => {
     }
     // structure
     ctx.lineWidth = lw; ctx.strokeStyle = col['stage-line']; ctx.fillStyle = col['stage-2']; ctx.lineJoin = 'round';
-    band([[0.235, 0.80], [0.34, 1.0], [0.86, 1.0], [1.0, Math.max(rE + 0.05, 0.9)], [1.0, rE], [0.905, rT], [0.84, 0.88], [0.40, 0.88], [0.30, 0.84]]);
-    band([[0.385, 0.55], [0.41, 0.52], [0.66, 0.52], [0.678, 0.55], [0.66, 0.58], [0.41, 0.58]]);
+    band(G.skin.concat(G.wall.slice().reverse()));
+    if (BY) band([[0.385, 0.55], [0.41, 0.52], [0.66, 0.52], [0.678, 0.55], [0.66, 0.58], [0.41, 0.58]]);
     path(G.spike, true); ctx.fill(); ctx.stroke();
     // blades
     phase = (phase + (dt || 0) * (0.4 + 2.2 * (s.n || 0)) * (core ? 1 : 0)) % 1;
@@ -251,10 +259,9 @@ const Stage = (() => {
     }));
     // doors, flame holders
     ctx.strokeStyle = col['stage-ink']; ctx.lineWidth = lw * 1.8;
-    door(0.398, 0.205, 0.515, s.door_core == null ? 1 : s.door_core, false);
-    door(0.398, 0.585, 0.875, s.door_bypass || 0, true);
+    if (BY) { door(0.398, 0.205, 0.515, s.door_core == null ? 1 : s.door_core, false); door(0.398, 0.585, 0.875, s.door_bypass || 0, true); }
     ctx.lineWidth = lw * 1.4; ctx.strokeStyle = col['stage-ink2'];
-    [0.3, 0.58, 0.82].forEach(f => [1, -1].forEach(sg => { const r = f * 0.86, d = W * 0.008; ctx.beginPath(); ctx.moveTo(X(0.712) + d, Y(r, sg) - d * 0.7); ctx.lineTo(X(0.712), Y(r, sg)); ctx.lineTo(X(0.712) + d, Y(r, sg) + d * 0.7); ctx.stroke(); }));
+    [0.3, 0.58, 0.82].forEach(f => [1, -1].forEach(sg => { const r = f * wallR(0.72) * 0.98, d = W * 0.008; ctx.beginPath(); ctx.moveTo(X(0.712) + d, Y(r, sg) - d * 0.7); ctx.lineTo(X(0.712), Y(r, sg)); ctx.lineTo(X(0.712) + d, Y(r, sg) + d * 0.7); ctx.stroke(); }));
     // shock waves
     if ((s.mach || 0) > 1.02) {
       ctx.strokeStyle = 'rgba(210,235,255,0.85)'; ctx.lineWidth = lw * 1.3;
@@ -280,7 +287,7 @@ const Stage = (() => {
       ctx.fillStyle = col.stage; ctx.globalAlpha = 0.62;
       ctx.fillRect(0, 0, X(hp[0]), H); ctx.fillRect(X(hp[1]), 0, W - X(hp[1]), H);
       const key = fault ? HEALTH_PART[fault] : part;
-      if (key === 'ram') ctx.fillRect(X(0.405), Y(0.515, 1), X(0.665) - X(0.405), 2 * 0.515 * R);
+      if (key === 'ram' && BY) ctx.fillRect(X(0.405), Y(0.515, 1), X(0.665) - X(0.405), 2 * 0.515 * R);
       if (key === 'compressor' || key === 'burner' || key === 'turbine') { ctx.fillRect(X(hp[0]), 0, X(hp[1]) - X(hp[0]), Y(0.585, 1)); ctx.fillRect(X(hp[0]), Y(0.585, -1), X(hp[1]) - X(hp[0]), H); }
       ctx.globalAlpha = 1;
       ctx.strokeStyle = col.accent; ctx.lineWidth = lw * 2;
@@ -291,16 +298,16 @@ const Stage = (() => {
       const label = hp[2], tw = ctx.measureText(label).width, mid = (X(hp[0]) + X(hp[1])) / 2;
       ctx.textAlign = 'left'; ctx.fillText(label, clamp(mid - tw / 2, 6, W - tw - 6), top - 6);
     }
-    if (part === 'cooling') { ctx.strokeStyle = col.accent; ctx.lineWidth = lw * 2.2; [1, -1].forEach(sg => { ctx.beginPath(); ctx.moveTo(X(0.235), Y(0.80, sg)); [[0.34, 1.0], [0.86, 1.0], [1.0, Math.max(rE + 0.05, 0.9)]].forEach(p => ctx.lineTo(X(p[0]), Y(p[1], sg))); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(0.70), Y(0.88, sg)); ctx.lineTo(X(0.84), Y(0.88, sg)); ctx.lineTo(X(0.905), Y(rT, sg)); ctx.lineTo(X(1.0), Y(rE, sg)); ctx.stroke(); }); }
+    if (part === 'cooling') { ctx.strokeStyle = col.accent; ctx.lineWidth = lw * 2.2; [1, -1].forEach(sg => { ctx.beginPath(); G.skin.forEach((p, i) => { i ? ctx.lineTo(X(p[0]), Y(p[1], sg)) : ctx.moveTo(X(p[0]), Y(p[1], sg)); }); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(0.70), Y(wallR(0.70), sg)); [0.74, 0.84, 0.905, 1.0].forEach(x => ctx.lineTo(X(x), Y(wallR(x), sg))); ctx.stroke(); }); }
     if (part === 'twin') {   /* where the sensors sit */
       ctx.fillStyle = col.accent; ctx.strokeStyle = col.stage; ctx.lineWidth = 2;
-      [[0.375, 0.6], [0.465, 0.52], [0.527, 0.36], [0.652, 0.36], [0.82, 0.86], [0.905, rT], [0.56, 0.52], [0.74, 0.86]].forEach(p => { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1], 1), clamp(W / 190, 3.5, 6), 0, 6.2832); ctx.fill(); ctx.stroke(); });
+      [[0.375, 0.6], [0.465, 0.52], [0.527, 0.36], [0.652, 0.36], [0.82, wallR(0.82)], [0.905, rT], [0.56, 0.52], [0.76, wallR(0.76)]].forEach(p => { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1], 1), clamp(W / 190, 3.5, 6), 0, 6.2832); ctx.fill(); ctx.stroke(); });
     }
     // part names and station probes
     if (W >= 880 && !hp) {
       ctx.fillStyle = col['stage-ink2']; ctx.font = '600 11px ui-monospace,Menlo,Consolas,monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      [['INLET', 0.20], ['COMPRESSOR', 0.463], ['BURNER', 0.562], ['TURBINE', 0.626], ['RAM BURNER', 0.775], ['NOZZLE', 0.925]].forEach(l => ctx.fillText(l[0], X(l[1]), cy + 1.08 * R + 6));
-      ctx.textBaseline = 'bottom'; ctx.fillText('RAM DUCT (AROUND THE CORE)', X(0.53), cy - 1.08 * R - 6);
+      [['INLET', 0.20], ['COMPRESSOR', 0.463], ['BURNER', 0.562], ['TURBINE', 0.626], [BY ? 'RAM BURNER' : 'AFTERBURNER', 0.775], ['NOZZLE', 0.925]].forEach(l => ctx.fillText(l[0], X(l[1]), cy + 1.08 * R + 6));
+      if (BY) { ctx.textBaseline = 'bottom'; ctx.fillText('RAM DUCT (AROUND THE CORE)', X(0.53), cy - 1.08 * R - 6); }
     }
     if (W >= 760 && document.getElementById('app').dataset.depth !== 'plain') {
       ctx.font = '600 11px ui-monospace,Menlo,Consolas,monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -418,7 +425,7 @@ const EXPLAIN = {
     ['return T_out, work', 'Exit temperature, and the work sent down the shaft.'],
     ['def flow_per_pressure', 'How much gas can squeeze through the turbine\'s first row of blades.'],
     ['return self.area_per_flow', 'Gas cannot be pushed through a gap faster than the speed of sound. It reaches that speed between these blades, so the gaps are passing all they can. "flow_health" lets the twin model worn blades.']],
-  ramburner: [['def burn', 'One function for both afterburner and ramjet duty.'],
+  ramburner: [['def burn', 'The afterburner in one function.'],
     ['efficiency = self.eta', 'How completely the fuel burns. The twin can lower this to model a worn burner.'],
     ['T_out = max(T_target', 'Aim for the temperature the throttle asks for.'],
     ['f_add = fuel_to_reach', 'Use the same energy balance as the main burner to find the fuel.'],
@@ -451,6 +458,39 @@ const EXPLAIN = {
     ['x_new = x + K @ residual', '"residual" is real reading minus predicted reading. Move the guess to shrink it.'],
     ['P_new = ', 'Having learned something, the twin is now a little more certain.'],
     ['return x_new, P_new', 'The improved guess and its uncertainty, ready for the next second of data.']],
+  airframe: [['abreast = seats_abreast', 'How many seats sit side by side: two up to 36 seats, three up to 72, four beyond.'],
+    ['cabin_w = ', 'Cabin width: the seats, one aisle and a little clearance.'],
+    ['d = cabin_w', 'Add the wall thickness to get the outside width of the body.'],
+    ['rows = math.ceil', 'Number of rows, rounded up.'],
+    ['cabin_l = ', 'Cabin length: rows times the space each row takes, plus room for doors, a galley and toilets.'],
+    ['nose, deck, tail', 'A pointed nose, the flight deck, and a long tapering tail, each sized from the body width.'],
+    ['length = nose', 'Add them up: the length of the aircraft.'],
+    ['S = mtow', 'Wing area: take-off mass divided by how much each square metre of wing is asked to carry.'],
+    ['span = math.sqrt', 'Wingspan, for a short, wide triangular wing of that area.'],
+    ['c_root = ', 'Length of the wing where it meets the body.']],
+  boom: [['def boom', 'Given speed, height, mass and length, how strong is the boom on the ground?'],
+    ['cal = cal or', 'Load the one constant that was fitted to Concorde\'s measured boom.'],
+    ['cutoff = cutoff_mach', 'Work out the speed below which the boom bends away at this height.'],
+    ['if mach <= cutoff', 'Slower than that, nothing reaches the ground.'],
+    ['if not cal.get', 'If the Concorde figure is missing, say so and do not guess.'],
+    ['dp = cal["c"]', 'The formula: heavier, shorter, lower-flying aircraft make a stronger boom.'],
+    ['if src("concorde_boom_pldb")', 'If Concorde\'s published loudness is available…'],
+    ['pl = src("concorde_boom_pldb") +', '…scale it: doubling the pressure adds 6 decibels.'],
+    ['"overpressure": dp', 'Hand back the pressure, the loudness and the boom-free speed.']],
+  cost: [['k = {"low"', 'Pick the low, likely or high set of assumptions.'],
+    ['fuel_price = src', 'Look up the published fuel price.'],
+    ['fuel = trip_fuel', 'Fuel for the trip, times its price.'],
+    ['maintenance = ', 'Upkeep for each hour of flying: mechanics, parts and the engines.'],
+    ['crew = ', 'Two pilots and cabin crew, paid for the flight plus an hour on the ground.'],
+    ['flights = ', 'How many of these flights one aircraft makes in a year.'],
+    ['aircraft = price', 'The yearly cost of owning and insuring the aircraft, shared between those flights.'],
+    ['other = 0.10', 'Overhead, airport charges and navigation fees.'],
+    ['total = other_base', 'Everything one flight costs.'],
+    ['paying = seats', 'Not every seat is sold. This is how many passengers share the bill.']],
+  plan: [['{"id": "G3"', 'A gate has a name and the month it is due.'],
+    ['"deliver":', 'What must exist by then.'],
+    ['"status":', 'How realistic the date is, and which published evidence backs that label.'],
+    ['"kill":', 'The test result that would stop the programme at this gate.']],
 };
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 $$('.code[data-snippet]').forEach(host => {
@@ -482,7 +522,7 @@ const MS = { timer: null, charts: [] };
 let playTimer = null;
 
 const CH = [
-  { id: 'start', nav: 'The whole engine', update() {
+  { id: 'start', nav: 'The engine', update() {
       const m = val('start'), s = atMach(m); out('start', 'Mach ' + fx(m, 2)); big('start', fkN(s.thrust));
       $('#l-start').innerHTML = 'thrust from one engine, in ' + (MODE[s.mode] || s.mode).toLowerCase() + ' mode';
       table('start', commonRows(s).concat([['Air through the core', fx(s.m_core, 1) + ' kg/s'], ['Air through the ram duct', fx(s.m_bypass, 1) + ' kg/s'],
@@ -496,7 +536,7 @@ const CH = [
       Stage.set(rowInterp(SW, 'alt', km * 1000 + (km > 0 ? 0 : -1))); } },
   { id: 'inlet', nav: 'Inlet', update() {
       const m = val('inlet'), s = atMach(m); out('inlet', 'Mach ' + fx(m, 2)); big('inlet', fX(s.Pt2 / s.P0, s.Pt2 / s.P0 < 10 ? 1 : 0));
-      setv('in_pr', fx(s.Pt2 / s.P0, s.Pt2 / s.P0 < 10 ? 1 : 0) + ' times'); setv('in_T', fC(s.Tt2)); setv('in_rec', fPct(s.pi_inlet));
+      setv('in_pr', fx(s.Pt2 / s.P0, s.Pt2 / s.P0 < 10 ? 1 : 0) + ' times'); setv('in_T', fC(s.Tt2)); setv('in_rec', fPct(s.pi_inlet)); setv('in_T3', fC(atMach(META.cruise_mach).Tt2));
       table('inlet', [['Flight Mach number', fx(s.mach, 2)], ['Outside pressure', fkPa(s.P0)], ['Outside temperature', fK(s.T0)], ['Pressure at engine face', fkPa(s.Pt2)],
         ['Temperature at engine face', fK(s.Tt2)], ['Pressure recovery', fx(s.pi_inlet, 3)], ['Slanted shock angles', (s.shock_betas || []).length ? s.shock_betas.map(b => fx(b) + '°').join(', ') : 'none'],
         ['Mach number at the final shock', fx(s.m_terminal, 2)], ['Share of the oncoming air captured', s.capture_ratio == null ? 'set by engine demand' : fPct(s.capture_ratio)]]);
@@ -519,17 +559,19 @@ const CH = [
   { id: 'turbine', nav: 'Turbine', update() {
       const m = val('turbine'), s = atMach(m), s0 = atMach(0); out('turbine', 'Mach ' + fx(m, 2)); big('turbine', fX(s.epr, 2));
       setv('t_over', fx(Math.round((s0.Tt4 - LIM.blade_t_max) / 10) * 10) + ' degrees'); setv('t_epr0', fx(s0.epr, 1) + ' times'); setv('t_epr', fx(s.epr, 2) + ' times');
-      setv('t_T4', fC(s.Tt4)); setv('t_T4max', fC(LIM.t4_max)); const s3 = atMach(3); setv('t_epr3', fx(s3.epr, 1) + ' times'); setv('in_pr3', fx(s3.Pt2 / s3.P0) + ' times');
+      setv('t_T4', fC(s.Tt4)); setv('t_T4max', fC(LIM.t4_max)); const s3 = atMach(META.cruise_mach); setv('t_epr3', fx(s3.epr, 1) + ' times'); setv('in_pr3', fx(s3.Pt2 / s3.P0) + ' times');
       table('turbine', [['Flight Mach number', fx(s.mach, 2)], ['Air temperature entering the core', fK(s.Tt2)], ['Compressor pressure ratio', fx(s.pr_comp, 2)], ['Turbine inlet temperature', fK(s.Tt4)],
         ['Turbine exit temperature', fK(s.Tt5)], ['Core pressure boost (out / in)', fx(s.epr, 2)], ['Shaft speed', fPct(s.n, 1)], ['Margin to turbine inlet limit', fx(s.margin_t4) + ' K'], ['Compressor surge margin', fx(s.margin_surge, 1) + '%']]);
       Stage.set(s); } },
-  { id: 'ram', nav: 'Ram duct', update() {
-      const m = val('ram'), s = atMach(m); out('ram', 'Mach ' + fx(m, 2)); big('ram', fPct(s.bypass_share));
-      setv('r_share', fPct(s.bypass_share)); setv('r_T7', fC(s.Tt7)); setv('cit', fC(LIM.cit_max));
-      setv('r_doors', fPct(s.door_bypass) + ' open (outer) and ' + fPct(s.door_core) + ' open (inner)');
-      table('ram', [['Flight Mach number', fx(s.mach, 2)], ['Outer (ram-duct) doors open', fPct(s.door_bypass)], ['Inner (core) doors open', fPct(s.door_core)], ['Air through the core', fx(s.m_core, 1) + ' kg/s'],
-        ['Air through the ram duct', fx(s.m_bypass, 1) + ' kg/s'], ['Air dumped overboard', fx(s.m_dump, 1) + ' kg/s'], ['Gas temperature entering the ram burner', fK(s.Tt6)], ['Gas temperature leaving it', fK(s.Tt7)],
-        ['Share of all oxygen used', fPct(s.phi)], ['Net thrust', fkN(s.thrust)]]);
+  { id: 'ram', nav: 'Afterburner', update() {
+      const s = rowAt(D.ram, val('ram')), off = rowAt(D.ram, 20), lvl = clamp(2 * s.throttle - 1, 0, 1);
+      out('ram', fPct(lvl)); big('ram', (s.thrust >= off.thrust ? '+' : '−') + fPct(Math.abs(s.thrust / off.thrust - 1)));
+      $('#l-ram').textContent = 'thrust, for ' + (s.fuel_flow >= off.fuel_flow ? '+' : '−') + fPct(Math.abs(s.fuel_flow / off.fuel_flow - 1)) + ' fuel';
+      setv('r_gain', fPct(Math.abs(s.thrust / off.thrust - 1)) + (s.thrust >= off.thrust ? ' more' : ' less')); setv('r_fuel', fPct(Math.abs(s.fuel_flow / off.fuel_flow - 1)) + ' more');
+      setv('r_isp', lvl > 0 ? fPct(1 - s.isp / off.isp) + ' less' : 'just as much'); setv('r_T7', fC(s.Tt7));
+      setv('r_cruise', fPct(clamp(2 * META.cruise_throttle - 1, 0, 1)) + ' of full');
+      table('ram', [['Afterburner level', fPct(lvl)], ['Gas temperature entering the afterburner', fK(s.Tt6)], ['Gas temperature leaving it', fK(s.Tt7)], ['Net thrust', fkN(s.thrust)],
+        ['Thrust with the afterburner off', fkN(off.thrust)], ['Fuel flow', fx(s.fuel_flow, 2) + ' kg/s'], ['Specific impulse', fx(s.isp) + ' s'], ['Share of all oxygen used', fPct(s.phi)], ['Nozzle throat area', fx(s.a8, 2) + ' m²']]);
       Stage.set(s); } },
   { id: 'nozzle', nav: 'Nozzle', update() {
       const s = rowAt(D.nozzle, val('nozzle')), b = D.nozzle.best, bi = D.nozzle.thrust.indexOf(Math.max.apply(null, D.nozzle.thrust));
@@ -545,12 +587,14 @@ const CH = [
   { id: 'cooling', nav: 'Cooling', update() {
       const s = rowAt(D.ram, val('cooling')), over = s.th_T_fuel > LIM.fuel_t_max; out('cooling', fPct(s.throttle));
       big('cooling', s.th_T_fuel >= 1999 ? 'over 1,700 °C' : fC(s.th_T_fuel));
+      const dmin = Math.min.apply(null, D.mission.margin_fuel.filter(isNum));
+      $('#cool-verdict').textContent = dmin < 0 ? 'On this mission the model shows the limit being broken on the way down. A real design would need to send warm fuel back to the tanks or keep the engines running harder in the descent.' : 'On this mission the fuel stays inside its limit all the way, with ' + fx(dmin) + ' degrees to spare at the worst moment.';
       $('#l-cooling').innerHTML = 'fuel temperature at the burner. ' + (over ? '<b style="color:var(--crit)">Over the ' + fC(LIM.fuel_t_max) + ' limit.</b>' : 'Limit: ' + fC(LIM.fuel_t_max) + '.');
       const cr = rowInterp(D.ram, 'throttle', META.cruise_throttle);
       setv('k_skin', fC(cr.th_T_skin)); setv('k_q', fx(cr.th_q_total / 1000) + ' kilowatts'); setv('k_T', s.th_T_fuel >= 1999 ? 'over 1,700 °C' : fC(s.th_T_fuel)); setv('k_lim', fC(LIM.fuel_t_max)); setv('k_thr', fPct(META.fuel_limit_throttle));
       table('cooling', [['Throttle', fPct(s.throttle)], ['Skin temperature', fK(s.th_T_skin)], ['Heat to remove, one engine', fx(s.th_q_total / 1000) + ' kW'], ['Fuel flow, one engine', fx(s.fuel_flow, 2) + ' kg/s'],
         ['Fuel temperature in the tank', fK(META.fuel_t_tank)], ['Fuel temperature at the burner', s.th_T_fuel >= 1999 ? 'over 2,000 K' : fK(s.th_T_fuel)], ['Fuel temperature limit', fK(LIM.fuel_t_max)],
-        ['Share of the fuel\'s cooling capacity in use', isNum(s.th_heat_sink_used) ? fPct(s.th_heat_sink_used) : 'no fuel flowing'], ['Ram-burner liner, margin to its limit', fx(s.margin_liner) + ' K'], ['Duct wall, margin to its limit', fx(s.margin_duct) + ' K']]);
+        ['Share of the fuel\'s cooling capacity in use', isNum(s.th_heat_sink_used) ? fPct(s.th_heat_sink_used) : 'no fuel flowing'], ['Afterburner liner, margin to its limit', fx(s.margin_liner) + ' K'], ['Duct wall, margin to its limit', fx(s.margin_duct) + ' K']]);
       Stage.set(s); } },
   { id: 'twin', nav: 'The twin', update() { twinRender(); } },
   { id: 'mission', nav: 'Fly the mission', update() { missionRender(); } },
@@ -595,10 +639,10 @@ function twinRender() {
   setv('tw_thrust', fx(Math.abs(sc.thrust_change_pct), 1) + '% ' + (sc.thrust_change_pct < 0 ? 'less' : 'more'));
   setv('tw_fuel', fx(Math.abs(sc.fuel_change_pct), 1) + '% ' + (sc.fuel_change_pct < 0 ? 'less' : 'more'));
   setv('tw_extra', isNum(sc.t4_change) ? 'Its turbine runs ' + fx(Math.abs(sc.t4_change)) + ' degrees ' + (sc.t4_change > 0 ? 'hotter' : 'cooler') + ' and its safety gap from surge ' + (sc.surge_change < 0 ? 'shrinks' : 'grows') + ' by ' + fx(Math.abs(sc.surge_change), 1) + ' percentage points.' : '');
-  $('#tw-ram-note').textContent = sc.mode === 'ramjet' ? 'This fault is shown at Mach 4, in ramjet mode. The turbojet core is shut down there, so its sensors are silent and the twin leaves its estimates for the core alone.' : 'This fault is shown at Mach ' + fx(sc.mach, 0) + ', with the turbojet running and the afterburner lit.';
+  $('#tw-ram-note').textContent = 'This fault is shown at Mach ' + fx(sc.mach, 0) + (sc.at_cruise ? ', in cruise' : ', in the climb') + ', with the afterburner lit.';
   table('twin', D.twin.params.map(p => [p.label + (p.key === sc.component ? ' (fault set: −' + sc.severity + '%)' : ''), (sc.final[p.key] >= 0 ? '+' : '−') + fx(Math.abs(sc.final[p.key]), 2) + '% ± ' + fx(sc.final_sigma[p.key], 2)])
     .concat([['Thrust change', fx(sc.thrust_change_pct, 2) + '%'], ['Fuel flow change', fx(sc.fuel_change_pct, 2) + '%'], ['Largest error across all 25 fault cases', fx(META.twin_accuracy, 2) + ' points']]));
-  const key = sc.mode === 'ramjet' ? rowInterp(D.ram, 'throttle', sc.throttle) : atMach(sc.mach);
+  const key = sc.at_cruise ? rowInterp(D.ram, 'throttle', sc.throttle) : atMach(sc.mach);
   Stage.set(key); Stage.part('twin', on ? sc.component : null);
 }
 
@@ -616,8 +660,10 @@ const MI = D.mission, tMin = MI.t.map(t => t / 60), tEnd = tMin[tMin.length - 1]
   const ph = p => MI.phase.indexOf(p), climbEnd = tMin[ph('cruise')];
   setv('m_climb_t', fx(META.time.climb / 60) + ' minutes'); setv('m_climb_f', fPct(META.fuel.climb / (META.masses.trip_fuel)));
   setv('m_cruise_t', fx(META.time.cruise / 60) + ' minutes'); setv('m_cruise_f', fPct(META.fuel.cruise / (META.masses.trip_fuel)));
-  const ti = MI.mode.indexOf('transition'); setv('m_trans_t', 'minute ' + fx(tMin[ti]));
-  $('#closure-note').textContent = META.closes_as_asked ? '' : 'The brief asked for ' + fx(META.range_asked) + ' km. On kerosene the fuel needed would leave no room for passengers, so this flight is the longest that works with a sensible margin: ' + fx(META.range_design) + ' km, at a take-off mass of ' + fx(META.masses.mtow / 1000, 1) + ' tonnes with ' + fx(META.masses.fuel_total / 1000, 1) + ' tonnes of fuel. The design report shows what would restore the full range.';
+  const ti = MI.mode.indexOf('afterburning turbojet', 1); setv('m_trans_t', 'minute ' + fx(tMin[Math.max(ti, 0)]));
+  const fmin = Math.min.apply(null, MI.margin_fuel.filter(isNum));
+  $('#m-fuel-note').innerHTML = fmin < 0 ? '<b>The descent breaks the fuel-temperature limit.</b> This is the cooling problem from part 8 showing up in the flight.' : '<b>The margins that get thin</b> are the turbine and the compressor exit, near the top of the climb. The fuel stays cool enough throughout.';
+  $('#closure-note').textContent = META.closes_as_asked ? '' : 'The brief asked for ' + fx(META.range_asked) + ' km. At that range the fuel leaves too little room for passengers, so this flight is the longest that works with a sensible margin: ' + fx(META.range_design) + ' km, at a take-off mass of ' + fx(META.masses.mtow / 1000, 1) + ' tonnes with ' + fx(META.masses.fuel_total / 1000, 1) + ' tonnes of fuel. The design report shows what would restore the full range.';
   if (META.closes_as_asked) $('.callout').hidden = true;
 })();
 function meter(name, used, text, status, pill) {
@@ -646,7 +692,7 @@ function missionRender() {
 
 /* ---------- static, model-derived text ---------- */
 (function statics() {
-  const a0 = rowAt(D.atmosphere, 0), ev = rowInterp(D.atmosphere, 'alt', 8850), cr = rowInterp(D.atmosphere, 'alt', META.cruise_alt), s4 = atMach(4);
+  const a0 = rowAt(D.atmosphere, 0), ev = rowInterp(D.atmosphere, 'alt', 8850), cr = rowInterp(D.atmosphere, 'alt', META.cruise_alt), s4 = atMach(META.cruise_mach);
   setv('everest', 'about ' + fPct(ev.rho / a0.rho)); setv('cruise_density', fPct(cr.rho / a0.rho, 1)); setv('cruise_alt', fx(META.cruise_alt / 1000) + ' km');
   setv('cruise_speed', fx(s4.V0 / 1000, 1) + ' km');
   setv('t_open', fx(META.transition.bypass_opens, 1)); setv('t_ram', fx(META.transition.ramjet_from, 1));
@@ -666,20 +712,24 @@ function go(i, scroll) {
   $('#p-start').textContent = 'Play'; $('#p-mission').textContent = 'Play';
   cur = i; const c = CH[i], sec = $('#ch-' + c.id);
   $$('.chapter').forEach(s => { s.hidden = s !== sec; });
-  $$('#control .ctl').forEach(d => { d.hidden = d.dataset.for !== c.id; });
+  let hasCtl = false; $$('#control .ctl').forEach(d => { d.hidden = d.dataset.for !== c.id; if (!d.hidden) hasCtl = true; });
+  $('#control').hidden = !hasCtl;
+  const noStage = sec.hasAttribute('data-nostage'); $('.stage').hidden = noStage; $('#viz').hidden = !noStage || !c.viz; if (!c.viz) $('#viz').innerHTML = '';
   $('#kicker').textContent = sec.dataset.kicker; $('#title').textContent = sec.dataset.title;
   $$('#steps button').forEach((b, j) => { b.className = j < i ? 'done' : j === i ? 'now' : ''; if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   $('#back').hidden = i === 0; $('#next').hidden = i === CH.length - 1;
   if (i > 0) $('#back-t').textContent = CH[i - 1].nav; if (i < CH.length - 1) $('#next-t').textContent = CH[i + 1].nav;
   Stage.part(sec.dataset.part || null, null);
   c.update();
+  if (c.title) $('#title').textContent = c.title();
   if (c.id === 'twin') twinRun();
   try { if (location.hash.slice(1) !== c.id) history.replaceState(null, '', '#' + c.id); } catch (e) { /* hash routing is a convenience only */ }
   if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
 }
 $('#back').addEventListener('click', () => go(cur - 1, true));
 $('#next').addEventListener('click', () => go(cur + 1, true));
-CH.forEach(c => { const el = $('#c-' + c.id); if (el && c.id !== 'twin') el.addEventListener('input', () => c.update()); });
+CH.forEach(c => { const el = $('#c-' + c.id); if (el && c.id !== 'twin') el.addEventListener('input', () => { c.update(); if (c.title) $('#title').textContent = c.title(); }); });
+['start', 'inlet', 'turbine'].forEach(id => { $('#c-' + id).max = META.cruise_mach; });
 document.addEventListener('keydown', e => { if (e.target.matches('input,button,.term')) return; if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
 $$('.depth button').forEach(b => b.addEventListener('click', () => {
   app.dataset.depth = b.dataset.depth; $$('.depth button').forEach(x => x.setAttribute('aria-pressed', x === b)); Stage.redraw();

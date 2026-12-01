@@ -18,18 +18,21 @@ from .aircraft import Aircraft
 from .atmosphere import isa
 from .engine import Engine, EngineSize
 from .gas import G0
-from .mission import Mission, MissionResult, climb_altitude
+from .mission import Mission, MissionResult, climb_altitude, cruise_band
 from .util import interp
 
 MTOW_CAP = 400e3   # kg; beyond this the design is reported as not closing
 
 # (label, Mach numbers checked, which size it drives, key of the required thrust/drag)
-_CHECKS = (
-    ("Transonic push", (0.95, 1.05, 1.15, 1.25, 1.40, 1.60), "core", "td_transonic_min"),
-    ("Supersonic climb, turbojet", (1.8, 2.0, 2.2, 2.4), "core", "td_climb_min"),
-    ("Mode transition", (2.6, 2.8, 3.0, 3.2, 3.3), "both", "td_climb_min"),
-    ("Supersonic climb, ramjet", (3.4, 3.6, 3.8, 4.0), "ram", "td_climb_min"),
-)
+def _checks(a):
+    """Sizing points along the climb: (label, Mach numbers, which size it drives, required-margin key)."""
+    mc = a["cruise_mach"]
+    mid = [m for m in (1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.3) if m < mc - 0.25]
+    rows = [("Transonic push", tuple(m for m in (0.95, 1.05, 1.15, 1.25, 1.40, 1.60) if m < mc), "core", "td_transonic_min")]
+    if mid:
+        rows.append(("Supersonic climb", tuple(mid), "core", "td_climb_min"))
+    rows.append(("Top of climb", (mc - 0.2, mc - 0.1, mc), "ram", "td_climb_min"))
+    return rows
 
 
 @dataclass
@@ -60,12 +63,12 @@ def check_constraints(a, ac: Aircraft, eng: Engine, mass_at_mach=None):
     rows = []
     # take-off: climb gradient with one engine failed, at the lift-off Mach number
     m_lof = ac.liftoff_speed() / isa(0.0)[3]
-    o = eng.run(m_lof, 0.0, 1.0)
+    o = eng.run(m_lof, 0.0, 1.0 if a["takeoff_afterburner"] else 0.5)
     need = ac.takeoff_thrust_to_weight() * ac.mtow * G0
     rows.append({"name": "Take-off, one engine failed", "mach": m_lof, "alt": 0.0, "drives": "core",
                  "required": need, "available": n * o["thrust"], "mode": o["mode"],
                  "basis": f"thrust/weight {ac.takeoff_thrust_to_weight():.3f} with all engines"})
-    for name, machs, drives, key in _CHECKS:
+    for name, machs, drives, key in _checks(a):
         worst = None
         for M in machs:
             alt = climb_altitude(a, M)
@@ -81,20 +84,38 @@ def check_constraints(a, ac: Aircraft, eng: Engine, mass_at_mach=None):
     # start of cruise
     M = a["cruise_mach"]
     mass = ac.mtow * _mass_fraction(mass_at_mach, M)
-    drag = ac.drag(M, a["cruise_alt_min"], mass)[0]
-    o = eng.run(M, a["cruise_alt_min"], 1.0)
-    rows.append({"name": "Start of cruise", "mach": M, "alt": a["cruise_alt_min"], "drives": "ram",
+    alt_c = cruise_band(a)[0]
+    drag = ac.drag(M, alt_c, mass)[0]
+    o = eng.run(M, alt_c, 1.0)
+    rows.append({"name": "Start of cruise", "mach": M, "alt": alt_c, "drives": "ram",
                  "required": a["td_cruise_min"] * drag, "available": n * o["thrust"], "mode": o["mode"],
                  "basis": f"thrust/drag {a['td_cruise_min']:.2f}"})
+    if a["cruise_dry"]:
+        dry = eng.run(M, alt_c, 0.5)
+        rows.append({"name": "Cruise without afterburner", "mach": M, "alt": alt_c, "drives": "core",
+                     "required": drag, "available": n * dry["thrust"], "mode": dry["mode"],
+                     "basis": "thrust/drag 1.00, afterburner off"})
     for r in rows:
         r["ratio"] = r["available"] / r["required"]
     return rows
 
 
+def _flow_need(a, eng: Engine) -> float:
+    """Largest ratio of the core's air demand to what the inlet can supply, along the climb path."""
+    need = 0.0
+    mc = a["cruise_mach"]
+    for M in [0.0, 0.3, 0.6, 0.9] + [m for m in (1.05, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2) if m < mc] + [mc]:
+        o = eng.run(M, climb_altitude(a, M), 1.0)
+        if o["m_core"] > 0.0:
+            starved = o["pi_inlet"] / o["pi_inlet_nominal"]
+            need = max(need, o["m_core"] / max(starved, 1e-6) / o["m_supply"])
+    return need
+
+
 def _duct_area_needed(a, eng: Engine) -> float:
     """Ram-burner cross-section that keeps its entry Mach number at or below the limit."""
     need = 0.0
-    for M in (0.0, 0.3, 0.9, 1.2, 2.0, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 4.0):
+    for M in [m for m in (0.0, 0.3, 0.9, 1.2, 2.0, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4) if m < a["cruise_mach"]] + [a["cruise_mach"]]:
         o = eng.run(M, climb_altitude(a, M), 1.0)
         f6 = o["fuel_core"] / o["m_air"]
         T, P, V = eng.gas.static_at_mach(o["Tt6"], o["Pt6"], a["ram_m6"], f6)
@@ -103,28 +124,29 @@ def _duct_area_needed(a, eng: Engine) -> float:
 
 
 def size_engines(a, ac: Aircraft, size: EngineSize, mass_at_mach=None, gas=None):
-    """Scale core flow and capture area until every sizing point is just met."""
+    """Scale core flow and capture area until every sizing point is just met.
+
+    The capture area must do two jobs: give enough thrust at the top of the climb,
+    and never starve the core of air anywhere on the way up. The larger need wins.
+    """
     size = EngineSize(size.capture_area, size.core_flow, size.duct_area)
-    rows = []
-    for it in range(12):
+    for it in range(25):
         eng = Engine(a, size, gas)
         rows = check_constraints(a, ac, eng, mass_at_mach)
         need_core = max(1.0 / r["ratio"] for r in rows if r["drives"] == "core")
-        need_ram = max(1.0 / r["ratio"] for r in rows if r["drives"] == "ram")
-        need_both = max(1.0 / r["ratio"] for r in rows if r["drives"] == "both")
-        if abs(need_core - 1) < 0.003 and abs(need_ram - 1) < 0.003:
-            if need_both > 1.003:           # transition is the pinch: grow the whole engine
-                size.core_flow *= need_both
-                size.capture_area *= need_both
-                size.duct_area *= need_both
-                continue
+        need_cap = max(max(1.0 / r["ratio"] for r in rows if r["drives"] == "ram"), 1.02 * _flow_need(a, eng))
+        if abs(need_core - 1) < 0.003 and abs(need_cap - 1) < 0.003:
             break
-        size.core_flow *= need_core
-        size.capture_area *= need_ram
+        size.core_flow *= need_core ** 0.7          # damped: the two sizes interact
+        size.capture_area *= need_cap ** 0.7
         size.duct_area = _duct_area_needed(a, Engine(a, size, gas))
     size.duct_area = _duct_area_needed(a, Engine(a, size, gas))
     eng = Engine(a, size, gas)
-    return size, eng, check_constraints(a, ac, eng, mass_at_mach)
+    rows = check_constraints(a, ac, eng, mass_at_mach)
+    rows.append({"name": "Inlet can feed the core everywhere", "mach": float("nan"), "alt": float("nan"),
+                 "drives": "ram", "required": 1.0, "available": 1.0 / _flow_need(a, eng), "mode": "",
+                 "basis": "air supply / air demand", "ratio": 1.0 / _flow_need(a, eng)})
+    return size, eng, rows
 
 
 def mass_breakdown(a, mtow: float, mission: MissionResult, size: EngineSize) -> dict:
@@ -132,8 +154,8 @@ def mass_breakdown(a, mtow: float, mission: MissionResult, size: EngineSize) -> 
     reserve = a["reserve_frac"] * trip
     taxi = a["taxi_fuel_frac"] * mtow
     airframe = a["struct_frac"] * mtow
-    propulsion = a["n_engines"] * (a["core_mass_per_flow"] * size.core_flow
-                                   + a["nacelle_mass_per_area"] * size.capture_area)
+    nacelle = a["nacelle_mass_per_area"] if a["use_bypass"] else a["nacelle_mass_no_bypass"]
+    propulsion = a["n_engines"] * (a["core_mass_per_flow"] * size.core_flow + nacelle * size.capture_area)
     empty = airframe + propulsion
     fuel = trip + reserve + taxi
     return {"mtow": mtow, "empty": empty, "airframe": airframe, "propulsion": propulsion,

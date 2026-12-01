@@ -31,8 +31,8 @@ SENSORS = (
     Sensor("T5", "Turbine exit temperature", "K", "Tt5", 1.0, 0.0, 4.0, True),
     Sensor("P5", "Turbine exit pressure", "kPa", "Pt5", 1e-3, 0.0025, 0.05, True),
     Sensor("WF_CORE", "Core fuel flow", "kg/s", "fuel_core", 1.0, 0.004, 0.002, True),
-    Sensor("WF_RAM", "Ram-burner fuel flow", "kg/s", "fuel_ram", 1.0, 0.004, 0.002, False),
-    Sensor("P7", "Ram-burner pressure", "kPa", "Pt7", 1e-3, 0.0025, 0.05, False),
+    Sensor("WF_RAM", "Afterburner fuel flow", "kg/s", "fuel_ram", 1.0, 0.004, 0.002, False),
+    Sensor("P7", "Afterburner pressure", "kPa", "Pt7", 1e-3, 0.0025, 0.05, False),
     Sensor("A8", "Nozzle throat area", "m2", "a8", 1.0, 0.004, 0.0005, False),
 )
 SENSOR_BY_KEY = {s.key: s for s in SENSORS}

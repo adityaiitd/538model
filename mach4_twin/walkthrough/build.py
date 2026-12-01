@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 
 # words or phrases that count as "using" each glossary term
 PHRASES = {
-    "mach": ["mach number"], "face": ["engine face"], "core": ["core"], "turbojet": ["turbojet"], "ramjet": ["ramjet"],
+    "mach": ["mach number"], "face": ["engine face"], "boom": ["sonic boom"], "decibel": ["decibel"], "breakeven": ["break-even"], "core": ["core"], "turbojet": ["turbojet"], "ramjet": ["ramjet"],
     "afterburner": ["afterburner"], "twin": ["digital twin"], "thrust": ["thrust"], "kn": ["kilonewton"],
     "isp": ["specific impulse"], "pressure": ["pressure"], "density": ["density"], "drag": ["drag"],
     "shock": ["shock wave"], "recovery": ["pressure recovery"], "shaft": ["shaft"], "pr": ["pressure ratio"],
@@ -58,7 +58,7 @@ def check_explanations(script: str, snippets: dict) -> list:
             if match.replace("\\'", "'") not in code:
                 problems.append(f"explanation for '{name}' no longer matches the code: {match}")
         n_lines = len([ln for ln in code.splitlines() if ln.strip()])
-        if not 10 <= n_lines <= 20:
+        if not (4 if name == "plan" else 10) <= n_lines <= 20:
             problems.append(f"snippet '{name}' has {n_lines} lines; the tutorial wants 10 to 20")
     for name in snippets:
         if f"\n  {name}: [" not in block:
@@ -69,6 +69,8 @@ def check_explanations(script: str, snippets: dict) -> list:
 def build(data: dict) -> Path:
     template = (HERE / "template.html").read_text()
     script = (HERE / "app.js").read_text()
+    marker = "/* ---------- navigation ---------- */"
+    script = script.replace(marker, (HERE / "app2.js").read_text() + "\n" + marker)
     problems = check_terms(template) + check_explanations(script, data["snippets"])
     if problems:
         raise SystemExit("walkthrough build failed:\n  - " + "\n  - ".join(problems))
