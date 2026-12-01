@@ -50,23 +50,25 @@ def glance(R) -> list:
     same_engine = max([r["seats"] for r in growth if r["closed"] and r["baseline_engines_needed"] <= 4], default=None)
     tiles = [
         {"q": "Does it carry 30 or more?", "status": "yes", "chapter": "body",
-         "answer": f"Yes: {a['n_pax']:.0f} seats at {d.mtow / 1e3:.0f} tonnes. The same engine, in threes or fours, serves up to {same_engine} seats."},
+         "answer": f"Yes: {a['n_pax']:.0f} seats at {d.mtow / 1e3:.0f} tonnes. Larger versions up to {same_engine} seats were sized too; each needs a new body and wing."},
         {"q": "Does the range close?", "chapter": "mission",
          "status": "yes" if c["closes_as_asked"] else "close" if c["range_design"] >= 0.9 * c["range_asked"] else "no",
-         "answer": (f"Yes, at the {c['range_asked']:,.0f} km asked." if c["closes_as_asked"] else
-                    f"Nearly: {c['range_design']:,.0f} km of the {c['range_asked']:,.0f} km asked.")},
+         "answer": (f"Yes, it can fly the {c['range_asked']:,.0f} km asked." if c["closes_as_asked"] else
+                    f"Nearly, flying Mach {a['cruise_mach']:.0f} all the way: {c['range_design']:,.0f} km of the {c['range_asked']:,.0f} km asked. "
+                    + ("With a slow leg over land, the route tested needs more fuel than it carries."
+                       if R["route"]["cases"]["quiet over land"] and R["route"]["cases"]["quiet over land"]["fuel"] > R["route"]["fuel_available"] else ""))},
         {"q": "Is the boom inside the limit?", "status": "no", "chapter": "boom",
-         "answer": (f"No. At Mach {a['cruise_mach']:.0f} it is about {dp / limit:.0f} times the FAA's proposed limit. Over land it must fly at about Mach {R['route']['quiet_mach']:.1f}."
+         "answer": (f"No. At Mach {a['cruise_mach']:.0f} it is about {dp / limit:.0f} times the limit proposed by the US regulator, the FAA. Over land it must slow to about Mach {R['route']['quiet_mach']:.1f}."
                     if dp and limit else "Not found: the limit or the calibration is missing.")},
         {"q": "Is airport noise inside the limit?", "status": "no" if nz.get("ok") and nz["over_stage5"] > 0 else "yes", "chapter": "boom",
-         "answer": (f"No. About {nz['over_stage5']:.0f} dB too loud at take-off, even with the afterburner off. It needs a quiet nozzle or a bypass engine."
+         "answer": (f"No. Roughly {nz['over_stage3']:.0f} to {nz['over_stage5']:.0f} decibels too loud at take-off, even with the afterburner off. It needs a different nozzle or a different kind of engine."
                     if nz.get("ok") else "Not found: the reference noise figure is missing.")},
         {"q": "What does a ticket cost?", "chapter": "cost",
          "status": ("yes" if fare and ticket <= fare / 2 else "close" if fare and ticket <= fare else "no"),
-         "answer": (f"About {usd(ticket)} one way to break even (range {usd(q200['low']['flight']['ticket'])} to {usd(q200['high']['flight']['ticket'])}). "
+         "answer": (f"About {usd(ticket)} one way to break even on a full-range ocean flight, if 200 aircraft are sold (range {usd(q200['low']['flight']['ticket'])} to {usd(q200['high']['flight']['ticket'])}). "
                     + (f"Business class today is about {usd(fare / 2)}." if fare else ""))},
         {"q": "What is finished in 12 months?", "status": "close", "chapter": "plan",
-         "answer": "An engine demonstrator on a test stand and a reviewed aircraft design. Not a passenger aircraft."},
+         "answer": "Possibly a small demonstrator engine running on the ground (the nearest example took 21 months) and a reviewed design. Not a passenger aircraft."},
     ]
     return tiles
 
@@ -278,7 +280,7 @@ def airframe_report(R) -> str:
     L = _head(f"Airframe sizing: {base['seats']} to {last['seats']} seats at Mach {a['cruise_mach']:.0f}", "airframe_sheet.png", [
         f"**{base['seats']} seats needs a {base['mtow'] / 1e3:.0f} tonne aircraft**, {g['length']:.0f} m long with a {g['span']:.0f} m wing, two seats across. Its fuel fits with {100 * g['fuel_volume_margin']:.0f}% of tank volume to spare.",
         f"**Bigger is better per seat.** Fuel per seat-kilometre falls from {1e3 * base['fuel_per_seat_km']:.0f} g at {base['seats']} seats to {1e3 * last['fuel_per_seat_km']:.0f} g at {last['seats']}, because a longer cabin adds seats faster than it adds drag and structure.",
-        f"**The 30-seat engine carries the family to {same} seats**, used in threes and fours. Every step up needs a new wing; past 36 seats it needs a wider body."])
+        f"**Every size is a new aircraft.** Each step up needs a new wing, and past 36 seats a wider body. By the take-off rule alone, three or four of the 30-seat engines could lift sizes up to {same} seats, but those versions were sized here with two larger engines and have not been flown through the model with small ones."])
     L.append("## What changes at each size\n")
     L.append(_table(["Seats", "Take-off mass, t", "Tonnes per seat", "Length, m", "Span, m", "Seats across", "30-seat engines needed", "What has to change"],
                     [[r["seats"], _n(r["mtow"] / 1e3), _n(r["mtow"] / r["seats"] / 1e3, 2), _n(r["geometry"]["length"], 1), _n(r["geometry"]["span"], 1),
@@ -470,14 +472,13 @@ def lessons_report(R) -> str:
     L.append("\n## Roadmap\n")
     L.append(_table(["Gate", "Month", "What is delivered", "Status", "Evidence", "Test that stops the programme"],
                     [[f"{g['id']}: {g['name']}", g["month"], g["deliver"], f"**{g['status']}**",
-                      (f"[{g['evidence']}]({g['url']}) ({g['date']})" if g.get("url") else g["evidence"]), g["kill"]] for g in plan["gates"]]))
+                      (f"[{g['evidence']}]({g['url']}) ({g['date']})" if g.get("url") else g["evidence"]) + (" " + g["caveat"] if g.get("caveat") else ""), g["kill"]] for g in plan["gates"]]))
     r200 = next(r for r in R["cost"]["by_quantity"] if r["quantity"] == 200)
     L.append(f"\nCost to the last gate, from the cost model: about {usd(r200['likely']['development'])} "
              f"(range {usd(r200['low']['development'])} to {usd(r200['high']['development'])}). "
              "The critical path is the engine: nothing passenger-sized flies until a full-size engine exists, and the quiet-take-off "
              "problem has to be solved inside it. Longest-lead items: the engine, the airport-noise rule, and launch orders.\n")
-    L.append("\"Proven\" means others have done it in about this time. \"Plausible\" means no one has, but nothing known forbids it. "
-             "\"Needs a breakthrough\" means faster than anything on record by a wide margin.\n")
+    L.append(plan["labels"] + f" For scale: {cite('concorde_time')['text']} ({link('concorde_time', 'source')}).\n")
     L.append("## The case for winning, and against\n")
     L.append(_table(["Cause", "The claim", "The strongest counter-argument", "What would settle it"],
                     [[w["cause"].capitalize(), w["claim"], w["counter"], w["settles"]] for w in plan["why_we_win"]]))

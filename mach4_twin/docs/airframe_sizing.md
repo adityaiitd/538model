@@ -6,7 +6,7 @@
 
 1. **30 seats needs a 63 tonne aircraft**, 38 m long with a 17 m wing, two seats across. Its fuel fits with 18% of tank volume to spare.
 2. **Bigger is better per seat.** Fuel per seat-kilometre falls from 142 g at 30 seats to 100 g at 120, because a longer cabin adds seats faster than it adds drag and structure.
-3. **The 30-seat engine carries the family to 120 seats**, used in threes and fours. Every step up needs a new wing; past 36 seats it needs a wider body.
+3. **Every size is a new aircraft.** Each step up needs a new wing, and past 36 seats a wider body. By the take-off rule alone, three or four of the 30-seat engines could lift sizes up to 120 seats, but those versions were sized here with two larger engines and have not been flown through the model with small ones.
 
 ## What changes at each size
 

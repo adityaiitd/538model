@@ -523,5 +523,19 @@
   "url": "https://research.contrary.com/report/boom-supersonic",
   "date": "2025-02-23",
   "text": "Boom has raised over 600 million dollars; developing Overture and its engine is estimated at 6 to 15 billion"
+ },
+ "concorde_time": {
+  "value": "Concorde entered service 13.1 years after the treaty that started it, with two governments paying",
+  "unit": "",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-12-01",
+  "text": "Concorde entered service 13.1 years after the treaty that started it, with two governments paying"
+ },
+ "concorde_built": {
+  "value": 20,
+  "unit": "aircraft",
+  "url": "https://en.wikipedia.org/wiki/Concorde",
+  "date": "2026-12-01",
+  "text": "Only 20 Concordes were built, and 14 entered airline service"
  }
 }

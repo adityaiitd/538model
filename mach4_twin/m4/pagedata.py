@@ -87,7 +87,7 @@ def program(R) -> dict:
             "boomless_mach", "concorde_noise_lateral_epndb", "stage3_rule", "stage5_rule", "supersonic_noise_rule", "house_bill_noise",
             "jet_fuel_usd_per_kg", "fare_nyc_lon", "fare_mia_gru", "fare_sea_tyo", "concorde_fare", "overture_price_usd",
             "overture_dev_cost_company", "overture_dev_cost_analysts", "a350_dev_cost", "g700_cost_per_hour", "cpi_latest",
-            "concorde_mtow_kg", "sr71_mtow_kg", "xb1_timeline", "cert_time", "hermeus_chimera", "boom_symphony")
+            "concorde_mtow_kg", "sr71_mtow_kg", "xb1_timeline", "cert_time", "hermeus_chimera", "boom_symphony", "concorde_built", "concorde_time")
     return {
         "glance": R["glance"], "growth": growth, "compare": compare, "mach": R["mach_sweep"],
         "boom": {"by_mach": b["by_mach"], "cruise": b["cruise"], "cutoff_mach": b["cutoff_mach"], "accuracy_pct": b["accuracy_pct"],

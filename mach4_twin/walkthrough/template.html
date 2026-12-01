@@ -331,14 +331,14 @@ details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointe
     <div class="ctl" data-for="boom" hidden>
       <div><label for="c-boom">Cruise speed</label>
         <div class="row"><input type="range" id="c-boom" min="0" max="20" step="1" value="20"><output id="o-boom"></output></div>
-        <p class="hint">Slide left, down towards Mach 1, and watch the boom lift off the ground.</p></div>
+        <p class="hint">Slide left. The aircraft flies lower when it flies slower, so the boom first gets stronger. Below about Mach 1.15 it bends away and never lands.</p></div>
       <div class="big"><span class="big-n" id="n-boom"></span><span class="big-l" id="l-boom"></span></div>
     </div>
     <!-- cost -->
     <div class="ctl" data-for="cost" hidden>
       <div><label for="c-cost">Number of aircraft built</label>
         <div class="row"><input type="range" id="c-cost" min="0" max="4" step="1" value="2"><output id="o-cost"></output></div>
-        <p class="hint">The cost of developing the aircraft is shared between all the aircraft sold.</p></div>
+        <p class="hint">The cost of developing the aircraft is shared between all the aircraft sold. Only 20 Concordes were ever built.</p></div>
       <div class="big"><span class="big-n" id="n-cost"></span><span class="big-l" id="l-cost"></span></div>
     </div>
     <!-- plan -->
@@ -590,13 +590,13 @@ details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointe
     <div><h3>What the picture shows</h3>
       <p>The aircraft from above and from the side, with a slice through the cabin, all to scale. The grey outlines are three real aircraft at the same scale. At the setting shown the aircraft is <span class="live" data-v="bd_dims"></span>, with <span class="live" data-v="bd_abreast"></span> seats across.</p>
       <p><b>What has to change from the 30-seat aircraft:</b> <span class="live" data-v="bd_changes"></span>.</p>
-      <p><b>Bigger is better per seat.</b> Here each seat burns <span class="live" data-v="bd_fuel"></span> of fuel per kilometre, against <span class="live" data-v="bd_fuel30"></span> at 30 seats, because a longer cabin adds seats faster than it adds drag and weight. The <span class="term" data-term="breakeven">break-even</span> ticket, the price at which income just covers cost, moves the same way: <span class="live" data-v="bd_ticket"></span>.</p>
-      <p>The engine from the first chapters is sized for the 30-seat aircraft. Used in threes and fours it carries the family up to <span class="live" data-v="bd_same"></span> seats. The rule behind that number is that the aircraft must still be able to climb if one engine fails.</p></div>
+      <p><b>Bigger is usually better per seat.</b> <span id="bd-per-seat"></span> A longer cabin adds seats faster than it adds drag and weight. The exception is each time the body gets wider, which adds drag and gives back some of the gain. The <span class="term" data-term="breakeven">break-even</span> ticket, the price at which income just covers cost, moves the same way.</p>
+      <p>The engine from the first chapters is sized for the 30-seat aircraft. By one simple rule, that the aircraft must still be able to climb if an engine fails at take-off, three or four of those engines could lift aircraft up to the largest size studied here, <span class="live" data-v="bd_same"></span> seats. That is a rule of thumb, not a result: the larger sizes were worked out with two bigger engines, and cruise on three or four small ones has not been run through the model.</p></div>
     <div><h3>Four sizes side by side</h3><div class="scroll"><table id="t-body"></table></div>
       <details><summary>Show every size and the fuel volume check</summary><div class="scroll"><table id="t-body-all"></table></div></details></div>
     <p class="srcs" id="s-body"></p>
     <div class="build"><h3>Build it yourself</h3><p>The start of the function that turns a seat count into a body.</p><div class="code" data-snippet="airframe"></div></div>
-    <p class="learned"><b>What you just learned</b>Thirty seats is the smallest and cheapest aircraft to prove, but not the most efficient one. The same engine can carry a family of larger aircraft; the body and wing cannot.</p>
+    <p class="learned"><b>What you just learned</b>Thirty seats is the smallest and cheapest aircraft to prove, but not the most efficient one. Each larger size is a new aircraft: the kind of engine can carry over, the body and wing cannot.</p>
   </section>
 
   <!-- ================================================================ BOOM -->
@@ -605,18 +605,19 @@ details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointe
     <aside class="like"><h3>Think of it like</h3><p>The wake of a boat. A slow boat's ripples fade before they reach the bank. A fast boat sends a wave that slaps the shore all along its route.</p></aside>
     <div><h3>The boom</h3>
       <p>At the speed shown, <span class="live" data-v="bm_now"></span></p>
-      <p>Over the United States, civil aircraft may not fly faster than sound at all today. In July 2026 the FAA, the US aviation regulator, proposed replacing that ban with a limit on the pressure of the boom at the ground: <span class="live" data-v="bm_limit"></span>. It is a proposal, not yet law, and the limit is so low that in practice it allows only flight slow enough for the boom to bend away before it lands.</p>
-      <p>That happens below about Mach <span class="live" data-v="bm_cut"></span>, because sound travels faster in the warm air near the ground and the boom curves upward. Above that speed the boom always lands. So this aircraft cannot fly at Mach 3 over land under the proposed rule. It would fly at about Mach <span class="live" data-v="bm_quiet"></span> over land and at Mach 3 over the sea.</p></div>
+      <p>Today US law bans civil flight faster than sound over the United States, except for approved test flights. In July 2026 the FAA, the US aviation regulator, proposed replacing that ban with a limit on the pressure of the boom at the ground: <span class="live" data-v="bm_limit"></span>. It is a proposal, not yet law, and the limit is so low that in practice it allows only flight slow enough for the boom to bend away before it lands.</p>
+      <p>That happens below about Mach <span class="live" data-v="bm_cut"></span>, because sound travels faster in the warm air near the ground and the boom curves upward. With helpful wind and temperature the boom-free speed can reach about Mach 1.3; faster than that the boom always lands. So this aircraft cannot fly at Mach 3 over land under the proposed rule. It would fly at about Mach <span class="live" data-v="bm_quiet"></span> over land and at Mach 3 over the sea.</p>
+      <p>The proposal covers the United States only. Other countries set their own rules; this page applies the same slow speed over all land as a simplification.</p></div>
     <div><h3>What that does to a real route</h3>
       <div class="chips" id="route-chips" style="margin-bottom:8px"></div>
       <p><span class="live" data-v="rt_now"></span> Slowing down over land costs time and also fuel, because an aircraft shaped for Mach 3 is inefficient near Mach 1.</p></div>
     <div><h3>Airport noise</h3>
-      <p>Loudness is measured in <span class="term" data-term="decibel">decibels</span>; ten more sounds about twice as loud. Even with its afterburner off, this engine's exhaust leaves at <span class="live" data-v="nz_v"></span>, and the estimated take-off noise is <span class="live" data-v="nz_over"></span> louder than today's standard for new airliners. No limit has been written yet for a new supersonic aircraft, so today's airliner standard is the yardstick used here.</p>
-      <p>Making the engine bigger or smaller does not fix this. A turbojet's exhaust is fast by nature. It needs either a nozzle that draws in and mixes about <span class="live" data-v="nz_air"></span> extra air at take-off, or a different kind of engine with a slower exhaust. This is the largest open problem in the design.</p></div>
+      <p>Loudness is measured in <span class="term" data-term="decibel">decibels</span>; ten more sounds about twice as loud. Even with its afterburner off, this engine's exhaust leaves at <span class="live" data-v="nz_v"></span>, and the estimated take-off noise is <span class="live" data-v="nz_over"></span> over the limits for ordinary airliners, give or take 5. The lower figure is against the older limit; the higher is against today's standard, which is set across three measuring points, of which this model covers one and assumes the rest follow. No limit has been written yet for a new supersonic aircraft, so the airliner limits are the yardstick used here.</p>
+      <p>Making the engine bigger or smaller does not fix this. A turbojet's exhaust is fast by nature: it would need to leave at about <span class="live" data-v="nz_need"></span>. That takes either a nozzle that <span class="live" data-v="nz_air"></span> at take-off, or a <span class="term" data-term="bypass">bypass engine</span>, which pushes extra air around its core so that its exhaust is slower and quieter. This is the largest open problem in the design.</p></div>
     <details><summary>Show the numbers and the method</summary><div class="scroll"><table id="t-boom"></table></div><p class="note" id="boom-method" style="margin-top:8px"></p></details>
     <p class="srcs" id="s-boom"></p>
     <div class="build"><h3>Build it yourself</h3><p>The boom estimate in one function.</p><div class="code" data-snippet="boom"></div></div>
-    <p class="learned"><b>What you just learned</b>Mach 3 is for oceans. Over land the rules allow only a speed low enough that the boom never lands, and at the airport a plain turbojet is far too loud.</p>
+    <p class="learned"><b>What you just learned</b>Mach 3 is for oceans. Over US land the proposed rule allows only a speed low enough that the boom never lands, the slow legs cost more fuel than this design carries on the route tested, and at the airport a plain turbojet is far too loud.</p>
   </section>
 
   <!-- ================================================================ COST -->
@@ -626,20 +627,21 @@ details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointe
     <div><h3>What the picture shows</h3>
       <p>The bar is one ticket, split into what it pays for. The price at which income just covers cost is the break-even price. The thin line above the bar runs from a low estimate to a high one, and the vertical lines are today's business-class fares on three routes.</p>
       <p>With <span class="live" data-v="ct_q"></span> aircraft built, developing the aircraft and its engine costs about <span class="live" data-v="ct_dev"></span>, each aircraft sells for about <span class="live" data-v="ct_price"></span>, and a one-way ticket has to be about <span class="live" data-v="ct_ticket"></span>. <span class="live" data-v="ct_vs"></span></p>
-      <p>The biggest slice is <span class="live" data-v="ct_big"></span>. Building more aircraft is the strongest lever: it spreads the development bill thinner. A larger aircraft is the second (see the previous chapter).</p>
+      <p>The biggest slice is <span class="live" data-v="ct_big"></span>. Part of the aircraft slice is the development bill, shared between all the aircraft sold. Building more helps most when few are built: <span class="live" data-v="ct_lever"></span>. A larger aircraft helps too (see the chapter on the body).</p>
+      <p><b>Read the comparison with care.</b> This ticket is for a full-range ocean flight at Mach 3 the whole way, with the number of aircraft shown actually sold. <span class="live" data-v="ct_concorde"></span>. Routes with land under them would cost more. The fares shown are half of a typical return fare, taken from travel sites.</p>
       <p>These figures are wide ranges on purpose. Aircraft programmes overrun far more often than they come in under.</p></div>
     <div><h3>By number built</h3><div class="scroll"><table id="t-cost"></table></div></div>
     <details><summary>Show the method and what it is anchored to</summary><p class="note" id="cost-method"></p><div class="scroll"><table id="t-cost-anchors"></table></div></details>
     <p class="srcs" id="s-cost"></p>
     <div class="build"><h3>Build it yourself</h3><p>The middle of the function that prices one flight.</p><div class="code" data-snippet="cost"></div></div>
-    <p class="learned"><b>What you just learned</b>The ticket price is set less by fuel than by how many aircraft share the development bill. At 30 seats and a few hundred built, break-even sits above business class.</p>
+    <p class="learned"><b>What you just learned</b>Fuel and the cost of owning the aircraft are the two big slices of a ticket. At 30 seats, even with a few hundred built, break-even sits well above business class.</p>
   </section>
 
   <!-- ================================================================ PLAN -->
   <section class="chapter" id="ch-plan" data-nostage data-kicker="The aircraft · 4 of 4" data-title="The plan" hidden>
     <div class="lede"><p>A plan for a new aircraft is a chain of tests, each of which can stop it. This one says plainly which links others have already done in about this time, and which nobody has.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>Climbing a mountain by camps. You go on to the next camp only if the check at this one passes, and the highest camps are the ones nobody has reached this quickly.</p></aside>
-    <div><h3>The gate you have selected</h3><div class="gatecard" id="gate-card"></div></div>
+    <div><h3>The gate you have selected</h3><div class="gatecard" id="gate-card"></div><p class="note" style="margin-top:10px"><span data-v="pl_labels"></span></p></div>
     <div><h3>What six and twelve months can deliver</h3>
       <p><b>In 6 months:</b> <span class="live" data-v="pl_6"></span></p>
       <p><b>In 12 months:</b> <span class="live" data-v="pl_12"></span></p>
@@ -652,7 +654,7 @@ details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointe
     <details><summary>Show what has changed that could make this faster</summary><div class="scroll"><table id="t-changed"></table></div></details>
     <p class="srcs" id="s-plan"></p>
     <div class="build"><h3>Build it yourself</h3><p>The plan is data, not prose. This is one gate as the code stores it.</p><div class="code" data-snippet="plan"></div></div>
-    <p class="learned"><b>What you just learned</b>Twelve months can put an engine on a test stand. A passenger aircraft takes the better part of a decade, and engines, money and rules decide whether it gets there.</p>
+    <p class="learned"><b>What you just learned</b>Twelve months might put a small demonstrator engine on a test stand; the nearest example took 21. If every later gate goes right, which has never happened, first passengers are nine years away. Engines, money and rules decide whether it gets there.</p>
   </section>
 
   <!-- ================================================================ TRUST + GLOSSARY -->

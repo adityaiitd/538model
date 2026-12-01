@@ -55,6 +55,7 @@ const GLOSS = {
   boom: ['Sonic boom', 'The thump heard on the ground when the shock waves from an aircraft flying faster than sound pass over.'],
   decibel: ['Decibel (dB)', 'A unit of loudness. Ten more decibels sounds about twice as loud.'],
   breakeven: ['Break-even', 'The price at which income just covers cost.'],
+  bypass: ['Bypass engine', 'An engine that pushes extra air around its core, so its exhaust is slower and quieter.'],
   kn: ['Kilonewton (kN)', 'A unit of force. One kilonewton is roughly the weight of 100 kilograms.'],
   isp: ['Specific impulse', 'A measure of fuel efficiency: how many seconds one kilogram of fuel can hold up one kilogram of weight. Higher is better.'],
   drag: ['Drag', 'The force of the air resisting the aircraft\'s motion.'],

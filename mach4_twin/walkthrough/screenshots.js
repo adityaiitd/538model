@@ -27,7 +27,7 @@ async function shoot(browser, outDir, opts) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 1) problems.push(id + ': page scrolls sideways by ' + overflow + 'px');
     const ext = opts.jpeg ? '.jpg' : '.png';
-    await page.screenshot(Object.assign({ path: path.join(outDir, opts.prefix + String(i).padStart(2, '0') + '-' + id + ext), fullPage: opts.full }, opts.jpeg ? { type: 'jpeg', quality: 80 } : {}));
+    await page.screenshot(Object.assign({ path: path.join(outDir, opts.prefix + String(i).padStart(2, '0') + '-' + id + ext), fullPage: opts.full }, opts.jpeg ? { type: 'jpeg', quality: 70 } : {}));
   }
   await ctx.close();
   return problems;

@@ -19,13 +19,13 @@ const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
 
 /* a number line with labelled markers; `lim` items are drawn as vertical limit lines */
 function markerBar(w, cfg) {
-  const x0 = 12, x1 = w - 12, y = 58, sx = v => x0 + (clamp(v, cfg.min, cfg.max) - cfg.min) / (cfg.max - cfg.min) * (x1 - x0);
+  const rows = w < 600 ? 5 : 3, x0 = 12, x1 = w - 12, y = 16 + rows * 14, sx = v => x0 + (clamp(v, cfg.min, cfg.max) - cfg.min) / (cfg.max - cfg.min) * (x1 - x0);
   let h = '<line class="gnd" x1="' + x0 + '" x2="' + x1 + '" y1="' + y + '" y2="' + y + '"/>';
   for (let v = cfg.min; v <= cfg.max + 1e-9; v += cfg.step) h += '<line class="gridl" x1="' + sx(v) + '" x2="' + sx(v) + '" y1="' + (y - 4) + '" y2="' + (y + 4) + '"/><text x="' + sx(v) + '" y="' + (y + 17) + '" text-anchor="middle">' + fx(v) + '</text>';
-  h += '<text x="' + x1 + '" y="' + (y + 31) + '" text-anchor="end">' + cfg.unit + '</text>';
+  h += '<text x="' + x1 + '" y="' + (y + 31) + '" text-anchor="end">' + (w < 600 && cfg.unitShort ? cfg.unitShort : cfg.unit) + '</text>';
   const items = cfg.items.filter(i => isNum(i.v)).sort((a, b) => a.v - b.v);
   items.forEach((it, i) => {
-    const x = sx(it.v), up = 14 + (i % 3) * 14, anchor = x > w * 0.72 ? 'end' : x < w * 0.2 ? 'start' : 'middle';
+    const x = sx(it.v), up = 14 + (i % rows) * 14, anchor = x > w * 0.6 ? 'end' : x < w * 0.4 ? 'start' : 'middle';
     if (it.lim) h += '<line class="lim" x1="' + x + '" x2="' + x + '" y1="' + up + '" y2="' + (y + 6) + '"/>';
     else h += '<line class="gridl" x1="' + x + '" x2="' + x + '" y1="' + up + '" y2="' + y + '"/><circle class="' + (it.cls || 'refd') + '" cx="' + x + '" cy="' + y + '" r="6" stroke="var(--surface)" stroke-width="2"/>';
     h += '<text class="' + (it.cls === 'us' || it.lim ? 'k' : '') + '" x="' + (x + (anchor === 'start' ? 4 : anchor === 'end' ? -4 : 0)) + '" y="' + (up - 3) + '" text-anchor="' + anchor + '">' + it.label + '</text>';
@@ -92,8 +92,9 @@ function bodyUpdate() {
   const i = val('body'), r = P.growth[i], g = r.geometry, b = P.growth[0];
   out('body', r.seats + ' seats'); big('body', fx(r.mtow / 1000) + ' tonnes');
   setv('bd_dims', fx(g.length) + ' m long with a ' + fx(g.span) + ' m wing'); setv('bd_abreast', g.abreast);
-  setv('bd_changes', r.changes.join('; ')); setv('bd_fuel', fx(1000 * r.fuel_per_seat_km) + ' grams'); setv('bd_fuel30', fx(1000 * b.fuel_per_seat_km) + ' grams');
-  setv('bd_ticket', usd(r.ticket) + ' one way, against ' + usd(b.ticket) + ' at 30 seats');
+  setv('bd_changes', r.changes.join('; '));
+  $('#bd-per-seat').innerHTML = r === b ? 'This is the 30-seat baseline: each seat burns <b>' + fx(1000 * r.fuel_per_seat_km) + ' grams</b> of fuel per kilometre and the break-even ticket is <b>' + usd(r.ticket) + '</b> one way. Move the slider to compare.'
+    : 'Here each seat burns <b>' + fx(1000 * r.fuel_per_seat_km) + ' grams</b> of fuel per kilometre, against <b>' + fx(1000 * b.fuel_per_seat_km) + ' grams</b> at 30 seats, and the break-even ticket is <b>' + usd(r.ticket) + '</b> one way against <b>' + usd(b.ticket) + '</b>.';
   setv('bd_same', Math.max.apply(null, P.growth.filter(x => x.closed && x.baseline_engines_needed <= 4).map(x => x.seats)));
   bodyViz();
 }
@@ -102,7 +103,7 @@ function bodyUpdate() {
   const first = f => { const r = P.growth.find(f); return r ? r.seats : null; }, marks = [];
   const w3 = first(r => r.geometry.abreast === 3), w4 = first(r => r.geometry.abreast === 4), e3 = first(r => r.baseline_engines_needed === 3), e4 = first(r => r.baseline_engines_needed === 4), e5 = first(r => r.baseline_engines_needed > 4);
   if (w3) marks.push('wider body from ' + w3 + ' seats'); if (w4) marks.push('wider again from ' + w4);
-  if (e3) marks.push('three engines from ' + e3); if (e4) marks.push('four from ' + e4); marks.push(e5 ? 'a new, larger engine from ' + e5 : 'a new engine only beyond ' + P.growth[P.growth.length - 1].seats);
+  if (e3) marks.push('three of the 30-seat engines (or two larger) from ' + e3); if (e4) marks.push('four from ' + e4); if (e5) marks.push('a new, larger engine from ' + e5);
   $('#h-body').textContent = 'Where the design changes: ' + marks.join('; ') + '. Every size needs its own wing.';
   const row = r => '<tr><td>' + r.seats + '</td><td class="n">' + fx(r.mtow / 1000) + ' t</td><td class="n">' + fx(r.geometry.length) + ' m</td><td class="n">' + fx(r.geometry.span) + ' m</td><td class="n">' + r.baseline_engines_needed + '</td><td class="n">' + fx(1000 * r.fuel_per_seat_km) + ' g</td><td class="n">' + usd(r.ticket) + '</td></tr>';
   const head = '<thead><tr><th>Seats</th><th style="text-align:right">Take-off mass</th><th style="text-align:right">Length</th><th style="text-align:right">Span</th><th style="text-align:right">30-seat engines</th><th style="text-align:right">Fuel per seat-km</th><th style="text-align:right">Break-even ticket</th></tr></thead>';
@@ -115,11 +116,11 @@ function bodyUpdate() {
 /* ---- sonic boom and airport noise ---- */
 const BM = { route: 'quiet over land' };
 function boomViz() {
-  const b = P.boom, r = b.by_mach[val('boom')], w = vizW(), H = 250, gy = 214, kmpx = 7.6, ax = w * 0.80, ay = gy - r.alt / 1000 * kmpx;
+  const b = P.boom, r = b.by_mach[val('boom')], w = vizW(), ax = w * 0.80, kmpx = Math.min(7.6, (ax - 70) / 66), gy = 24 + 24 * kmpx + 6, H = gy + 36, ay = gy - r.alt / 1000 * kmpx;
   let h = '<line class="gnd" x1="0" x2="' + w + '" y1="' + gy + '" y2="' + gy + '"/><text x="6" y="' + (gy + 16) + '">ground</text>';
   [10, 20].forEach(k => { h += '<line class="gridl" x1="0" x2="' + w + '" y1="' + (gy - k * kmpx) + '" y2="' + (gy - k * kmpx) + '"/><text x="6" y="' + (gy - k * kmpx - 4) + '">' + k + ' km</text>'; });
   h += '<polygon class="acc" points="' + pts([[ax + 26, ay], [ax - 10, ay - 5], [ax - 16, ay - 12], [ax - 20, ay - 5], [ax - 26, ay], [ax - 20, ay + 3]]) + '"/>';
-  h += '<text class="k" x="' + (ax + 30) + '" y="' + (ay + 4) + '">Mach ' + fx(r.mach, 1) + '</text>';
+  h += '<text class="k" x="' + (ax + 26) + '" y="' + (ay - 16) + '" text-anchor="end">Mach ' + fx(r.mach, 1) + ', ' + fx(r.alt / 1000) + ' km up</text>';
   if (r.mach > 1.001) {
     const mu = Math.asin(1 / r.mach), run = (gy - ay) / Math.tan(mu);
     if (r.reaches_ground) {
@@ -133,11 +134,11 @@ function boomViz() {
     }
   }
   const lim = b.limit_pa;
-  const pb = markerBar(w, { title: 'Boom pressure on the ground', min: 0, max: 100, step: 20, unit: 'pressure of the boom on the ground, pascals (Pa)', items: [
+  const pb = markerBar(w, { title: 'Boom pressure on the ground', min: 0, max: 100, step: 20, unit: 'pressure of the boom on the ground, pascals (Pa)', unitShort: 'boom pressure on the ground, Pa', items: [
     { v: r.reaches_ground ? r.overpressure : 0, label: 'this design: ' + (r.reaches_ground ? fx(r.overpressure) + ' Pa' : 'no boom'), cls: r.reaches_ground ? 'us' : 'ok' },
     { v: b.concorde_pa, label: 'Concorde ' + fx(b.concorde_pa) }, { v: b.sr71_pa, label: 'SR-71 ' + fx(b.sr71_pa) }, { v: lim, label: 'proposed limit ' + fx(lim, 1), lim: true }] });
   const n = P.noise;
-  const nb = n.ok ? markerBar(w, { title: 'Take-off noise', min: 80, max: 120, step: 10, unit: 'take-off noise beside the runway, decibels (EPNdB)', items: [
+  const nb = n.ok ? markerBar(w, { title: 'Take-off noise', min: 80, max: 120, step: 10, unit: 'take-off noise beside the runway, decibels on the aircraft-noise scale', unitShort: 'take-off noise, decibels', items: [
     { v: n.level, label: 'this design: ' + fx(n.level), cls: 'us' }, { v: n.level_with_afterburner, label: 'with afterburner ' + fx(n.level_with_afterburner) }, { v: n.concorde_level, label: 'Concorde ' + fx(n.concorde_level) },
     { v: n.stage5_guide, label: 'today\'s standard ' + fx(n.stage5_guide), lim: true }, { v: n.stage3_lateral, label: 'older standard ' + fx(n.stage3_lateral), lim: true }] }) : '<p class="note">Not found: a reference noise figure is missing.</p>';
   // route strip
@@ -154,11 +155,12 @@ function boomUpdate() {
   out('boom', 'Mach ' + fx(r.mach, 1));
   if (!r.reaches_ground) { big('boom', 'No boom'); $('#l-boom').textContent = 'reaches the ground at this speed'; setv('bm_now', 'no boom reaches the ground. The shock waves bend upward before they land.'); }
   else { big('boom', '×' + fx(r.overpressure / lim) + ' the limit'); $('#l-boom').textContent = fx(r.overpressure) + ' Pa on the ground, against a proposed limit of ' + fx(lim, 1) + ' Pa';
-    setv('bm_now', 'the boom reaches the ground at about ' + fx(r.overpressure) + ' pascals, ' + fx(r.overpressure / lim) + ' times the proposed limit' + (isNum(r.pldb) ? ' (about ' + fx(r.pldb) + ' on the loudness scale used for booms, where Concorde was ' + fx(b.concorde_pldb) + ' and NASA\'s quiet X-59 aims for ' + fx(b.x59_pldb) + ')' : '') + '.'); }
+    setv('bm_now', 'the boom reaches the ground at about ' + fx(r.overpressure) + ' pascals (a unit of pressure; that is about ' + fx(100 * r.overpressure / D.atmosphere.p[0], 2) + '% of normal air pressure, arriving as a sudden thump), ' + fx(r.overpressure / lim) + ' times the proposed limit' + (isNum(r.pldb) ? ' (about ' + fx(r.pldb) + ' on the loudness scale used for booms, where Concorde was ' + fx(b.concorde_pldb) + ' and NASA\'s quiet X-59 aims for ' + fx(b.x59_pldb) + ')' : '') + '.'); }
   setv('bm_limit', fx(lim, 1) + ' pascals (0.11 pounds per square foot)'); setv('bm_cut', fx(b.cutoff_mach, 2) + ' in still air'); setv('bm_quiet', fx(P.route.quiet_mach, 1));
   const rt = P.route, c = rt.cases[BM.route];
   setv('rt_now', c ? rt.route + ', flown "' + BM.route + '", takes ' + fx(c.time / 3600, 1) + ' hours and ' + fx(c.fuel / 1000, 1) + ' tonnes of fuel' + (c.fuel > rt.fuel_available ? ', which is more than this design carries for the trip (' + fx(rt.fuel_available / 1000, 1) + ' t). It does not fit.' : '. That fits in the tanks.') + ' Today\'s airliners take ' + fx(rt.airliner_time / 3600, 1) + ' hours.' : 'The aircraft cannot hold that speed.');
-  const n = P.noise; if (n.ok) { setv('nz_v', fx(n.jet_speed) + ' metres per second'); setv('nz_over', 'about ' + fx(n.over_stage5) + ' decibels'); setv('nz_air', fPct(n.extra_air_needed)); }
+  const n = P.noise; if (n.ok) { setv('nz_v', fx(n.jet_speed) + ' metres per second'); setv('nz_over', 'roughly ' + fx(n.over_stage3) + ' to ' + fx(n.over_stage5) + ' decibels'); setv('nz_need', fx(Math.round(n.jet_speed_needed / 10) * 10) + ' metres per second');
+    setv('nz_air', n.extra_air_needed > 0.85 && n.extra_air_needed < 1.2 ? 'pulls in about as much outside air again as the engine itself passes' : 'pulls in outside air equal to about ' + fPct(n.extra_air_needed) + ' of what the engine passes'); }
   boomViz();
 }
 (function boomSetup() {
@@ -183,20 +185,25 @@ function costUpdate() {
     h += '<rect class="' + p[2] + '" x="' + (sx(x) + 1) + '" y="46" width="' + Math.max(sx(x + v) - sx(x) - 2, 1) + '" height="30" rx="3"/>';
     if (sx(x + v) - sx(x) > 46) h += '<text x="' + (sx(x) + 6) + '" y="65" style="fill:#fff;font-weight:600">$' + fx(v) + '</text>'; x += v; });
   h += '<line class="lim" stroke-width="1.5" x1="' + sx(r.low.flight.ticket) + '" x2="' + sx(r.high.flight.ticket) + '" y1="36" y2="36"/><circle cx="' + sx(f.ticket) + '" cy="36" r="4.5" style="fill:var(--ink)"/>';
-  h += '<text class="k" x="' + sx(r.low.flight.ticket) + '" y="28">low ' + usd(r.low.flight.ticket) + '</text><text class="k" x="' + sx(r.high.flight.ticket) + '" y="28" text-anchor="end">high ' + usd(r.high.flight.ticket) + '</text>';
-  P.fares.forEach((fa, i) => { const fxp = sx(fa.one_way); h += '<line class="lim" stroke-width="1.5" x1="' + fxp + '" x2="' + fxp + '" y1="42" y2="' + (92 + i * 14) + '"/><text x="' + (fxp + 5) + '" y="' + (96 + i * 14) + '">business class, ' + fa.route + ': ' + usd(fa.one_way) + '</text>'; });
-  for (let v = 0; v <= max; v += 2000) h += '<text x="' + sx(v) + '" y="150" text-anchor="middle">$' + fx(v) + '</text><line class="gridl" x1="' + sx(v) + '" x2="' + sx(v) + '" y1="136" y2="140"/>';
-  $('#viz').innerHTML = '<div><h4>One ticket, one way, and what it pays for</h4>' + svg(w, 156, h, 'Ticket cost breakdown') + '<div class="vkey">' + COST_PARTS.map(p => '<span><i class="' + p[2] + '" style="background:' + ({ f1: '#257de0', f2: '#f47230', f3: '#00b894', f4: '#f2a600', f5: '#ee7fac' })[p[2]] + '"></i>' + p[1] + ' ' + fPct(f[p[0]] / f.total) + '</span>').join('') + '</div></div>';
+  const narrow = w < 600;
+  if (narrow) h += '<text class="k" x="' + (w / 2) + '" y="24" text-anchor="middle">range ' + usd(r.low.flight.ticket) + ' to ' + usd(r.high.flight.ticket) + '</text>';
+  else h += '<text class="k" x="' + sx(r.low.flight.ticket) + '" y="28">low ' + usd(r.low.flight.ticket) + '</text><text class="k" x="' + sx(r.high.flight.ticket) + '" y="28" text-anchor="end">high ' + usd(r.high.flight.ticket) + '</text>';
+  P.fares.forEach((fa, i) => { const fxp = sx(fa.one_way); h += '<line class="lim" stroke-width="1.5" x1="' + fxp + '" x2="' + fxp + '" y1="42" y2="' + (narrow ? 84 : 92 + i * 14) + '"/>' + (narrow ? '<text x="' + fxp + '" y="96" text-anchor="middle">' + (i + 1) + '</text>' : '<text x="' + (fxp + 5) + '" y="' + (96 + i * 14) + '">business class, ' + fa.route + ': ' + usd(fa.one_way) + '</text>'); });
+  for (let v = 0; v <= max; v += (narrow ? 4000 : 2000)) h += '<text x="' + sx(v) + '" y="150" text-anchor="middle">$' + fx(v) + '</text><line class="gridl" x1="' + sx(v) + '" x2="' + sx(v) + '" y1="136" y2="140"/>';
+  $('#viz').innerHTML = '<div><h4>One ticket, one way, and what it pays for</h4>' + svg(w, 156, h, 'Ticket cost breakdown') + '<div class="vkey">' + COST_PARTS.map(p => '<span><i class="' + p[2] + '" style="background:' + ({ f1: '#257de0', f2: '#f47230', f3: '#00b894', f4: '#f2a600', f5: '#ee7fac' })[p[2]] + '"></i>' + p[1] + ' ' + fPct(f[p[0]] / f.total) + '</span>').join('') + '</div>' + (narrow ? '<p class="note" style="margin-top:8px">Business-class fares today, one way: ' + P.fares.map((fa, i) => '(' + (i + 1) + ') ' + fa.route + ' ' + usd(fa.one_way)).join('; ') + '.</p>' : '') + '</div>';
   setv('ct_q', r.quantity); setv('ct_dev', usd(r.likely.development) + ' (' + usd(r.low.development) + ' to ' + usd(r.high.development) + ')'); setv('ct_price', usd(r.likely.price));
   setv('ct_ticket', usd(f.ticket) + ' (' + usd(r.low.flight.ticket) + ' to ' + usd(r.high.flight.ticket) + ')');
   const fa = P.fares[0]; setv('ct_vs', fa ? 'Business class from ' + fa.route + ' is about ' + usd(fa.one_way) + ' today, so this is ' + fx(f.ticket / fa.one_way, 1) + ' times that.' : '');
   setv('ct_big', top[1].toLowerCase() + ', at ' + fPct(f[top[0]] / f.total) + ' of the ticket');
+  const q = k => c.by_quantity.find(x => x.quantity === k), t50 = q(50), t200 = q(200), t500 = q(500);
+  if (t50 && t200 && t500) setv('ct_lever', 'from 50 to 200 built the ticket falls by about ' + usd(t50.likely.flight.ticket - t200.likely.flight.ticket) + ', from 200 to 500 by only about ' + usd(t200.likely.flight.ticket - t500.likely.flight.ticket));
+  setv('ct_concorde', (P.sources.concorde_built && P.sources.concorde_built.text) || 'Very few supersonic airliners have ever been sold');
 }
 (function costSetup() {
   const c = P.cost;
   $('#t-cost').innerHTML = '<thead><tr><th>Built</th><th style="text-align:right">Development</th><th style="text-align:right">Price per aircraft</th><th style="text-align:right">Ticket, low</th><th style="text-align:right">Ticket, likely</th><th style="text-align:right">Ticket, high</th></tr></thead><tbody>' +
     c.by_quantity.map(r => '<tr><td>' + r.quantity + '</td><td class="n">' + usd(r.likely.development) + '</td><td class="n">' + usd(r.likely.price) + '</td><td class="n">' + usd(r.low.flight.ticket) + '</td><td class="n">' + usd(r.likely.flight.ticket) + '</td><td class="n">' + usd(r.high.flight.ticket) + '</td></tr>').join('') + '</tbody>';
-  $('#cost-method').textContent = 'Development and production use a standard set of cost formulas (DAPCA IV, from Raymer\'s aircraft design textbook) that predict labour hours from empty weight, top speed and number built, brought to today\'s dollars with US consumer prices (factor ' + fx(c.inflation, 2) + '). The formula coefficients were reproduced from memory and must be checked against the book before the absolute numbers are relied on. Added on top, all assumed: civil certification, hot structure, a new engine programme, cabin and avionics, and a 15% margin. The ticket assumes ' + fPct(c.load_factor) + ' of seats sold and fuel at $' + fx(c.fuel_price, 2) + ' per kilogram. Fares are from travel sites, not airline quotes.';
+  $('#cost-method').textContent = 'Development and production use a standard set of cost formulas (DAPCA IV, from Raymer\'s aircraft design textbook) that predict labour hours from empty weight, top speed and number built, brought to today\'s dollars with US consumer prices (factor ' + fx(c.inflation, 2) + '). The development figure itself grows a little with the number built, because the formulas include the engineering that supports a longer production run. The formula coefficients were reproduced from memory and must be checked against the book before the absolute numbers are relied on. Added on top, all assumed: civil certification, hot structure, a new engine programme, cabin and avionics, and a 15% margin. The ticket assumes ' + fPct(c.load_factor) + ' of seats sold and fuel at $' + fx(c.fuel_price, 2) + ' per kilogram. Fares are from travel sites, not airline quotes.';
   const S = P.sources, a = [['Boom Overture and engine, company estimate', 'overture_dev_cost_company'], ['Boom Overture, analysts (midpoint of 10 to 15 billion)', 'overture_dev_cost_analysts'], ['Airbus A350', 'a350_dev_cost'], ['Boom Overture list price', 'overture_price_usd']];
   $('#t-cost-anchors').innerHTML = '<thead><tr><th>Published figure, for scale</th><th style="text-align:right">Value</th></tr></thead><tbody>' + a.map(x => '<tr><td>' + x[0] + '</td><td class="n">' + usd(S[x[1]].value) + '</td></tr>').join('') + '</tbody>';
   sources('s-cost', ['jet_fuel_usd_per_kg', 'cpi_latest', 'fare_nyc_lon', 'fare_mia_gru', 'fare_sea_tyo', 'overture_dev_cost_company', 'overture_dev_cost_analysts', 'a350_dev_cost', 'overture_price_usd']);
@@ -224,11 +231,11 @@ function planUpdate() {
   $('#viz').innerHTML = '<div><h4>This plan, from today to the first passengers (the early years are stretched so they can be read)</h4>' + svg(w, 124, h, 'Timeline of gates') + '<div class="vkey"><span><svg width="14" height="14" style="display:inline;width:14px;vertical-align:-2px"><circle class="st-proven" cx="7" cy="7" r="6"/></svg> proven</span><span><svg width="14" height="14" style="display:inline;width:14px;vertical-align:-2px"><rect class="st-plausible" x="1" y="1" width="12" height="12"/></svg> plausible</span><span><svg width="14" height="14" style="display:inline;width:14px;vertical-align:-2px"><polygon class="st-needs" points="7,1 13,13 1,13"/></svg> needs a breakthrough</span></div></div>'
     + '<div><h4>How long earlier programmes took, from their start (each tick is a dated milestone)</h4>' + svg(w, 34 + progs.length * rowH, t, 'Earlier programmes') + '</div>';
   const card = $('#gate-card'); card.className = 'gatecard ' + STC(g.status);
-  card.innerHTML = '<p><b>' + g.id + ', month ' + g.month + ': ' + g.name + '.</b> <span class="verdict ' + ({ proven: 'yes', plausible: 'close', needs: 'no' })[STC(g.status)] + '">' + g.status + '</span></p><p>' + g.deliver + '</p><p><b>Why that label:</b> ' + (g.url ? '<a href="' + g.url + '" target="_blank" rel="noopener">' + g.evidence + '</a> (' + g.date + ')' : g.evidence) + '</p><p><b>The test that would stop the programme here:</b> ' + g.kill + '</p>';
+  card.innerHTML = '<p><b>' + g.id + ', month ' + g.month + ': ' + g.name + '.</b> <span class="verdict ' + ({ proven: 'yes', plausible: 'close', needs: 'no' })[STC(g.status)] + '">' + g.status + '</span></p><p>' + g.deliver + '</p><p><b>Why that label:</b> ' + (g.url ? '<a href="' + g.url + '" target="_blank" rel="noopener">' + g.evidence + '</a> (' + g.date + ')' : g.evidence) + (g.caveat ? ' ' + g.caveat : '') + '</p><p><b>The test that would stop the programme here:</b> ' + g.kill + '</p>';
 }
 (function planSetup() {
   const pl = P.plan; $('#c-plan').max = pl.gates.length - 1;
-  setv('pl_6', pl.in_6_months); setv('pl_12', pl.in_12_months); setv('pl_not', pl.not_in_12_months);
+  setv('pl_6', pl.in_6_months); setv('pl_12', pl.in_12_months); setv('pl_not', pl.not_in_12_months); setv('pl_labels', pl.labels);
   setv('pl_hist', [P.sources.xb1_timeline, P.sources.cert_time].filter(x => x && x.text).map(x => x.text + '.').join(' '));
   const cs = pl.causes;
   $('#t-causes').innerHTML = '<thead><tr><th>Programme</th>' + cs.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
@@ -256,5 +263,5 @@ CH.splice(CH.findIndex(c => c.id === 'trust'), 0,
   { id: 'body', nav: 'Body and seats', viz: true, update: bodyUpdate, title: () => { const r = P.growth[val('body')]; return r.seats + ' seats needs a ' + fx(r.mtow / 1000) + ' tonne aircraft'; } },
   { id: 'boom', nav: 'Boom and noise', viz: true, update: boomUpdate, title: () => { const r = P.boom.by_mach[val('boom')]; return r.reaches_ground ? 'At Mach ' + fx(r.mach, 1) + ' the boom is ' + fx(r.overpressure / P.boom.limit_pa) + ' times the proposed limit' : 'At Mach ' + fx(r.mach, 1) + ' no boom reaches the ground'; } },
   { id: 'cost', nav: 'What it costs', viz: true, update: costUpdate, title: () => 'A one-way ticket has to cost about ' + usd(P.cost.by_quantity[val('cost')].likely.flight.ticket) },
-  { id: 'plan', nav: 'The plan', viz: true, update: planUpdate, title: () => 'Twelve months gets an engine on a test stand, not a passenger aircraft' });
+  { id: 'plan', nav: 'The plan', viz: true, update: planUpdate, title: () => 'Twelve months might get a demonstrator engine running, not a passenger aircraft' });
 window.addEventListener('resize', () => { const c = CH[cur]; if (c && c.viz) c.update(); });

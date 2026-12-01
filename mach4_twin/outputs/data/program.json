@@ -4,37 +4,37 @@
    "q": "Does it carry 30 or more?",
    "status": "yes",
    "chapter": "body",
-   "answer": "Yes: 30 seats at 63 tonnes. The same engine, in threes or fours, serves up to 120 seats."
+   "answer": "Yes: 30 seats at 63 tonnes. Larger versions up to 120 seats were sized too; each needs a new body and wing."
   },
   {
    "q": "Does the range close?",
    "chapter": "mission",
    "status": "close",
-   "answer": "Nearly: 7,250 km of the 7,500 km asked."
+   "answer": "Nearly, flying Mach 3 all the way: 7,250 km of the 7,500 km asked. With a slow leg over land, the route tested needs more fuel than it carries."
   },
   {
    "q": "Is the boom inside the limit?",
    "status": "no",
    "chapter": "boom",
-   "answer": "No. At Mach 3 it is about 8 times the FAA's proposed limit. Over land it must fly at about Mach 1.1."
+   "answer": "No. At Mach 3 it is about 8 times the limit proposed by the US regulator, the FAA. Over land it must slow to about Mach 1.1."
   },
   {
    "q": "Is airport noise inside the limit?",
    "status": "no",
    "chapter": "boom",
-   "answer": "No. About 19 dB too loud at take-off, even with the afterburner off. It needs a quiet nozzle or a bypass engine."
+   "answer": "No. Roughly 13 to 19 decibels too loud at take-off, even with the afterburner off. It needs a different nozzle or a different kind of engine."
   },
   {
    "q": "What does a ticket cost?",
    "chapter": "cost",
    "status": "no",
-   "answer": "About $4,834 one way to break even (range $3,749 to $7,603). Business class today is about $2,370."
+   "answer": "About $4,834 one way to break even on a full-range ocean flight, if 200 aircraft are sold (range $3,749 to $7,603). Business class today is about $2,370."
   },
   {
    "q": "What is finished in 12 months?",
    "status": "close",
    "chapter": "plan",
-   "answer": "An engine demonstrator on a test stand and a reviewed aircraft design. Not a passenger aircraft."
+   "answer": "Possibly a small demonstrator engine running on the ground (the nearest example took 21 months) and a reviewed design. Not a passenger aircraft."
   }
  ],
  "growth": [
@@ -1253,10 +1253,11 @@
     "id": "G1",
     "month": 3,
     "name": "Requirements and digital twin frozen",
-    "deliver": "Mission, seat count and cruise speed fixed. This model extended to a bypass engine and checked against Concorde and SR-71.",
+    "deliver": "Mission, seat count and cruise speed fixed. This model extended to a bypass engine, the kind airport noise limits call for.",
     "status": "proven",
-    "evidence": "This project: the present model was built and validated in days.",
-    "kill": "The twin cannot reproduce Concorde's and the SR-71's published fuel fractions within 10%.",
+    "evidence": "This project: the present model was built in days and matches the share of take-off mass that is fuel for Concorde and the SR-71 within 10%.",
+    "kill": "The extended twin cannot reproduce the published fuel burn of a real bypass-engine aircraft within 10%.",
+    "caveat": "",
     "url": "",
     "date": ""
    },
@@ -1264,10 +1265,11 @@
     "id": "G2",
     "month": 6,
     "name": "Concept review",
-    "deliver": "Aircraft and engine concept on paper: outer shape, engine cycle, weights, boom and noise predictions, cost and a route network that works with a quiet overland leg.",
+    "deliver": "Aircraft and engine concept on paper: outer shape, engine type and size, weights, boom and noise predictions, cost, and a set of routes that work with a slow leg over land.",
     "status": "proven",
-    "evidence": "Standard conceptual-design phase; small teams routinely finish it in months.",
-    "kill": "No route network closes commercially with subsonic or Mach 1.1 flight over land.",
+    "evidence": "This is the standard first phase of aircraft design; small teams routinely finish it in months.",
+    "kill": "No set of routes makes money when the aircraft must fly at about Mach 1.1 or slower over land. The first route tested here, Chicago to London, does not even fit in the tanks that way.",
+    "caveat": "",
     "url": "",
     "date": ""
    },
@@ -1275,10 +1277,11 @@
     "id": "G3",
     "month": 12,
     "name": "Engine demonstrator on a test stand",
-    "deliver": "An existing turbojet core with this design's inlet, afterburner and quiet nozzle at reduced scale, run on the ground. Preliminary design review of the aircraft.",
+    "deliver": "An existing turbojet with this design's afterburner and nozzle at reduced scale, run on the ground. A first full design review of the aircraft.",
     "status": "plausible",
     "evidence_key": "hermeus_chimera",
-    "kill": "The quiet nozzle misses its jet-noise target by more than 5 dB, or the inlet will not start reliably.",
+    "caveat": "The nearest example took 21 months, so 12 is faster than anyone has done it.",
+    "kill": "The demonstrator misses its thrust or fuel target by more than 10%, or a rig test of the quiet nozzle misses its noise target by more than 5 decibels.",
     "evidence": "Hermeus designed, built and ground-tested its Chimera engine in 21 months for 18 million dollars, around an existing J85 turbojet",
     "url": "https://www.defenseone.com/technology/2022/11/engine-tests-move-hypersonic-aircraft-closer-first-flight/379836/",
     "date": "2022-11-17"
@@ -1288,9 +1291,10 @@
     "month": 24,
     "name": "Subscale flight demonstrator",
     "deliver": "An uncrewed aircraft flying the inlet, engine and nozzle supersonically, with boom measurements on the ground.",
-    "status": "plausible",
+    "status": "needs a breakthrough",
     "evidence_key": "hermeus_quarterhorse",
-    "kill": "Measured boom or fuel burn is more than 15% worse than the twin predicts.",
+    "caveat": "Nobody has done this in two years: the two examples took about 8 and 10 years from founding.",
+    "kill": "Measured boom is more than 30% worse, or fuel burn more than 10% worse, than the twin predicts.",
     "evidence": "Hermeus built its non-flying Quarterhorse Mk 0 in six months, flew the uncrewed Mk 1 in May 2025, and reached Mach 1.21 with Mk 2.1 in 2026, about eight years after the company was founded",
     "url": "https://hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
     "date": "2026-05-26"
@@ -1304,6 +1308,7 @@
     "evidence_key": "boom_symphony",
     "kill": "Engine fuel consumption misses by more than 5%, which the range cannot absorb.",
     "evidence": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run",
+    "caveat": "",
     "url": "https://www.aerospacetestinginternational.com/news/boom-supersonic-runs-symphony-engine-core-for-first-time.html",
     "date": "2026-11-24"
    },
@@ -1316,16 +1321,18 @@
     "evidence_key": "xb1_timeline",
     "kill": "Empty weight comes in more than 5% over, which the design cannot absorb at this range.",
     "evidence": "Boom's one-third-scale XB-1 first flew 7.4 years after it was unveiled and went supersonic 10.3 years after the company was founded",
+    "caveat": "",
     "url": "https://en.wikipedia.org/wiki/Boom_XB-1",
     "date": "2026-10-30"
    },
    {
     "id": "G7",
     "month": 108,
-    "name": "Type certificate and first passengers",
-    "deliver": "FAA certification, including noise rules that do not exist yet, then entry into service.",
+    "name": "Approval to carry passengers, and first passengers",
+    "deliver": "The regulator's approval that the design is safe (a type certificate), including noise rules that do not exist yet, then airline service.",
     "status": "needs a breakthrough",
     "evidence_key": "cert_time",
+    "caveat": "Concorde took 13 years from start to service.",
     "kill": "The final noise rules require a different engine, or overland rules stay at the proposed limit and no route network works.",
     "evidence": "From FAA application to type certificate: Gulfstream G500 6.3 years, Bombardier CSeries 6.5 years, HondaJet 9.2 years",
     "url": "https://gd.com/Articles/2018/07/20/gulfstream-g500-earns-both-type-and-production-certificates-from-faa",
@@ -1343,7 +1350,7 @@
     "date": ""
    },
    {
-    "what": "Additive manufacturing of engine and structural parts",
+    "what": "3D printing of engine and structural parts",
     "saves": "Tooling lead time on demonstrators.",
     "evidence_key": "hermeus_chimera",
     "real": "plausible",
@@ -1364,10 +1371,10 @@
    },
    {
     "what": "The FAA's proposal to lift the overland ban",
-    "saves": "Opens US overland routes to Mach-cutoff flight.",
+    "saves": "Would open US overland routes to boom-free flight at about Mach 1.1 to 1.3.",
     "evidence_key": "faa_nprm",
     "real": "plausible",
-    "does_not_fix": "It is not final, it allows only about Mach 1.1 to 1.3 over land, and airport noise rules for new supersonic types are unwritten.",
+    "does_not_fix": "It is not final, it covers the United States only, it does not allow Mach 3 over land, and airport noise rules for new supersonic aircraft are unwritten.",
     "evidence": "FAA proposed on 2 July 2026 to replace the overland ban with a 0.11 psf surface overpressure limit. Not final.",
     "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-02/pdf/2026-13440.pdf",
     "date": "2026-07-02"
@@ -1386,11 +1393,11 @@
   "still_applies": {
    "physics": [
     "yes",
-    "A Mach 3 boom is far above the proposed overland limit, and the dry turbojet is far too loud at take-off. Both need a design answer, not a waiver."
+    "A Mach 3 boom is far above the proposed overland limit, and the turbojet is far too loud at take-off even with its afterburner off. Both need a design answer, not an exemption."
    ],
    "engine supply": [
     "yes",
-    "No certifiable Mach 3 civil engine exists. This is the item that ended Aerion and reset Boom."
+    "No Mach 3 engine approved for passenger service exists. Boom lost its engine supplier in 2022 and had to start its own; its first core ran four years later."
    ],
    "money": [
     "yes",
@@ -1398,7 +1405,7 @@
    ],
    "regulation": [
     "partly",
-    "Better than at any time since 1973, but the overland rule is only proposed and the airport-noise rule is unwritten."
+    "Better than at any time since the US ban began, but the overland rule is only proposed and the airport-noise rule is unwritten."
    ],
    "market": [
     "unknown",
@@ -1418,9 +1425,9 @@
    },
    {
     "cause": "physics",
-    "claim": "Accept Mach-cutoff speed over land and Mach 3 over water, so the boom rule is met by operation, not by an unproven low-boom shape.",
-    "counter": "Slow overland legs erase much of the time saving on routes that start inland, and the fast design is inefficient at Mach 1.1.",
-    "settles": "A route-by-route time and cost table against today's flights (the route study in this report is the first row)."
+    "claim": "Fly boom-free at about Mach 1.1 over land and Mach 3 over water, so the boom rule is met by how the aircraft is flown, not by an unproven quiet-boom shape.",
+    "counter": "Slow overland legs erase much of the time saving on routes that start inland, and the fast design is inefficient at Mach 1.1. On the first route tested, Chicago to London, it needs more fuel than the aircraft carries.",
+    "settles": "A route-by-route time, fuel and cost table against today's flights. Routes that are almost all ocean are the ones that work today."
    },
    {
     "cause": "money",
@@ -1430,14 +1437,14 @@
    },
    {
     "cause": "regulation",
-    "claim": "Certify to rules as they are written, and keep the aircraft compliant with the stricter of the proposed limits.",
-    "counter": "The airport-noise rule for new supersonic aircraft does not exist; designing to a guess can mean redesigning the engine.",
-    "settles": "A published FAA noise standard, or an agreed special condition, before the engine design freezes."
+    "claim": "Design to the stricter of the limits now proposed, and seek approval under rules as they are written.",
+    "counter": "The design does not meet those limits today, and the airport-noise rule for new supersonic aircraft does not exist; designing to a guess can mean redesigning the engine.",
+    "settles": "A published FAA noise standard, or an agreed aircraft-specific rule, before the engine design is fixed."
    },
    {
     "cause": "market",
-    "claim": "Start at 30 seats, where the aircraft is smallest and cheapest to prove, and grow.",
-    "counter": "Thirty seats spreads the development cost over few tickets; the cost model shows the ticket price falling with size and numbers built.",
+    "claim": "Start at 30 seats, where the aircraft is smallest and cheapest to prove. The engine can carry over to larger aircraft; the body and wing cannot.",
+    "counter": "Thirty seats spreads the cost over few tickets, the break-even price assumes 200 aircraft sold, and only 20 Concordes were ever built.",
     "settles": "The cost per seat at 30, 50 and 80 seats in this report, tested against what customers will sign for."
    },
    {
@@ -2434,8 +2441,9 @@
    "execution"
   ],
   "in_6_months": "A reviewed concept: outer shape, engine cycle, weights, boom, noise and cost, all computed and checked against real aircraft.",
-  "in_12_months": "A reduced-scale engine demonstrator running on a test stand and a preliminary design review of the aircraft.",
-  "not_in_12_months": "A passenger aircraft. First flight of anything passenger-sized has taken every earlier programme many years, and certification several more."
+  "in_12_months": "Possibly a reduced-scale demonstrator engine running on the ground, and a first full design review of the aircraft. The nearest example of such an engine took 21 months.",
+  "not_in_12_months": "A passenger aircraft. First flight of anything passenger-sized has taken every earlier programme many years, and approval to carry passengers several more. The nine-year date in this plan assumes every gate goes right, which has never happened.",
+  "labels": "Proven means others have done it in about this time. Plausible means nobody has done it this fast, but nothing known forbids it. Needs a breakthrough means faster than anything on record by a wide margin."
  },
  "checks": [
   {
@@ -2647,6 +2655,18 @@
    "date": "2026-11-24",
    "text": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run",
    "value": "Boom announced its Symphony engine in December 2022. The first core fired on 21 November 2026, 3.9 years later and about a year late; no complete engine has run"
+  },
+  "concorde_built": {
+   "url": "https://en.wikipedia.org/wiki/Concorde",
+   "date": "2026-12-01",
+   "text": "Only 20 Concordes were built, and 14 entered airline service",
+   "value": 20
+  },
+  "concorde_time": {
+   "url": "https://en.wikipedia.org/wiki/Concorde",
+   "date": "2026-12-01",
+   "text": "Concorde entered service 13.1 years after the treaty that started it, with two governments paying",
+   "value": "Concorde entered service 13.1 years after the treaty that started it, with two governments paying"
   }
  }
 }
