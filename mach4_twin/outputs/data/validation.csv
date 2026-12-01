@@ -1,0 +1,22 @@
+group,check,model,reference,unit,error_pct,source,note
+Building blocks,Air pressure at 11 km,22699.6,22699.9,Pa,-0.00133342,ISA 1976 tables,
+Building blocks,Air pressure at 20 km,5529.14,5529.3,Pa,-0.00289735,ISA 1976 tables,
+Building blocks,Air pressure at 25 km,2549.12,2549.2,Pa,-0.00303912,ISA 1976 tables,
+Building blocks,Air pressure at 30 km,1196.97,1197,Pa,-0.00210683,ISA 1976 tables,
+Building blocks,Specific heat of air at 300 K,1003.89,1005,J/kg/K,-0.110787,Standard air tables,
+Building blocks,Specific heat of air at 1000 K,1141.16,1141,J/kg/K,0.0137599,Standard air tables,
+Building blocks,Specific heat of air at 2000 K,1250.17,1249,J/kg/K,0.0935949,Standard air tables,
+Building blocks,Normal-shock pressure ratio at Mach 2,0.720874,0.7209,-,-0.00362582,NACA 1135 shock tables,
+Building blocks,Normal-shock pressure ratio at Mach 3,0.328344,0.3283,-,0.0133683,NACA 1135 shock tables,
+Building blocks,Inlet pressure recovery at Mach 2,0.924516,0.925,-,-0.0523754,MIL-E-5008B standard recovery,"The standard is a typical value, not a truth; agreement within 5 % is the aim."
+Building blocks,Inlet pressure recovery at Mach 3,0.827491,0.808816,-,2.30892,MIL-E-5008B standard recovery,"The standard is a typical value, not a truth; agreement within 5 % is the aim."
+Building blocks,Inlet pressure recovery at Mach 4,0.652497,0.669497,-,-2.53928,MIL-E-5008B standard recovery,"The standard is a typical value, not a truth; agreement within 5 % is the aim."
+Ideal cycles,"Ideal ramjet specific thrust, Mach 2",746.31,746.31,N s/kg,4.44089e-14,Closed-form ideal-cycle formula,
+Ideal cycles,"Ideal ramjet specific thrust, Mach 3",722.107,722.107,N s/kg,6.66134e-14,Closed-form ideal-cycle formula,
+Ideal cycles,"Ideal ramjet specific thrust, Mach 4",569.547,569.547,N s/kg,2.22045e-14,Closed-form ideal-cycle formula,
+Ideal cycles,"Ideal turbojet specific thrust, Mach 0",1007.64,1007.64,N s/kg,-6.66134e-14,Closed-form ideal-cycle formula,
+Ideal cycles,"Ideal turbojet specific thrust, Mach 2",699.35,699.35,N s/kg,-1.11022e-14,Closed-form ideal-cycle formula,
+J58 engine,"Dry thrust, sea level",121.152,111.206,kN,8.94458,Public J58 listings (Wikipedia; Smithsonian NASM; enginehistory.org),"Listings disagree on airflow (326 and 450 lb/s). 326 lb/s is the one consistent with the published thrust and fuel consumption, and is used here."
+J58 engine,"Dry fuel consumption, sea level",0.955609,0.9,lb/(lbf h),6.17873,Public J58 listings (Wikipedia; Smithsonian NASM; enginehistory.org),
+J58 engine,"Afterburning thrust, sea level, at the published fuel flow",164.058,151.24,kN,8.47569,Public J58 listings (Wikipedia; Smithsonian NASM; enginehistory.org),Fuel flow set to published wet consumption (1.9 lb/lbf/h) times published thrust.
+J58 engine,Compressor inlet temperature at Mach 3.2,663.668,700.15,K,-5.21059,Public J58 listings (Wikipedia; Smithsonian NASM; enginehistory.org),"Published figure is the engine's 427 C limit, not a standard-day reading, so the model should sit a little below it."

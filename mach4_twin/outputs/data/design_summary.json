@@ -1,0 +1,282 @@
+{
+ "closure": {
+  "range_asked": 7500.0,
+  "payload_frac_asked": -0.0020095,
+  "target": 0.04,
+  "closes_as_asked": false,
+  "levers": [
+   {
+    "lever": "Shorten the design range",
+    "from": 7500.0,
+    "to": 6500.0,
+    "unit": "km",
+    "change_pct": -13.333,
+    "note": "A requirement, so the customer can choose it. Used for the baseline."
+   },
+   {
+    "lever": "Raise cruise lift/drag",
+    "from": 5.9884,
+    "to": 6.615,
+    "unit": "-",
+    "change_pct": 10.464,
+    "note": "Needs a better airframe than the analogues; a technology bet."
+   },
+   {
+    "lever": "Cut the airframe empty-weight fraction",
+    "from": 0.31,
+    "to": 0.26799,
+    "unit": "-",
+    "change_pct": -13.551,
+    "note": "Lighter structure than Concorde or the SR-71 achieved; a technology bet."
+   },
+   {
+    "lever": "Use a more energetic fuel",
+    "from": 43.5,
+    "to": 48.734,
+    "unit": "MJ/kg",
+    "change_pct": 12.031,
+    "note": "Liquid methane is 50 MJ/kg, but its tanks add weight and drag (see the fuel trade)."
+   }
+  ],
+  "range_design": 6500.0,
+  "payload_frac_design": 0.045286
+ },
+ "masses": {
+  "mtow": 66502.0,
+  "empty": 27793.0,
+  "airframe": 20616.0,
+  "propulsion": 7177.2,
+  "empty_fraction": 0.41792,
+  "payload_required": 3000.0,
+  "trip_fuel": 32746.0,
+  "reserve_fuel": 2619.6,
+  "taxi_fuel": 332.51,
+  "fuel_total": 35698.0,
+  "payload_available": 3011.6,
+  "fuel_fraction": 0.53679,
+  "payload_fraction": 0.045286,
+  "fuel_volume": 45.187
+ },
+ "engine_size": {
+  "capture_area": 1.3397,
+  "core_flow": 123.81,
+  "duct_area": 0.97784
+ },
+ "wing_area": 166.26,
+ "mission": {
+  "fuel": {
+   "take-off": 415.41,
+   "climb": 15054.0,
+   "cruise": 15989.0,
+   "descent": 1286.7
+  },
+  "dist": {
+   "take-off": 1474.1,
+   "climb": 1326200.0,
+   "cruise": 4494000.0,
+   "descent": 678420.0
+  },
+  "time": {
+   "take-off": 29.702,
+   "climb": 2156.6,
+   "cruise": 3760.1,
+   "descent": 2019.5
+  },
+  "cruise": {
+   "v_liftoff": 99.261,
+   "ground_roll": 1474.1,
+   "ld": 5.9884,
+   "isp": 1670.6,
+   "throttle": 0.92253,
+   "alt_start": 24376.0,
+   "alt_end": 26809.0,
+   "mass_start": 51033.0,
+   "mass_end": 35043.0,
+   "landing_mass": 33757.0
+  },
+  "min_thrust_over_drag": {
+   "value": 1.1581,
+   "mach": 3.9749
+  },
+  "flags": []
+ },
+ "transition": {
+  "bypass_opens": 2.5,
+  "bypass_open": 2.9,
+  "core_closing": 3.15,
+  "ramjet_from": 3.4
+ },
+ "nozzle_range": {
+  "a8_min": 0.21938,
+  "a8_max": 0.58709,
+  "a9_max": 2.1435
+ },
+ "architecture": {
+  "facts": {
+   "Tt_cruise": 897.11,
+   "cit_max": 700.0,
+   "cool_to_limit": 216390.0,
+   "core_boost": [
+    {
+     "mach": 0,
+     "epr": 3.5657
+    },
+    {
+     "mach": 1.0,
+     "epr": 3.7968
+    },
+    {
+     "mach": 2.0,
+     "epr": 2.3063
+    },
+    {
+     "mach": 3.0,
+     "epr": 1.4101
+    }
+   ]
+  },
+  "fuels": [
+   {
+    "fuel": "JP-7 class kerosene",
+    "lhv": 43500000.0,
+    "density": 790.0,
+    "storage": "Ambient tanks, existing airports",
+    "sink_per_kg_fuel": 600000.0,
+    "sink_per_kg_air": 40560.0,
+    "precool_coverage": 0.18744,
+    "sink_note": "sensible heat from 320 K to its 560 K stability limit",
+    "empty_penalty": 0,
+    "drag_penalty": 0,
+    "payload_frac_asked": -0.0020095,
+    "mtow_asked": null,
+    "payload_frac_design": 0.045111,
+    "mtow_design": 66502.0
+   },
+   {
+    "fuel": "Liquid methane",
+    "lhv": 50000000.0,
+    "density": 422.0,
+    "storage": "Cryogenic, 112 K; LNG supply exists",
+    "sink_per_kg_fuel": 2000000.0,
+    "sink_per_kg_air": 116400.0,
+    "precool_coverage": 0.53791,
+    "sink_note": "boil-off plus heating from 112 K to about 700 K",
+    "empty_penalty": 0.02,
+    "drag_penalty": 0.04,
+    "payload_frac_asked": 0.011373,
+    "mtow_asked": 263780.0,
+    "payload_frac_design": 0.05608,
+    "mtow_design": 53495.0
+   },
+   {
+    "fuel": "Liquid hydrogen",
+    "lhv": 120000000.0,
+    "density": 71.0,
+    "storage": "Cryogenic, 20 K; no airport supply",
+    "sink_per_kg_fuel": 11600000.0,
+    "sink_per_kg_air": 338720.0,
+    "precool_coverage": 1.5653,
+    "sink_note": "boil-off plus heating from 20 K to about 800 K",
+    "empty_penalty": 0.08,
+    "drag_penalty": 0.2,
+    "payload_frac_asked": 0.1516,
+    "mtow_asked": 19790.0,
+    "payload_frac_design": 0.18059,
+    "mtow_design": 16612.0
+   }
+  ],
+  "options": [
+   {
+    "name": "TBCC (turbojet + ramjet)",
+    "scores": {
+     "Runs at Mach 4 on a storable fuel": 5,
+     "Efficiency in climb": 4,
+     "Efficiency in cruise": 4,
+     "Flight heritage": 4,
+     "Mechanical simplicity": 3,
+     "Airport compatibility": 5
+    },
+    "total": 25,
+    "note": "Each engine does the job it is good at. The hard part is the handover between them. Closest flown relative: the J58 in the SR-71, to Mach 3.3."
+   },
+   {
+    "name": "Precooled turbojet",
+    "scores": {
+     "Runs at Mach 4 on a storable fuel": 1,
+     "Efficiency in climb": 4,
+     "Efficiency in cruise": 3,
+     "Flight heritage": 1,
+     "Mechanical simplicity": 2,
+     "Airport compatibility": 1
+    },
+    "total": 12,
+    "note": "One engine for the whole flight, but the precooler needs far more cooling than a storable fuel can give (see the heat-sink numbers). Works only with hydrogen."
+   },
+   {
+    "name": "Air turbo-ramjet",
+    "scores": {
+     "Runs at Mach 4 on a storable fuel": 3,
+     "Efficiency in climb": 2,
+     "Efficiency in cruise": 4,
+     "Flight heritage": 1,
+     "Mechanical simplicity": 3,
+     "Airport compatibility": 3
+    },
+    "total": 16,
+    "note": "Light and compact, but its fan is driven by a separate gas generator or by heated fuel instead of by the airstream, which costs fuel efficiency on a hydrocarbon fuel. Ground-tested only."
+   }
+  ],
+  "criteria": [
+   "Runs at Mach 4 on a storable fuel",
+   "Efficiency in climb",
+   "Efficiency in cruise",
+   "Flight heritage",
+   "Mechanical simplicity",
+   "Airport compatibility"
+  ],
+  "choice": "TBCC (turbojet + ramjet)",
+  "fuel_choice": "JP-7 class kerosene"
+ },
+ "range_trade": [
+  {
+   "range_km": 4500.0,
+   "payload_fraction": 0.15128,
+   "mtow": 19831.0
+  },
+  {
+   "range_km": 5000.0,
+   "payload_fraction": 0.12313,
+   "mtow": 24365.0
+  },
+  {
+   "range_km": 5500.0,
+   "payload_fraction": 0.096085,
+   "mtow": 31222.0
+  },
+  {
+   "range_km": 6000.0,
+   "payload_fraction": 0.070094,
+   "mtow": 42800.0
+  },
+  {
+   "range_km": 6500.0,
+   "payload_fraction": 0.045111,
+   "mtow": 66502.0
+  },
+  {
+   "range_km": 6750.0,
+   "payload_fraction": 0.032984,
+   "mtow": 90953.0
+  },
+  {
+   "range_km": 7000.0,
+   "payload_fraction": 0.02109,
+   "mtow": 142250.0
+  },
+  {
+   "range_km": 7250.0,
+   "payload_fraction": 0.0094277,
+   "mtow": 318210.0
+  }
+ ]
+}

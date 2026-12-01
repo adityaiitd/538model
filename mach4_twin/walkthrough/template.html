@@ -1,0 +1,547 @@
+<title>Mach 4 Engine Twin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a flight-test notebook. A dark "test cell window" shows the running engine;
+   the control for the current chapter sits directly under it; the reading column follows. */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --sunk:#e9edf3; --ink:#121826; --ink2:#566076; --line:#d9dfe9;
+  --accent:#6a3df0; --accent-soft:#ece6ff; --on-accent:#ffffff;
+  --stage:#0a0f1e; --stage-2:#141b30; --stage-ink:#e6ebf7; --stage-ink2:#8e9ab8; --stage-line:#3a4670;
+  --s1:#257de0; --s2:#f47230; --good:#0a8f24; --warn:#b97a00; --crit:#d22f30;
+  --good-bg:#e3f6e7; --warn-bg:#fff2d2; --crit-bg:#fde5e5;
+  --display:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --math:"STIX Two Text","Cambria Math",Cambria,Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0b0e15; --surface:#131824; --sunk:#0f131d; --ink:#e8ecf4; --ink2:#9aa5ba; --line:#232b3c;
+  --accent:#a48bff; --accent-soft:#221c3f; --on-accent:#0b0e15;
+  --stage:#060913; --stage-2:#10162a; --s1:#4a9bf5; --s2:#f08347; --good:#3cc455; --warn:#f0b429; --crit:#f26566;
+  --good-bg:#10301a; --warn-bg:#35280a; --crit-bg:#3a1516; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0b0e15; --surface:#131824; --sunk:#0f131d; --ink:#e8ecf4; --ink2:#9aa5ba; --line:#232b3c;
+  --accent:#a48bff; --accent-soft:#221c3f; --on-accent:#0b0e15;
+  --stage:#060913; --stage-2:#10162a; --s1:#4a9bf5; --s2:#f08347; --good:#3cc455; --warn:#f0b429; --crit:#f26566;
+  --good-bg:#10301a; --warn-bg:#35280a; --crit-bg:#3a1516; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ---- top bar ------------------------------------------------------------ */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1120px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.brand{font:700 15px/1 var(--display);letter-spacing:.02em;white-space:nowrap}
+.brand small{font-weight:500;color:var(--ink2);letter-spacing:0;margin-left:6px}
+.steps{display:flex;gap:4px;flex:1 1 220px;min-width:0;align-items:center}
+.steps button{flex:1 1 0;min-width:0;height:22px;border:0;background:none;padding:8px 0;cursor:pointer}
+.steps button i{display:block;height:6px;border-radius:3px;background:var(--sunk);border:1px solid var(--line)}
+.steps button.done i{background:var(--ink2);border-color:var(--ink2)}
+.steps button.now i{background:var(--accent);border-color:var(--accent)}
+.depth{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--sunk)}
+.depth button{border:0;background:none;padding:5px 12px;border-radius:999px;font-size:13.5px;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.depth button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:650;box-shadow:0 0 0 1px var(--line)}
+
+/* ---- page frame ------------------------------------------------------------- */
+.wrap{max-width:1120px;margin:0 auto;padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+.kicker{font:600 13px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.head h1{font-size:clamp(28px,4.6vw,46px);font-weight:750;letter-spacing:-.02em;margin-top:6px}
+
+/* ---- the stage -------------------------------------------------------------- */
+.stage{background:var(--stage);color:var(--stage-ink);border-radius:14px;overflow:hidden}
+.stage canvas{display:block;width:100%;aspect-ratio:2.5/1;max-width:100%}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr);border-top:1px solid var(--stage-2)}
+.readouts div{padding:10px 14px;border-right:1px solid var(--stage-2);min-width:0}
+.readouts div:last-child{border-right:0}
+.readouts span{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--stage-ink2)}
+.readouts b{display:block;font:600 17px/1.3 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--stage-2);font-size:12.5px;color:var(--stage-ink2)}
+.ramp{display:flex;align-items:center;gap:8px;flex:1 1 280px;min-width:0}
+.ramp .grad{flex:1;height:8px;border-radius:4px;min-width:80px}
+.ramp-ticks{display:flex;justify-content:space-between;font:11px var(--mono);margin-top:3px}
+.dots-key{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dots-key i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--stage-ink2)}
+.dots-key .tight i{margin-right:2px}.dots-key .loose i{margin-right:8px}
+
+/* ---- the chapter's one control ---------------------------------------------------- */
+.control{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ctl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 28px;align-items:center}
+.ctl label,.ctl .lbl{font:600 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:6px}
+.ctl .row{display:flex;align-items:center;gap:12px}
+.ctl output{font:600 16px var(--mono);font-variant-numeric:tabular-nums;min-width:7.5ch;text-align:right;white-space:nowrap}
+.ctl .hint{font-size:14px;color:var(--ink2);margin-top:6px}
+input[type=range]{flex:1;min-width:0;width:100%;height:28px;accent-color:var(--accent);cursor:pointer}
+.big{min-width:0}
+.big-n{display:block;font:750 clamp(30px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big-l{display:block;font-size:14.5px;color:var(--ink2);margin-top:4px}
+.playbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;white-space:nowrap}
+.playbtn:hover{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+
+/* ---- chapter body ------------------------------------------------------------- */
+.chapter{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:760px}
+.chapter h3{font:700 13px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.lede p{font-size:20px;line-height:1.5}
+.chapter p+p{margin-top:.8em}
+.like{background:var(--accent-soft);border-radius:12px;padding:16px 18px}
+.like h3{color:var(--accent)}
+.block{border-top:1px solid var(--line);padding-top:18px}
+.learned{border-top:2px solid var(--ink);padding-top:14px;font-size:18px}
+.learned b{display:block;font:700 13px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.app[data-depth="plain"] .d-numbers,.app[data-depth="plain"] .d-equations,.app[data-depth="numbers"] .d-equations{display:none}
+.term{border-bottom:2px dotted var(--accent);cursor:help}
+.tip{position:absolute;z-index:40;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:14.5px;line-height:1.45;pointer-events:none}
+.tip b{display:block;margin-bottom:2px}
+.live{font-weight:650;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;padding-right:0}
+.eq{font:italic 19px/1.5 var(--math);background:var(--sunk);border-radius:8px;padding:10px 14px;margin:8px 0 14px;overflow-x:auto;white-space:nowrap}
+.eq sub,.eq sup{font-size:.68em;font-style:normal}
+.eq-say{font-size:16px}
+.where{font-size:14px;color:var(--ink2);margin-top:8px}
+.where code{font-family:var(--mono);font-size:13px}
+
+/* code walk */
+.code{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.code ol{list-style:none;margin:0;padding:0;counter-reset:ln}
+.code li{counter-increment:ln;display:grid;grid-template-columns:34px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.code li:last-child{border-bottom:0}
+.code li::before{content:counter(ln);font:12px/1.9 var(--mono);color:var(--ink2);text-align:right;padding:6px 8px 0 0;background:var(--sunk)}
+.code pre{margin:0;padding:6px 10px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.code .say{grid-column:2;padding:0 10px 9px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.code li.gap{min-height:10px;background:var(--sunk)} .code li.gap::before{content:""}
+.code li.has pre{font-weight:600}
+
+/* meters and bars */
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 22px}
+.meter .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.meter .top b{font:600 13.5px var(--mono);white-space:nowrap}
+.meter .track{height:8px;border-radius:4px;background:var(--sunk);margin-top:5px;overflow:hidden}
+.meter .fill{height:100%;border-radius:4px;background:var(--good)}
+.meter[data-s="warn"] .fill{background:var(--warn)} .meter[data-s="crit"] .fill{background:var(--crit)}
+.meter[data-s="off"] .fill{background:var(--line)}
+.pill{display:inline-block;font:600 11.5px/1 var(--mono);padding:3px 7px;border-radius:999px;margin-left:6px;background:var(--good-bg);color:var(--good)}
+.meter[data-s="warn"] .pill{background:var(--warn-bg);color:var(--warn)} .meter[data-s="crit"] .pill{background:var(--crit-bg);color:var(--crit)}
+.meter[data-s="off"] .pill{background:var(--sunk);color:var(--ink2)}
+.charts{display:grid;gap:14px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}
+.chart h4{font:600 14px/1.3 var(--body);margin:0 0 2px}
+.chart .key{display:flex;gap:14px;font-size:13px;color:var(--ink2)}
+.chart .key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart text{font:11px var(--mono);fill:var(--ink2)}
+.chart .grid{stroke:var(--line);stroke-width:1} .chart .axis{stroke:var(--ink2);stroke-width:1;opacity:.5}
+.chart .cur{stroke:var(--ink);stroke-width:1.5} .chart .band{fill:var(--sunk)}
+.chart path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .p1{stroke:var(--s1)} .chart .p2{stroke:var(--s2)} .chart .d1{fill:var(--s1)} .chart .d2{fill:var(--s2)} .chart .ring{stroke:var(--surface);stroke-width:2}
+.twin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h4{font:600 15px/1.3 var(--body);margin:0 0 2px} .panel .sub{font-size:13.5px;color:var(--ink2);margin-bottom:10px}
+.bars{display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:13.5px}
+.bar-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .tr{position:relative;height:14px;background:var(--sunk);border-radius:3px}
+.bar-row .tr::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink2)}
+.bar-row .fl{position:absolute;top:2px;bottom:2px;background:var(--s1);border-radius:2px}
+.bar-row .mk{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:1px}
+.bar-row .v{font:13px var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-row.off{opacity:.45}
+.note{font-size:14.5px;color:var(--ink2)}
+.callout{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;background:var(--surface);font-size:16px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 28px;margin:0}
+.gloss div{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gloss dt{font-weight:650} .gloss dd{margin:2px 0 0;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;max-width:760px;margin-top:8px}
+.pager button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 18px;cursor:pointer;font-size:16px;min-width:0}
+.pager .next{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650;margin-left:auto}
+.pager button small{display:block;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+@media (max-width:720px){
+  body{font-size:16px}
+  .ctl{grid-template-columns:minmax(0,1fr)}
+  .stage canvas{aspect-ratio:1.9/1}
+  .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readouts div{border-bottom:1px solid var(--stage-2)} .readouts div:nth-child(2n){border-right:0}
+  .readouts div:last-child{grid-column:1/-1;border-bottom:0}
+  .lede p{font-size:18px}
+  .depth button{padding:5px 9px;font-size:13px}
+  .bar-row{grid-template-columns:minmax(0,1fr) 4.8em;font-size:13px;row-gap:2px}
+  .bar-row .nm{grid-column:1/-1}
+  .brand small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="app" id="app" data-depth="plain">
+<header class="bar"><div class="bar-in">
+  <div class="brand">MACH 4 ENGINE TWIN<small>a guided walkthrough</small></div>
+  <div class="steps" id="steps" role="navigation" aria-label="Chapters"></div>
+  <div class="depth" role="group" aria-label="How much detail to show">
+    <button type="button" data-depth="plain" aria-pressed="true">Plain words</button>
+    <button type="button" data-depth="numbers" aria-pressed="false">Numbers</button>
+    <button type="button" data-depth="equations" aria-pressed="false">Equations</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="head"><p class="kicker" id="kicker"></p><h1 id="title"></h1></div>
+
+  <section class="stage" aria-label="Animated cross-section of the engine">
+    <canvas id="cut" role="img" aria-label="Side view of the engine cut in half lengthways. Dots show air moving from the inlet on the left to the nozzle on the right, coloured by temperature."></canvas>
+    <div class="readouts">
+      <div><span>Flight speed</span><b id="r-mach"></b></div>
+      <div><span>Height</span><b id="r-alt"></b></div>
+      <div><span>Thrust, one engine</span><b id="r-thrust"></b></div>
+      <div><span>Hottest gas</span><b id="r-hot"></b></div>
+      <div><span>Mode</span><b id="r-mode"></b></div>
+    </div>
+    <div class="legend">
+      <div class="ramp"><span>Cold</span><div style="flex:1;min-width:0"><div class="grad" id="grad"></div><div class="ramp-ticks" id="grad-ticks"></div></div><span>Hot</span></div>
+      <div class="dots-key"><span class="tight"><i></i><i></i><i></i><i></i></span>high pressure <span class="loose" style="margin-left:10px"><i></i><i></i><i></i></span>low pressure</div>
+    </div>
+  </section>
+
+  <section class="control" id="control" aria-label="Try it">
+    <!-- start -->
+    <div class="ctl" data-for="start">
+      <div><label for="c-start">Flight speed. Slide me.</label>
+        <div class="row"><input type="range" id="c-start" min="0" max="4" step="0.05" value="0"><output id="o-start"></output>
+        <button type="button" class="playbtn" id="p-start">Play</button></div>
+        <p class="hint">Mach 1 is the speed of sound. Height follows the aircraft's climb path.</p></div>
+      <div class="big"><span class="big-n" id="n-start"></span><span class="big-l" id="l-start"></span></div>
+    </div>
+    <!-- atmosphere -->
+    <div class="ctl" data-for="atmosphere" hidden>
+      <div><label for="c-atmosphere">Height above sea level</label>
+        <div class="row"><input type="range" id="c-atmosphere" min="0" max="24" step="0.5" value="0"><output id="o-atmosphere"></output></div>
+        <p class="hint">The picture shows the engine at the speed the aircraft has at that height on its climb.</p></div>
+      <div class="big"><span class="big-n" id="n-atmosphere"></span><span class="big-l">of the air density at sea level</span></div>
+    </div>
+    <!-- inlet -->
+    <div class="ctl" data-for="inlet" hidden>
+      <div><label for="c-inlet">Flight speed</label>
+        <div class="row"><input type="range" id="c-inlet" min="0" max="4" step="0.05" value="2"><output id="o-inlet"></output></div>
+        <p class="hint">Above Mach 1.3 slanted shock waves appear at the nose of the inlet. Watch them lean back as speed rises.</p></div>
+      <div class="big"><span class="big-n" id="n-inlet"></span><span class="big-l">the outside air pressure, at the engine face</span></div>
+    </div>
+    <!-- compressor -->
+    <div class="ctl" data-for="compressor" hidden>
+      <div><label for="c-compressor">Shaft speed, standing still at sea level</label>
+        <div class="row"><input type="range" id="c-compressor" min="0" max="20" step="1" value="20"><output id="o-compressor"></output></div>
+        <p class="hint">The afterburner is switched off here so that only the turbojet core is at work.</p></div>
+      <div class="big"><span class="big-n" id="n-compressor"></span><span class="big-l">pressure rise across the compressor</span></div>
+    </div>
+    <!-- burner -->
+    <div class="ctl" data-for="burner" hidden>
+      <div><label for="c-burner">Gas temperature leaving the burner</label>
+        <div class="row"><input type="range" id="c-burner" min="0" max="32" step="1" value="30"><output id="o-burner"></output></div>
+        <p class="hint">More fuel makes hotter gas. The limit is what the turbine behind it can survive.</p></div>
+      <div class="big"><span class="big-n" id="n-burner"></span><span class="big-l">kilograms of air for each kilogram of fuel</span></div>
+    </div>
+    <!-- turbine -->
+    <div class="ctl" data-for="turbine" hidden>
+      <div><label for="c-turbine">Flight speed</label>
+        <div class="row"><input type="range" id="c-turbine" min="0" max="3.3" step="0.05" value="0"><output id="o-turbine"></output></div>
+        <p class="hint">Stops at Mach 3.3, where the core is being closed off.</p></div>
+      <div class="big"><span class="big-n" id="n-turbine"></span><span class="big-l">pressure boost the core gives the air passing through it</span></div>
+    </div>
+    <!-- ram -->
+    <div class="ctl" data-for="ram" hidden>
+      <div><label for="c-ram">Flight speed</label>
+        <div class="row"><input type="range" id="c-ram" min="2" max="4" step="0.05" value="2"><output id="o-ram"></output></div>
+        <p class="hint">Watch the doors: the outer path opens first, then the inner path closes.</p></div>
+      <div class="big"><span class="big-n" id="n-ram"></span><span class="big-l">of the air goes through the ram duct</span></div>
+    </div>
+    <!-- nozzle -->
+    <div class="ctl" data-for="nozzle" hidden>
+      <div><label for="c-nozzle">Exit size, at Mach 4 cruise</label>
+        <div class="row"><input type="range" id="c-nozzle" min="0" max="45" step="1" value="24"><output id="o-nozzle"></output></div>
+        <p class="hint" id="h-nozzle"></p></div>
+      <div class="big"><span class="big-n" id="n-nozzle"></span><span class="big-l" id="l-nozzle"></span></div>
+    </div>
+    <!-- cooling -->
+    <div class="ctl" data-for="cooling" hidden>
+      <div><label for="c-cooling">Throttle, at Mach 4</label>
+        <div class="row"><input type="range" id="c-cooling" min="4" max="40" step="1" value="37"><output id="o-cooling"></output></div>
+        <p class="hint">Less throttle means less fuel flowing, so less coolant.</p></div>
+      <div class="big"><span class="big-n" id="n-cooling"></span><span class="big-l" id="l-cooling"></span></div>
+    </div>
+    <!-- twin -->
+    <div class="ctl" data-for="twin" hidden>
+      <div><span class="lbl">1. Pick a part to wear down</span>
+        <div class="chips" id="twin-parts"></div>
+        <label for="c-twin" style="margin-top:12px">2. How badly</label>
+        <div class="row"><input type="range" id="c-twin" min="1" max="5" step="1" value="3"><output id="o-twin"></output>
+        <button type="button" class="playbtn" id="p-twin">Run again</button></div></div>
+      <div class="big"><span class="big-l" style="margin:0 0 4px">The twin's diagnosis</span><span class="big-n" id="n-twin"></span><span class="big-l" id="l-twin"></span></div>
+    </div>
+    <!-- mission -->
+    <div class="ctl" data-for="mission" hidden>
+      <div><label for="c-mission">Time into the flight</label>
+        <div class="row"><input type="range" id="c-mission" min="0" max="100" step="1" value="0"><output id="o-mission"></output>
+        <button type="button" class="playbtn" id="p-mission">Play</button></div>
+        <p class="hint" id="h-mission"></p></div>
+      <div class="big"><span class="big-n" id="n-mission"></span><span class="big-l" id="l-mission"></span></div>
+    </div>
+    <!-- trust -->
+    <div class="ctl" data-for="trust" hidden>
+      <div><span class="lbl">How the model was checked</span>
+        <p class="hint" style="margin:0;font-size:16px;color:var(--ink)">The same code was run on problems with known answers. The largest disagreement with a published engine is shown on the right.</p></div>
+      <div class="big"><span class="big-n" id="n-trust"></span><span class="big-l">largest error against published J58 engine figures</span></div>
+    </div>
+  </section>
+
+  <article id="chapters">
+
+  <!-- ================================================================ START -->
+  <section class="chapter" id="ch-start" data-kicker="Start here" data-title="An engine that changes shape as it speeds up">
+    <div class="lede"><p>This page walks you through a computer model of a jet engine for a 30-seat aircraft that cruises at four times the speed of sound. Move the slider under the picture and watch the engine turn itself from one kind of engine into another.</p></div>
+    <div><h3>What you are looking at</h3>
+      <p>The picture is the engine sliced in half lengthways, seen from the side. Air comes in on the left and leaves on the right. Each dot is a small parcel of air. Its colour is its temperature, and dots sit closer together where the <span class="term" data-term="pressure">pressure</span> is higher. Pressure is how hard a gas pushes on whatever surrounds it.</p>
+      <p>Speed is given as a <span class="term" data-term="mach">Mach number</span>: Mach 1 is the speed of sound, Mach 4 is four times that. At cruise this aircraft covers about <span class="live" data-v="cruise_speed"></span> every second.</p></div>
+    <div><h3>What to watch for</h3>
+      <p><b>Below about Mach <span class="live" data-v="t_open"></span></b> all the air goes through the middle of the engine. This inner part, called the <span class="term" data-term="core">core</span>, is a <span class="term" data-term="turbojet">turbojet</span>: a jet engine with spinning blades, like a smaller version of what hangs under an airliner's wing. For extra push it can light an <span class="term" data-term="afterburner">afterburner</span>, a second burner at the back.</p>
+      <p><b>Between Mach <span class="live" data-v="t_open"></span> and <span class="live" data-v="t_ram"></span></b> doors open and air starts to flow around the outside of the turbojet as well.</p>
+      <p><b>Above Mach <span class="live" data-v="t_ram"></span></b> the turbojet is closed off completely. What remains is a <span class="term" data-term="ramjet">ramjet</span>: a shaped pipe with a fire in it and no moving blades. It only works when the aircraft is already going very fast, which is why the turbojet is needed to get there.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A car with two engines: a small one that is good at pulling away from the lights, and a big one that only works on the motorway. This engine carries both and hands over from one to the other in flight.</p></aside>
+    <div><h3>How this page works</h3>
+      <p>There are nine parts to meet, in the order the air meets them, then a flight from take-off to landing. Each part has one control to play with and one number that responds. On this first page the number is <span class="term" data-term="thrust">thrust</span>, the forward push the engine gives, in <span class="term" data-term="kn">kilonewtons (kN)</span>. One kilonewton is roughly the weight of 100 kilograms. Words with a dotted underline show a definition when you point at them or tap them.</p>
+      <p>At the top you can switch between <b>Plain words</b>, <b>Numbers</b> and <b>Equations</b> at any time. Every number on this page was produced by the model itself. Nothing was typed in by hand.</p>
+      <p>The model is also a <span class="term" data-term="twin">digital twin</span>: a simulation that is kept in step with one particular real engine, so that it can report how that engine is doing. Chapter 9 shows that part.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="start"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">Thrust is the push from throwing gas out of the back faster than air came in at the front, plus any leftover pressure at the exit.</p>
+      <div class="eq">F = ṁ<sub>out</sub>·V<sub>jet</sub> − ṁ<sub>air</sub>·V<sub>flight</sub> + (p<sub>exit</sub> − p<sub>outside</sub>)·A<sub>exit</sub></div>
+      <p class="eq-say">How well the engine uses its fuel is measured as <span class="term" data-term="isp">specific impulse</span>: how many seconds one kilogram of fuel can hold up one kilogram of weight.</p>
+      <div class="eq">I<sub>sp</sub> = F / (ṁ<sub>fuel</sub>·g)</div></div>
+    <p class="learned"><b>What you just learned</b>This engine is two engines sharing one air intake and one exhaust: a turbojet for low speed and a ramjet for high speed. The hard part is the handover.</p>
+  </section>
+
+  <!-- ================================================================ ATMOSPHERE -->
+  <section class="chapter" id="ch-atmosphere" data-part="air" data-kicker="Part 1 of 9 · the air outside" data-title="Atmosphere: what the engine has to breathe" hidden>
+    <div class="lede"><p>The engine can only use the air that is outside it. Higher up, the air is thinner and colder, so there is less of it to breathe but also less of it to push the aircraft through.</p></div>
+    <div><h3>What the number means</h3><p><span class="term" data-term="density">Density</span> is how much air is packed into each cubic metre. Thin air has low density. The number under the picture compares the density at the height you choose with the density at sea level.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>Climbing a mountain. At the height of Everest's summit each breath holds <span class="live" data-v="everest"></span> of the air it would at the beach. This aircraft cruises almost three times higher than that, where the air is <span class="live" data-v="cruise_density"></span> as dense as at sea level.</p></aside>
+    <div><h3>Why it matters</h3>
+      <p>Thin air is the reason the aircraft must go so fast at height. An engine makes thrust from the air it swallows, and at <span class="live" data-v="cruise_alt"></span> the only way to swallow enough is to run into it at great speed. Thin air is also a help: it is why the aircraft can go this fast without enormous <span class="term" data-term="drag">drag</span>, the force of the air resisting the aircraft's motion.</p>
+      <p>Where the slider is now, the outside air is at <span class="live" data-v="atm_T"></span> and its pressure is <span class="live" data-v="atm_p"></span> of sea-level pressure.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="atmosphere"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">Each layer of air carries the weight of the air above it, so pressure falls with height. Where temperature is steady it falls by the same fraction for every metre climbed.</p>
+      <div class="eq">p = p<sub>base</sub> · exp( −g·(h − h<sub>base</sub>) / (R·T) )</div>
+      <p class="eq-say">Density follows from pressure and temperature. This is the gas law.</p>
+      <div class="eq">ρ = p / (R·T)</div>
+      <p class="eq-say">The speed of sound depends only on temperature, so "Mach 1" is slower in cold air.</p>
+      <div class="eq">a = √(γ·R·T)</div></div>
+    <div class="build"><h3>Build it yourself</h3><p>This function is the whole atmosphere model. Everything else in the project asks it what the air is like.</p><div class="code" data-snippet="atmosphere"></div></div>
+    <p class="learned"><b>What you just learned</b>Air gets thinner quickly with height. At cruise there is so little of it that the engine has to scoop it up at Mach 4 to get enough.</p>
+  </section>
+
+  <!-- ================================================================ INLET -->
+  <section class="chapter" id="ch-inlet" data-part="inlet" data-kicker="Part 2 of 9 · where the air comes in" data-title="Inlet: slowing the air down" hidden>
+    <div class="lede"><p>The inlet catches the air and slows it down before it reaches the rest of the engine. Slowing air down squeezes it, so the inlet is also the engine's first compressor, and at Mach 4 its most powerful one.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>Holding your hand out of a car window. You feel the air pile up against your palm. The inlet makes air pile up on purpose, inside a shaped channel, so that the pile-up becomes useful pressure.</p></aside>
+    <div><h3>What happens inside</h3>
+      <p>Air moving faster than sound cannot slow down smoothly. It slows in sudden steps called <span class="term" data-term="shock">shock waves</span>: thin sheets where speed drops and pressure and temperature jump. They are the bright lines at the nose of the inlet in the picture. Each one wastes some pressure, and a few weak ones waste less than one strong one, so the pointed centre of the inlet is shaped to make several.</p>
+      <p>At this speed the inlet delivers air at <span class="live" data-v="in_pr"></span> the outside pressure and at <span class="live" data-v="in_T"></span>. It keeps <span class="live" data-v="in_rec"></span> of the pressure that a perfect inlet would deliver; this fraction is called <span class="term" data-term="recovery">pressure recovery</span>.</p>
+      <p>Notice the temperature. By Mach 4 the air arriving at the engine is hot enough to make steel glow, before any fuel has been burned. That heat is the reason the turbojet has to be shut away at high speed.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="inlet"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">Bringing moving air to rest turns its speed into heat. The temperature it reaches depends on the Mach number M.</p>
+      <div class="eq">T<sub>at rest</sub> = T<sub>outside</sub> · (1 + ½(γ − 1)·M²)</div>
+      <p class="eq-say">A shock wave loses more pressure the stronger it is. For the part of the Mach number that hits the shock head-on, M<sub>n</sub>:</p>
+      <div class="eq">p<sub>after</sub>/p<sub>before</sub> = [ (γ+1)M<sub>n</sub>² / ((γ−1)M<sub>n</sub>²+2) ]<sup>γ/(γ−1)</sup> · [ (γ+1) / (2γM<sub>n</sub>² − (γ−1)) ]<sup>1/(γ−1)</sup></div>
+      <p class="eq-say">The inlet's recovery is each loss multiplied together: the slanted shocks, the final shock, the duct behind it, and friction.</p>
+      <div class="eq">recovery = (slanted shock)<sup>n</sup> × (final shock) × (duct) × (friction)</div></div>
+    <div class="build"><h3>Build it yourself</h3><p>Two short functions: the pressure lost across one shock, and the inlet's total.</p><div class="code" data-snippet="inlet"></div></div>
+    <p class="learned"><b>What you just learned</b>At high speed the inlet does most of the squeezing for free, using shock waves. The price is heat: the air arrives very hot.</p>
+  </section>
+
+  <!-- ================================================================ COMPRESSOR -->
+  <section class="chapter" id="ch-compressor" data-part="compressor" data-kicker="Part 3 of 9 · the first spinning part" data-title="Compressor: squeezing the air" hidden>
+    <div class="lede"><p>The compressor is a stack of spinning fans that squeezes the air further. Squeezed air gives up far more useful energy when fuel is burned in it.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A bicycle pump. Push the handle and the air in the barrel is squeezed and gets warm. The compressor is a pump that never stops pushing.</p></aside>
+    <div><h3>What happens inside</h3>
+      <p>The fans sit on a <span class="term" data-term="shaft">shaft</span>, a rod running down the middle of the engine that the turbine (part 5) turns. The faster the shaft spins, the harder the squeeze. The amount of squeeze is the <span class="term" data-term="pr">pressure ratio</span>: pressure coming out divided by pressure going in.</p>
+      <p>At this shaft speed the compressor swallows <span class="live" data-v="c_flow"></span> of air every second and heats it to <span class="live" data-v="c_T3"></span> just by squeezing it.</p>
+      <p>Push a compressor too hard for the amount of air it has and the flow breaks down and reverses with a bang. This is called <span class="term" data-term="surge">surge</span>, and the engine must always keep a safety gap from it. Here the gap is <span class="live" data-v="c_surge"></span>.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="compressor"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">A perfect compressor would heat the air by exactly this much for a given pressure ratio.</p>
+      <div class="eq">T<sub>ideal</sub> = T<sub>in</sub> · (pressure ratio)<sup>(γ−1)/γ</sup></div>
+      <p class="eq-say">A real one needs more work than that. <span class="term" data-term="efficiency">Efficiency</span> η is the ideal work divided by the real work.</p>
+      <div class="eq">work = (h<sub>ideal</sub> − h<sub>in</sub>) / η</div>
+      <p class="eq-say">Here h is the heat energy held by each kilogram of gas, its <span class="term" data-term="enthalpy">enthalpy</span>. The model looks h up from temperature because hot air holds heat differently from cold air.</p></div>
+    <div class="build"><h3>Build it yourself</h3><p>The first function says how much squeeze the compressor gives at each speed. The second works out how hot the air gets and how much shaft power that takes.</p><div class="code" data-snippet="compressor"></div></div>
+    <p class="learned"><b>What you just learned</b>The compressor squeezes air using shaft power. Spin it faster and it squeezes harder, but it must stay clear of surge.</p>
+  </section>
+
+  <!-- ================================================================ BURNER -->
+  <section class="chapter" id="ch-burner" data-part="burner" data-kicker="Part 4 of 9 · adding the heat" data-title="Burner: where the energy goes in" hidden>
+    <div class="lede"><p>The burner sprays fuel into the squeezed air and burns it. This is the only place energy enters the turbojet, so everything the engine does is paid for here.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>Turning up a gas ring: more gas, hotter flame. The difference is scale. At take-off this burner releases <span class="live" data-v="b_power"></span> of heat in a space you could put your arms around.</p></aside>
+    <div><h3>What happens inside</h3>
+      <p>The fuel is a kind of kerosene, close to ordinary jet fuel. Only a little is needed: at the setting shown, <span class="live" data-v="b_afr"></span> of air pass through for every kilogram of fuel, and the gas leaves at <span class="live" data-v="b_T4"></span>.</p>
+      <p>That uses only <span class="live" data-v="b_phi"></span> of the oxygen in the air. It has to be that way, because the turbine sits directly behind the burner and cannot survive anything hotter. The unused oxygen is not wasted. It is burned later, further back, in the ram burner (part 6).</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="burner"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">Energy in equals energy out. The heat released by the fuel equals the heat gained by the gas.</p>
+      <div class="eq">f · (η·LHV − h<sub>products</sub>(T<sub>out</sub>)) = h<sub>air</sub>(T<sub>out</sub>) − h<sub>air</sub>(T<sub>in</sub>)</div>
+      <p class="eq-say">Here f is kilograms of fuel per kilogram of air, and LHV is the fuel's heating value: the heat one kilogram gives off when burned (<span class="live" data-v="lhv"></span> for this fuel).</p></div>
+    <div class="build"><h3>Build it yourself</h3><p>The burner model is one energy balance, written in both directions: fuel needed for a temperature, and temperature reached for a given fuel.</p><div class="code" data-snippet="burner"></div></div>
+    <p class="learned"><b>What you just learned</b>A little fuel makes very hot gas. The turbine behind the burner limits how hot, so most of the air's oxygen is left over for later.</p>
+  </section>
+
+  <!-- ================================================================ TURBINE -->
+  <section class="chapter" id="ch-turbine" data-part="turbine" data-kicker="Part 5 of 9 · paying for the squeeze" data-title="Turbine: driving the compressor" hidden>
+    <div class="lede"><p>The turbine is a windmill in the hot gas. It takes out just enough energy to spin the compressor, through the shaft that joins the two.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A pinwheel held in front of a hair dryer. This pinwheel sits in gas <span class="live" data-v="t_over"></span> hotter than its own metal is allowed to get, and survives only because cooler air is blown through hollow blades.</p></aside>
+    <div><h3>Why the turbojet runs out of puff</h3>
+      <p>What matters is how much pressure is left after the turbine has taken its share. Standing still, the gas leaves the turbojet at <span class="live" data-v="t_epr0"></span> the pressure it came in with. That leftover pressure is what makes thrust.</p>
+      <p>Now move the slider. As the aircraft speeds up, the inlet delivers hotter air, and hot air is harder to squeeze: the same shaft power buys less pressure. At the speed shown the leftover boost is <span class="live" data-v="t_epr"></span>. By Mach 3 the turbojet is barely adding anything, while the inlet alone is supplying plenty of pressure.</p>
+      <p>That is the moment to stop using it. The turbine itself is also at its limit by then: the gas entering it is at <span class="live" data-v="t_T4"></span>, against a limit of <span class="live" data-v="t_T4max"></span>.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="turbine"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">The turbine must deliver exactly the work the compressor absorbs. This is the rule that ties the whole turbojet together.</p>
+      <div class="eq">ṁ<sub>gas</sub> · (h<sub>in</sub> − h<sub>out</sub>) · η<sub>shaft</sub> = ṁ<sub>air</sub> · work<sub>compressor</sub></div>
+      <p class="eq-say">The narrowest gap between the turbine's first blades limits how much gas can pass, in proportion to pressure and inversely to the square root of temperature.</p>
+      <div class="eq">ṁ<sub>gas</sub> ∝ A · p<sub>in</sub> / √T<sub>in</sub></div></div>
+    <div class="build"><h3>Build it yourself</h3><p>The first function is the mirror image of the compressor's. The second is the flow limit. Matching these two against the compressor is what the engine solver does at every flight condition.</p><div class="code" data-snippet="turbine"></div></div>
+    <p class="learned"><b>What you just learned</b>The turbine spends gas energy to drive the compressor. The faster the aircraft flies, the less that bargain is worth, until around Mach 3 it is worth nothing.</p>
+  </section>
+
+  <!-- ================================================================ RAM DUCT -->
+  <section class="chapter" id="ch-ram" data-part="ram" data-kicker="Part 6 of 9 · the way around" data-title="Ram duct: the high-speed engine" hidden>
+    <div class="lede"><p>The ram duct is a second path for the air, around the outside of the turbojet. At high speed the inlet alone squeezes the air enough, so the air skips the turbojet and is burned directly in a large burner at the back.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A bypass road around a town centre. At quiet times the traffic goes through town. When it is heavy and fast the bypass takes it, and the centre is closed to through traffic.</p></aside>
+    <div><h3>The handover</h3>
+      <p>Two sets of doors do the switching. The outer doors open when the turbojet's pressure boost has fallen low enough that the two streams can be mixed without one blowing back up the other. In this design that starts at Mach <span class="live" data-v="t_open"></span>. The inner doors close as the incoming air approaches <span class="live" data-v="cit"></span>, the hottest the compressor can take. From Mach <span class="live" data-v="t_ram"></span> the turbojet is sealed off.</p>
+      <p>At the speed shown, <span class="live" data-v="r_share"></span> of the air is using the ram duct, and the two sets of doors are <span class="live" data-v="r_doors"></span>.</p>
+      <p>The burner at the back does two jobs. At low speed it is the afterburner: it burns the oxygen the turbojet left over, for extra thrust. At high speed it is the whole engine. In both cases it heats the gas to <span class="live" data-v="r_T7"></span>.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="ram"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">The same energy balance as the main burner, starting from gas that may already hold some burned fuel, and capped by the oxygen that is left.</p>
+      <div class="eq">f<sub>total</sub> ≤ φ<sub>max</sub> · f<sub>stoich</sub></div>
+      <p class="eq-say">Heating a moving gas costs pressure. The loss grows with the square of the Mach number in the duct, which is why the duct is made wide and the flow slow.</p>
+      <div class="eq">Δp/p ≈ ½·γ·M<sub>duct</sub>² · (T<sub>out</sub>/T<sub>in</sub> − 1)</div></div>
+    <div class="build"><h3>Build it yourself</h3><p>One function serves both jobs. It is told the temperature to aim for and works out the fuel.</p><div class="code" data-snippet="ramburner"></div></div>
+    <p class="learned"><b>What you just learned</b>Above about Mach 3 the best engine is an empty pipe with a fire in it. The ram duct is that pipe, and doors hand the air over to it gradually.</p>
+  </section>
+
+  <!-- ================================================================ NOZZLE -->
+  <section class="chapter" id="ch-nozzle" data-part="nozzle" data-kicker="Part 7 of 9 · the way out" data-title="Nozzle: turning heat into push" hidden>
+    <div class="lede"><p>The nozzle is the shaped exit pipe. It turns the hot gas's pressure into speed, and the push of that fast jet leaving the back is the thrust, the force that drives the aircraft forward.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A thumb over the end of a garden hose. Narrow the exit and the water leaves faster. A jet nozzle narrows to a neck called the <span class="term" data-term="throat">throat</span>, and then widens again. The widening part is the trick that lets gas go faster than sound.</p></aside>
+    <div><h3>Finding the right size</h3>
+      <p>Move the slider to change how wide the exit is. Too narrow and the gas leaves still squeezed, wasting pressure that could have become speed. Too wide and the gas over-expands to below the outside pressure, and the outside air pushes back on the nozzle.</p>
+      <p>At the setting shown the jet leaves at <span class="live" data-v="n_v9"></span> and <span class="live" data-v="n_p9"></span> the outside pressure. The best thrust comes at an exit about <span class="live" data-v="n_best"></span> the throat area. The airframe limits this nozzle to <span class="live" data-v="n_cap"></span>, which costs <span class="live" data-v="n_loss"></span> of thrust.</p>
+      <p>The throat has to change size too. It is the engine's main valve: it sets how much gas can leave, and so how hard the inlet is being asked to work.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="nozzle"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">As the gas expands it cools, and the heat it gives up becomes speed.</p>
+      <div class="eq">V<sub>jet</sub> = √( 2·(h<sub>before</sub> − h<sub>exit</sub>) )</div>
+      <p class="eq-say">Thrust is the jet's momentum, plus any pressure left at the exit, minus the momentum the air had coming in.</p>
+      <div class="eq">F = C<sub>v</sub>·ṁ·V<sub>jet</sub> + (p<sub>exit</sub> − p<sub>outside</sub>)·A<sub>exit</sub> − ṁ<sub>air</sub>·V<sub>flight</sub></div></div>
+    <div class="build"><h3>Build it yourself</h3><p>Two functions: how fast the gas leaves, and how much push that gives.</p><div class="code" data-snippet="nozzle"></div></div>
+    <p class="learned"><b>What you just learned</b>The nozzle converts pressure and heat into jet speed. There is one best exit size for each flight condition, so the nozzle has to be adjustable.</p>
+  </section>
+
+  <!-- ================================================================ COOLING -->
+  <section class="chapter" id="ch-cooling" data-part="cooling" data-kicker="Part 8 of 9 · staying in one piece" data-title="Cooling: fuel as the heat sink" hidden>
+    <div class="lede"><p>At Mach 4 the air around the aircraft is hot enough to weaken most metals, so heat cannot be dumped into it. Instead the fuel is used as the coolant: it soaks up heat on its way to the burner.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A car radiator, except the coolant is the petrol, and it is burned after one pass. If the engine is only sipping fuel, there is less coolant flowing and it gets hotter.</p></aside>
+    <div><h3>The problem in one slider</h3>
+      <p>At cruise the aircraft's skin settles at about <span class="live" data-v="k_skin"></span>. Heat leaks into the cabin and the equipment, and it all has to go somewhere. A place to put unwanted heat is called a <span class="term" data-term="heatsink">heat sink</span>, and the fuel is the only large one on board.</p>
+      <p>The heat to remove is about <span class="live" data-v="k_q"></span> for each engine and barely changes with the <span class="term" data-term="throttle">throttle</span>, the engine's power setting from idle to full power. The fuel flow does change. At the setting shown, the fuel reaches the burner at <span class="live" data-v="k_T"></span>. Above <span class="live" data-v="k_lim"></span> this kind of fuel starts to break down and leave deposits that block the fuel lines.</p>
+      <p>Pull the throttle back and you will find the point where the fuel overheats: about <span class="live" data-v="k_thr"></span>. That is exactly the situation at the start of the descent, with the aircraft still fast and hot and the engines turned down. The model flags it. A real design would need to send warm fuel back to the tanks or keep the engines running harder on the way down.</p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="cooling"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">A skin with no cooling settles near the temperature the air reaches when it is brought to rest against it.</p>
+      <div class="eq">T<sub>skin</sub> = T<sub>outside</sub> · (1 + r·½(γ − 1)·M²)</div>
+      <p class="eq-say">The fuel warms by the heat it absorbs, divided by how much fuel is flowing and how much heat each kilogram holds per degree.</p>
+      <div class="eq">T<sub>fuel</sub> = T<sub>tank</sub> + Q / (ṁ<sub>fuel</sub>·c<sub>fuel</sub>)</div></div>
+    <div class="build"><h3>Build it yourself</h3><p>The heat bookkeeping is two short functions.</p><div class="code" data-snippet="thermal"></div></div>
+    <p class="learned"><b>What you just learned</b>At Mach 4 the only place to put unwanted heat is the fuel. That works at full power and fails at low power, which makes the descent the difficult case.</p>
+  </section>
+
+  <!-- ================================================================ TWIN -->
+  <section class="chapter" id="ch-twin" data-part="twin" data-kicker="Part 9 of 9 · the twin itself" data-title="Digital twin: the model that watches one engine" hidden>
+    <div class="lede"><p>Everything so far is a model of a brand-new engine. A digital twin is that same model kept in step with one particular engine by readings from its <span class="term" data-term="sensor">sensors</span>, the instruments fitted to it. When a part wears, the readings drift away from what the model expects, and the twin works out which part and by how much.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A doctor who knows what your readings look like when you are well. A raised temperature and a fast pulse together point to one cause; a different pair points to another. The twin reads the engine's vital signs the same way.</p></aside>
+    <div class="twin-grid">
+      <div class="panel"><h4>What the sensors see</h4><p class="sub">How far each reading has moved from a healthy engine's, compared with that sensor's normal jitter.</p><div class="bars" id="twin-sensors"></div></div>
+      <div class="panel"><h4>What the twin concludes</h4><p class="sub">Estimated change in each part from new. The dark tick marks the fault you set, which the twin is never told.</p><div class="bars" id="twin-est"></div></div>
+    </div>
+    <div><h3>What just happened</h3>
+      <p>Each sensor measures one thing: a pressure, a temperature, a speed, a fuel flow. Real sensors jitter, so the model's sensors do too. That jitter is called <span class="term" data-term="noise">noise</span>.</p>
+      <p>Ten seconds into the run, the part you chose was degraded by the amount you chose. Each part has a <span class="term" data-term="health">health parameter</span>: a single number saying how far it has changed from new. The twin holds a guess for every health parameter. Once a second it asks the model what the sensors should read for that guess, compares with what they do read, and adjusts the guess. The method is called a <span class="term" data-term="kalman">Kalman filter</span>.</p>
+      <p>No single sensor names the faulty part. The pattern across all of them does. For the fault shown, the engine now gives <span class="live" data-v="tw_thrust"></span> thrust and uses <span class="live" data-v="tw_fuel"></span> fuel. <span class="live" data-v="tw_extra"></span></p>
+      <p class="note" id="tw-ram-note"></p></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="twin"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">The twin's new guess is its old guess plus a correction. The correction is the gap between real and predicted readings, scaled by a gain K.</p>
+      <div class="eq">x<sub>new</sub> = x + K·(z − h(x))</div>
+      <p class="eq-say">The gain trusts a sensor more when the sensor is precise (small R) and the twin is unsure (large P). H says how much each reading moves when each part wears.</p>
+      <div class="eq">K = P·Hᵀ·(H·P·Hᵀ + R)<sup>−1</sup></div></div>
+    <div class="build"><h3>Build it yourself</h3><p>The first function is the model predicting the sensors. The second is the whole Kalman update.</p><div class="code" data-snippet="estimator"></div>
+      <p class="where">Real test data can replace the made-up sensor stream without touching this code: write it to a file with the same column names and load it with <code>CsvSource</code> in <code>m4/twin/sources.py</code>.</p></div>
+    <p class="learned"><b>What you just learned</b>A twin compares what the sensors read with what the model predicts, and explains the difference as wear in particular parts.</p>
+  </section>
+
+  <!-- ================================================================ MISSION -->
+  <section class="chapter" id="ch-mission" data-kicker="All together" data-title="Fly the mission" hidden>
+    <div class="lede"><p>Now run the whole flight. Press Play, or move the slider. The engine picture, the charts and the safety <span class="term" data-term="margin">margins</span> all move together. A margin is the gap between where a part is running and the most it can take.</p></div>
+    <div class="charts" id="mission-charts"></div>
+    <div><h3>Margins: how close each limit is</h3>
+      <p class="note" style="margin-bottom:12px">A full bar means the limit has been reached.</p>
+      <div class="meters" id="meters"></div></div>
+    <div><h3>What to notice</h3>
+      <p><b>The climb is expensive.</b> Getting to Mach 4 takes <span class="live" data-v="m_climb_t"></span> and burns <span class="live" data-v="m_climb_f"></span> of all the fuel used on the trip. Cruise, which covers most of the distance, burns less.</p>
+      <p><b>The handover is visible.</b> Around <span class="live" data-v="m_trans_t"></span> the mode changes to "transition" and then "ramjet", the turbine margin runs out, and thrust comes from the outer path.</p>
+      <p><b>The descent breaks the fuel-temperature limit.</b> This is the cooling problem from part 8 showing up in the flight.</p></div>
+    <div class="callout"><b>The range asked for did not work.</b> <span id="closure-note"></span></div>
+    <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="mission"></table></div></div>
+    <div class="d-equations block"><h3>The equations</h3>
+      <p class="eq-say">The flight is computed by tracking the aircraft's total energy: height plus speed. Spare thrust adds energy, drag takes it away.</p>
+      <div class="eq">d/dt ( h + V²/2g ) = (F − D)·V / W</div>
+      <p class="eq-say">In cruise, thrust equals drag, and the distance flown per kilogram of fuel depends on three things multiplied together: speed, engine efficiency and <span class="term" data-term="ld">lift-to-drag ratio</span>.</p>
+      <div class="eq">range = V · I<sub>sp</sub> · (L/D) · ln( W<sub>start</sub> / W<sub>end</sub> )</div></div>
+    <p class="learned"><b>What you just learned</b>More than half the trip's fuel goes on reaching cruise speed, and the hardest moments for the engine are the handover on the way up and the heat on the way down.</p>
+  </section>
+
+  <!-- ================================================================ TRUST + GLOSSARY -->
+  <section class="chapter" id="ch-trust" data-kicker="Before you go" data-title="How far to trust it, and the words used" hidden>
+    <div class="lede"><p>This is a first-pass model. It is built to be fast and easy to change, and to be honest about what it leaves out.</p></div>
+    <div><h3>Checks against known answers</h3><div class="scroll"><table id="val-table"></table></div>
+      <p class="note" style="margin-top:8px">The J58 powered the SR-71, the fastest jet aircraft to enter service. It is the closest real engine to this design.</p></div>
+    <div><h3>What is simplified</h3>
+      <p>The model treats each moment as steady, so it does not capture what happens during the seconds when doors are moving. The compressor's behaviour is described by simple curves with the right shape, where a real programme would use test measurements. The aircraft itself is represented by a handful of numbers for weight and drag. None of this changes how the parts work; it limits how exact the numbers are.</p>
+      <p>The full report, every assumption ranked by how much it matters, and the code are in the project folder next to this page: <code>docs/design_report.md</code>, <code>docs/assumptions.md</code> and the <code>m4/</code> folder. Running <code>python run.py</code> rebuilds everything, including this page.</p></div>
+    <div><h3>Glossary</h3><dl class="gloss" id="gloss"></dl></div>
+    <p class="learned"><b>What you just learned</b>You can now say what each part of a Mach 4 engine does, why it needs two engines in one, and what a digital twin adds: it turns sensor readings into a diagnosis.</p>
+  </section>
+  </article>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <button type="button" id="back"><small>Back</small><span id="back-t"></span></button>
+    <button type="button" class="next" id="next"><small>Next</small><span id="next-t"></span></button>
+  </nav>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+</div>
+
+<script id="twin-data" type="application/json">/*__DATA__*/</script>
+<script>
+/*__SCRIPT__*/
+</script>
