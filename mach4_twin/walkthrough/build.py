@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 
 # words or phrases that count as "using" each glossary term
 PHRASES = {
-    "mach": ["mach number"], "core": ["core"], "turbojet": ["turbojet"], "ramjet": ["ramjet"],
+    "mach": ["mach number"], "face": ["engine face"], "core": ["core"], "turbojet": ["turbojet"], "ramjet": ["ramjet"],
     "afterburner": ["afterburner"], "twin": ["digital twin"], "thrust": ["thrust"], "kn": ["kilonewton"],
     "isp": ["specific impulse"], "pressure": ["pressure"], "density": ["density"], "drag": ["drag"],
     "shock": ["shock wave"], "recovery": ["pressure recovery"], "shaft": ["shaft"], "pr": ["pressure ratio"],

@@ -401,7 +401,7 @@ def assumptions_doc(R) -> str:
       "6. **A thermal network.** Tank heating over the flight, fuel recirculation, liner and nozzle cooling "
       "flows taken from the cycle, and endothermic fuel capacity.\n"
       "7. **Engine count and take-off.** Three or four engines against two, noise, and a balanced field length.\n"
-      "8. **Trajectory optimisation.** The climb burns over half the trip fuel and was flown on a fixed path.\n"
+      "8. **Trajectory optimisation.** The climb burns nearly half the trip fuel and was flown on a fixed path.\n"
       "9. **Twin upgrades.** Sensor bias and failure handling, life-usage models (creep, cycles), and "
       "calibration against test-stand data through the CSV interface.\n")
     return "\n".join(L)

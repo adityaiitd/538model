@@ -1,5 +1,5 @@
 // Takes a screenshot of every chapter of the walkthrough page.
-//   node walkthrough/screenshots.js            -> outputs/screenshots/NN-chapter.png (desktop, light)
+//   node walkthrough/screenshots.js            -> outputs/screenshots/NN-chapter.jpg (desktop, light)
 //   node walkthrough/screenshots.js check DIR  -> quick review set (desktop, phone, dark) into DIR
 const { chromium } = require('playwright');
 const path = require('path');
@@ -26,7 +26,8 @@ async function shoot(browser, outDir, opts) {
     await page.waitForTimeout(id === 'twin' ? 5200 : 1800);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 1) problems.push(id + ': page scrolls sideways by ' + overflow + 'px');
-    await page.screenshot({ path: path.join(outDir, opts.prefix + String(i).padStart(2, '0') + '-' + id + '.png'), fullPage: opts.full });
+    const ext = opts.jpeg ? '.jpg' : '.png';
+    await page.screenshot(Object.assign({ path: path.join(outDir, opts.prefix + String(i).padStart(2, '0') + '-' + id + ext), fullPage: opts.full }, opts.jpeg ? { type: 'jpeg', quality: 80 } : {}));
   }
   await ctx.close();
   return problems;
@@ -42,7 +43,7 @@ async function shoot(browser, outDir, opts) {
     problems = problems.concat(await shoot(browser, outDir, { viewport: { width: 1280, height: 860 }, scale: 1, scheme: 'light', prefix: 'd-', full: true, depth: process.argv[4] }));
     problems = problems.concat(await shoot(browser, outDir, { viewport: { width: 390, height: 800 }, scale: 1, scheme: 'dark', prefix: 'm-', full: true }));
   } else {
-    problems = await shoot(browser, outDir, { viewport: { width: 1280, height: 860 }, scale: 2, scheme: 'light', prefix: '', full: true });
+    problems = await shoot(browser, outDir, { viewport: { width: 1280, height: 860 }, scale: 2, scheme: 'light', prefix: '', full: true, jpeg: true });
   }
   await browser.close();
   console.log(problems.length ? 'PROBLEMS:\n' + problems.join('\n') : 'no console errors, no sideways scrolling');

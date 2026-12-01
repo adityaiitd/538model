@@ -49,6 +49,7 @@ const GLOSS = {
   pressure: ['Pressure', 'How hard a gas pushes on whatever surrounds it.'],
   density: ['Density', 'How much air is packed into each cubic metre.'],
   throat: ['Throat', 'The narrowest point of a nozzle or inlet.'],
+  face: ['Engine face', 'The front of the compressor, where the inlet ends.'],
   twin: ['Digital twin', 'A computer model kept in step with one particular real machine by its sensor readings, so it can report that machine\'s condition.'],
   thrust: ['Thrust', 'The forward push an engine gives.'],
   kn: ['Kilonewton (kN)', 'A unit of force. One kilonewton is roughly the weight of 100 kilograms.'],
@@ -392,9 +393,9 @@ const EXPLAIN = {
     ['terminal = normal_shock_pt', 'Loss across the final shock, which sits just behind the narrowest point of the inlet.'],
     ['friction = 1.0', 'Air rubbing on the walls costs a little more, growing with speed.'],
     ['return oblique * terminal', 'Multiply every loss together. "health" lets the twin model a damaged inlet.']],
-  compressor: [['def backbone', 'The compressor "map": for a shaft speed nc (1.0 = design speed), how much air and how much squeeze.'],
+  compressor: [['def backbone', 'For a shaft speed nc (1.0 = full speed), how much air the compressor passes and how hard it squeezes.'],
     ['pr = (1.0 +', 'The work a fan does on air grows with the square of its speed. This turns that into a pressure ratio.'],
-    ['if nc >= 0.5', 'Airflow at that speed, chosen so the compressor and turbine stay matched.'],
+    ['if nc >= 0.5', 'Airflow at that speed, set so the compressor delivers the amount of gas the turbine can pass.'],
     ['return w, pr', 'Hand back relative airflow and pressure ratio.'],
     ['def compress', 'Now the physics: given a pressure ratio, how hot does the air get and what work does it take?'],
     ['T_ideal = gas.T_isentropic', 'The temperature a perfect, loss-free compressor would reach.'],
@@ -416,7 +417,7 @@ const EXPLAIN = {
     ['T_out = gas.T_from_h', 'The gas leaves with whatever energy was not collected.'],
     ['return T_out, work', 'Exit temperature, and the work sent down the shaft.'],
     ['def flow_per_pressure', 'How much gas can squeeze through the turbine\'s first row of blades.'],
-    ['return self.area_per_flow', 'The gas reaches the speed of sound in the gaps between blades, which fixes the flow. "flow_health" lets the twin model worn blades.']],
+    ['return self.area_per_flow', 'Gas cannot be pushed through a gap faster than the speed of sound. It reaches that speed between these blades, so the gaps are passing all they can. "flow_health" lets the twin model worn blades.']],
   ramburner: [['def burn', 'One function for both afterburner and ramjet duty.'],
     ['efficiency = self.eta', 'How completely the fuel burns. The twin can lower this to model a worn burner.'],
     ['T_out = max(T_target', 'Aim for the temperature the throttle asks for.'],
@@ -441,12 +442,12 @@ const EXPLAIN = {
     ['return a["fuel_t_tank"]', 'Add the rise to the temperature of the fuel in the tank.'],
     ['def heat_sink_available', 'The most heat the fuel could take before it reaches its limit.'],
     ['return fuel_flow', 'Fuel flow, times heat per degree, times the degrees between tank and limit.']],
-  estimator: [['def predict', 'Ask the engine model: if the parts were worn by x, what would the sensors read?'],
+  estimator: [['def predict', 'Ask the engine model: if the parts were worn by x, what would the sensors read? x is the list of health numbers, one per part.'],
     ['clean = read_model', 'Run the full engine at this flight condition with that wear.'],
     ['return np.array', 'Line the predicted readings up in the same order as the real ones.'],
     ['def kalman_update', 'The heart of the twin: improve the guess x using the latest readings.'],
-    ['S = H @ P @ H.T + R', 'How uncertain are the predicted readings? Partly the twin\'s own doubt (P), partly sensor noise (R).'],
-    ['K = P @ H.T', 'The gain: how far each sensor\'s surprise should move each part\'s estimate.'],
+    ['S = H @ P @ H.T + R', 'Each letter is a table of numbers, and @ multiplies tables. P is how unsure the twin is about each part. H says how much each reading moves when each part wears. R is each sensor\'s jitter. Together they give how far off the predicted readings could be.'],
+    ['K = P @ H.T', 'K decides how far an unexpected reading should move the guess for each part: a lot when the sensor is precise and the twin is unsure, a little otherwise.'],
     ['x_new = x + K @ residual', '"residual" is real reading minus predicted reading. Move the guess to shrink it.'],
     ['P_new = ', 'Having learned something, the twin is now a little more certain.'],
     ['return x_new, P_new', 'The improved guess and its uncertainty, ready for the next second of data.']],
@@ -501,7 +502,7 @@ const CH = [
         ['Mach number at the final shock', fx(s.m_terminal, 2)], ['Share of the oncoming air captured', s.capture_ratio == null ? 'set by engine demand' : fPct(s.capture_ratio)]]);
       Stage.set(s); } },
   { id: 'compressor', nav: 'Compressor', update() {
-      const s = rowAt(D.compressor, val('compressor')); out('compressor', fPct(s.n)); big('compressor', fX(s.pr_comp, 1));
+      const s = rowAt(D.compressor, val('compressor')); out('compressor', fPct(s.n) + ' of full'); big('compressor', fX(s.pr_comp, 1));
       setv('c_flow', fx(s.m_core) + ' kg'); setv('c_T3', fC(s.Tt3)); setv('c_surge', fx(s.margin_surge) + '%');
       table('compressor', [['Shaft speed', fPct(s.n)], ['Pressure ratio', fx(s.pr_comp, 2)], ['Air temperature in', fK(s.Tt2)], ['Air temperature out', fK(s.Tt3)],
         ['Airflow', fx(s.m_core, 1) + ' kg/s'], ['Surge margin', fx(s.margin_surge, 1) + '%'], ['Burner temperature needed to hold this speed', fK(s.Tt4)], ['Thrust (no afterburner)', fkN(s.thrust)]]);
@@ -518,7 +519,7 @@ const CH = [
   { id: 'turbine', nav: 'Turbine', update() {
       const m = val('turbine'), s = atMach(m), s0 = atMach(0); out('turbine', 'Mach ' + fx(m, 2)); big('turbine', fX(s.epr, 2));
       setv('t_over', fx(Math.round((s0.Tt4 - LIM.blade_t_max) / 10) * 10) + ' degrees'); setv('t_epr0', fx(s0.epr, 1) + ' times'); setv('t_epr', fx(s.epr, 2) + ' times');
-      setv('t_T4', fC(s.Tt4)); setv('t_T4max', fC(LIM.t4_max));
+      setv('t_T4', fC(s.Tt4)); setv('t_T4max', fC(LIM.t4_max)); const s3 = atMach(3); setv('t_epr3', fx(s3.epr, 1) + ' times'); setv('in_pr3', fx(s3.Pt2 / s3.P0) + ' times');
       table('turbine', [['Flight Mach number', fx(s.mach, 2)], ['Air temperature entering the core', fK(s.Tt2)], ['Compressor pressure ratio', fx(s.pr_comp, 2)], ['Turbine inlet temperature', fK(s.Tt4)],
         ['Turbine exit temperature', fK(s.Tt5)], ['Core pressure boost (out / in)', fx(s.epr, 2)], ['Shaft speed', fPct(s.n, 1)], ['Margin to turbine inlet limit', fx(s.margin_t4) + ' K'], ['Compressor surge margin', fx(s.margin_surge, 1) + '%']]);
       Stage.set(s); } },
@@ -593,7 +594,7 @@ function twinRender() {
   else { big('twin', top.label + ' ' + (top.v >= 0 ? '+' : '−') + fx(Math.abs(top.v), 1) + '%'); $('#l-twin').textContent = 'You set ' + sc.label.toLowerCase() + ' −' + sc.severity + '%. The twin was not told. Second ' + (t + 1) + ' of 60.'; }
   setv('tw_thrust', fx(Math.abs(sc.thrust_change_pct), 1) + '% ' + (sc.thrust_change_pct < 0 ? 'less' : 'more'));
   setv('tw_fuel', fx(Math.abs(sc.fuel_change_pct), 1) + '% ' + (sc.fuel_change_pct < 0 ? 'less' : 'more'));
-  setv('tw_extra', isNum(sc.t4_change) ? 'Its turbine runs ' + fx(Math.abs(sc.t4_change)) + ' degrees ' + (sc.t4_change > 0 ? 'hotter' : 'cooler') + ' and its surge margin ' + (sc.surge_change < 0 ? 'shrinks' : 'grows') + ' by ' + fx(Math.abs(sc.surge_change), 1) + ' points.' : '');
+  setv('tw_extra', isNum(sc.t4_change) ? 'Its turbine runs ' + fx(Math.abs(sc.t4_change)) + ' degrees ' + (sc.t4_change > 0 ? 'hotter' : 'cooler') + ' and its safety gap from surge ' + (sc.surge_change < 0 ? 'shrinks' : 'grows') + ' by ' + fx(Math.abs(sc.surge_change), 1) + ' percentage points.' : '');
   $('#tw-ram-note').textContent = sc.mode === 'ramjet' ? 'This fault is shown at Mach 4, in ramjet mode. The turbojet core is shut down there, so its sensors are silent and the twin leaves its estimates for the core alone.' : 'This fault is shown at Mach ' + fx(sc.mach, 0) + ', with the turbojet running and the afterburner lit.';
   table('twin', D.twin.params.map(p => [p.label + (p.key === sc.component ? ' (fault set: −' + sc.severity + '%)' : ''), (sc.final[p.key] >= 0 ? '+' : '−') + fx(Math.abs(sc.final[p.key]), 2) + '% ± ' + fx(sc.final_sigma[p.key], 2)])
     .concat([['Thrust change', fx(sc.thrust_change_pct, 2) + '%'], ['Fuel flow change', fx(sc.fuel_change_pct, 2) + '%'], ['Largest error across all 25 fault cases', fx(META.twin_accuracy, 2) + ' points']]));
@@ -614,6 +615,7 @@ const MI = D.mission, tMin = MI.t.map(t => t / 60), tEnd = tMin[tMin.length - 1]
     .forEach(cfg => { const d = document.createElement('div'); d.className = 'chart'; host.appendChild(d); MS.charts.push({ d, cfg: Object.assign({ x: tMin, bands: band, onPick: pick, h: 140 }, cfg) }); });
   const ph = p => MI.phase.indexOf(p), climbEnd = tMin[ph('cruise')];
   setv('m_climb_t', fx(META.time.climb / 60) + ' minutes'); setv('m_climb_f', fPct(META.fuel.climb / (META.masses.trip_fuel)));
+  setv('m_cruise_t', fx(META.time.cruise / 60) + ' minutes'); setv('m_cruise_f', fPct(META.fuel.cruise / (META.masses.trip_fuel)));
   const ti = MI.mode.indexOf('transition'); setv('m_trans_t', 'minute ' + fx(tMin[ti]));
   $('#closure-note').textContent = META.closes_as_asked ? '' : 'The brief asked for ' + fx(META.range_asked) + ' km. On kerosene the fuel needed would leave no room for passengers, so this flight is the longest that works with a sensible margin: ' + fx(META.range_design) + ' km, at a take-off mass of ' + fx(META.masses.mtow / 1000, 1) + ' tonnes with ' + fx(META.masses.fuel_total / 1000, 1) + ' tonnes of fuel. The design report shows what would restore the full range.';
   if (META.closes_as_asked) $('.callout').hidden = true;
@@ -633,9 +635,9 @@ function missionRender() {
   let h = '';
   if (s.door_core > 0 && isNum(s.Tt4)) { let a = st(s.margin_t4, 30); h += meter('Turbine inlet temperature', s.Tt4 / LIM.t4_max, fC(s.Tt4), a[0], a[1]); a = st(s.margin_cit, 40); h += meter('Air entering the compressor', s.Tt2 / LIM.cit_max, fC(s.Tt2), a[0], a[1]); a = st(s.margin_surge - 5, 5); h += meter('Compressor, distance to surge', 1 - s.margin_surge / 30, fx(s.margin_surge) + '% spare', a[0], a[1]); }
   else { h += meter('Turbine inlet temperature', 0, 'core shut', 'off', 'not in use') + meter('Air entering the compressor', 0, 'core shut', 'off', 'not in use') + meter('Compressor, distance to surge', 0, 'core shut', 'off', 'not in use'); }
-  let a = st(s.margin_material, 40); h += meter('Hottest part against its material limit', 1 - s.margin_material / 600, fx(Math.max(s.margin_material, 0)) + ' K spare', a[0], a[1]);
+  let a = st(s.margin_material, 40); h += meter('Hottest part against its material limit', 1 - s.margin_material / 600, fx(Math.max(s.margin_material, 0)) + ' degrees spare', a[0], a[1]);
   a = st(s.margin_fuel, 40); h += meter('Fuel temperature', s.th_T_fuel / LIM.fuel_t_max, s.th_T_fuel >= 1999 ? 'far too hot' : fC(s.th_T_fuel), a[0], a[1]);
-  if (isNum(s.margin_unstart)) h += meter('Inlet shock, room before it is pushed out', 0.5, fx(s.margin_unstart, 1) + '% spare', 'good', 'ok');
+  if (isNum(s.margin_unstart)) h += meter('Inlet: room before its last shock is pushed out of the front', 0.5, fx(s.margin_unstart, 1) + '% spare', 'good', 'ok');
   $('#meters').innerHTML = h;
   table('mission', [['Time', fx(t, 1) + ' min'], ['Phase', s.phase]].concat(commonRows(s)).concat([['Thrust, both engines', fkN(s.thrust_total)], ['Drag', fkN(s.drag)], ['Lift-to-drag ratio', fx(s.ld, 2)],
     ['Aircraft mass', fx(s.mass / 1000, 1) + ' t'], ['Throttle', fPct(s.throttle)], ['Trip fuel, total', fx(META.masses.trip_fuel / 1000, 1) + ' t'], ['Distance, total', fx((META.dist['take-off'] + META.dist.climb + META.dist.cruise + META.dist.descent) / 1000) + ' km']]));

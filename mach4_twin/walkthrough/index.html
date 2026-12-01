@@ -242,7 +242,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div><label for="c-inlet">Flight speed</label>
         <div class="row"><input type="range" id="c-inlet" min="0" max="4" step="0.05" value="2"><output id="o-inlet"></output></div>
         <p class="hint">Above Mach 1.3 slanted shock waves appear at the nose of the inlet. Watch them lean back as speed rises.</p></div>
-      <div class="big"><span class="big-n" id="n-inlet"></span><span class="big-l">the outside air pressure, at the engine face</span></div>
+      <div class="big"><span class="big-n" id="n-inlet"></span><span class="big-l">the outside air pressure, at the front of the compressor</span></div>
     </div>
     <!-- compressor -->
     <div class="ctl" data-for="compressor" hidden>
@@ -353,7 +353,8 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div class="eq">ρ = p / (R·T)</div>
       <p class="eq-say">The speed of sound depends only on temperature, so "Mach 1" is slower in cold air.</p>
       <div class="eq">a = √(γ·R·T)</div></div>
-    <div class="build"><h3>Build it yourself</h3><p>This function is the whole atmosphere model. Everything else in the project asks it what the air is like.</p><div class="code" data-snippet="atmosphere"></div></div>
+    <div class="build"><h3>Build it yourself</h3><p>This function is the whole atmosphere model. Everything else in the project asks it what the air is like.</p>
+      <p class="note" style="margin:8px 0 10px">How to read the code on these pages: a function is a named recipe. The line starting <code>def</code> gives its name and, in brackets, what it must be given. <code>return</code> is what it hands back. <code>self.</code> and <code>gas.</code> mean "look this up in this engine part" or "in the gas tables". Lines without a note are bookkeeping.</p><div class="code" data-snippet="atmosphere"></div></div>
     <p class="learned"><b>What you just learned</b>Air gets thinner quickly with height. At cruise there is so little of it that the engine has to scoop it up at Mach 4 to get enough.</p>
   </section>
 
@@ -362,9 +363,9 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
     <div class="lede"><p>The inlet catches the air and slows it down before it reaches the rest of the engine. Slowing air down squeezes it, so the inlet is also the engine's first compressor, and at Mach 4 its most powerful one.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>Holding your hand out of a car window. You feel the air pile up against your palm. The inlet makes air pile up on purpose, inside a shaped channel, so that the pile-up becomes useful pressure.</p></aside>
     <div><h3>What happens inside</h3>
-      <p>Air moving faster than sound cannot slow down smoothly. It slows in sudden steps called <span class="term" data-term="shock">shock waves</span>: thin sheets where speed drops and pressure and temperature jump. They are the bright lines at the nose of the inlet in the picture. Each one wastes some pressure, and a few weak ones waste less than one strong one, so the pointed centre of the inlet is shaped to make several.</p>
-      <p>At this speed the inlet delivers air at <span class="live" data-v="in_pr"></span> the outside pressure and at <span class="live" data-v="in_T"></span>. It keeps <span class="live" data-v="in_rec"></span> of the pressure that a perfect inlet would deliver; this fraction is called <span class="term" data-term="recovery">pressure recovery</span>.</p>
-      <p>Notice the temperature. By Mach 4 the air arriving at the engine is hot enough to make steel glow, before any fuel has been burned. That heat is the reason the turbojet has to be shut away at high speed.</p></div>
+      <p>Air moving faster than sound cannot slow down smoothly. It slows in sudden steps called <span class="term" data-term="shock">shock waves</span>: thin sheets where speed drops and pressure and temperature jump. They are the bright lines at the nose of the inlet in the picture. Each shock raises the pressure, but by less than a smooth, gentle slowdown would have, and the shortfall can never be won back. A few weak shocks lose less this way than one strong one, so the pointed centre of the inlet is shaped to make several.</p>
+      <p>At this speed the inlet delivers air to the <span class="term" data-term="face">engine face</span>, the front of the compressor where the inlet ends, at <span class="live" data-v="in_pr"></span> the outside pressure and at <span class="live" data-v="in_T"></span>. It keeps <span class="live" data-v="in_rec"></span> of the pressure that a perfect inlet would deliver; this fraction is called <span class="term" data-term="recovery">pressure recovery</span>.</p>
+      <p>Notice the temperature. By Mach 4 the air arriving at the compressor is hot enough to make steel glow, before any fuel has been burned. That heat is the reason the turbojet has to be shut away at high speed.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="inlet"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">Bringing moving air to rest turns its speed into heat. The temperature it reaches depends on the Mach number M.</p>
@@ -379,12 +380,13 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
   <!-- ================================================================ COMPRESSOR -->
   <section class="chapter" id="ch-compressor" data-part="compressor" data-kicker="Part 3 of 9 · the first spinning part" data-title="Compressor: squeezing the air" hidden>
-    <div class="lede"><p>The compressor is a stack of spinning fans that squeezes the air further. Squeezed air gives up far more useful energy when fuel is burned in it.</p></div>
+    <div class="lede"><p>The compressor is a stack of spinning fans that squeezes the air further. The harder the air is squeezed before fuel is burned in it, the more of the fuel's heat can be turned into push.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>A bicycle pump. Push the handle and the air in the barrel is squeezed and gets warm. The compressor is a pump that never stops pushing.</p></aside>
     <div><h3>What happens inside</h3>
+      <p>Squeezing matters because of what comes after. Hot gas makes push by expanding, and gas that starts out more tightly squeezed can expand further. Burn fuel in air that has not been squeezed and most of the heat just leaves as hot exhaust.</p>
       <p>The fans sit on a <span class="term" data-term="shaft">shaft</span>, a rod running down the middle of the engine that the turbine (part 5) turns. The faster the shaft spins, the harder the squeeze. The amount of squeeze is the <span class="term" data-term="pr">pressure ratio</span>: pressure coming out divided by pressure going in.</p>
       <p>At this shaft speed the compressor swallows <span class="live" data-v="c_flow"></span> of air every second and heats it to <span class="live" data-v="c_T3"></span> just by squeezing it.</p>
-      <p>Push a compressor too hard for the amount of air it has and the flow breaks down and reverses with a bang. This is called <span class="term" data-term="surge">surge</span>, and the engine must always keep a safety gap from it. Here the gap is <span class="live" data-v="c_surge"></span>.</p></div>
+      <p>Push a compressor too hard for the amount of air it has and the flow breaks down and reverses with a bang. This is called <span class="term" data-term="surge">surge</span>, and the engine must always keep a safety gap from it. Here the gap is <span class="live" data-v="c_surge"></span> of the pressure it is making.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="compressor"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">A perfect compressor would heat the air by exactly this much for a given pressure ratio.</p>
@@ -399,10 +401,10 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
   <!-- ================================================================ BURNER -->
   <section class="chapter" id="ch-burner" data-part="burner" data-kicker="Part 4 of 9 · adding the heat" data-title="Burner: where the energy goes in" hidden>
     <div class="lede"><p>The burner sprays fuel into the squeezed air and burns it. This is the only place energy enters the turbojet, so everything the engine does is paid for here.</p></div>
-    <aside class="like"><h3>Think of it like</h3><p>Turning up a gas ring: more gas, hotter flame. The difference is scale. At take-off this burner releases <span class="live" data-v="b_power"></span> of heat in a space you could put your arms around.</p></aside>
+    <aside class="like"><h3>Think of it like</h3><p>Turning up a gas ring: more gas, hotter flame. The difference is scale. At take-off this burner releases <span class="live" data-v="b_power"></span> of heat in a space you could put your arms around. One megawatt would run about five hundred kettles at once.</p></aside>
     <div><h3>What happens inside</h3>
       <p>The fuel is a kind of kerosene, close to ordinary jet fuel. Only a little is needed: at the setting shown, <span class="live" data-v="b_afr"></span> of air pass through for every kilogram of fuel, and the gas leaves at <span class="live" data-v="b_T4"></span>.</p>
-      <p>That uses only <span class="live" data-v="b_phi"></span> of the oxygen in the air. It has to be that way, because the turbine sits directly behind the burner and cannot survive anything hotter. The unused oxygen is not wasted. It is burned later, further back, in the ram burner (part 6).</p></div>
+      <p>That uses only <span class="live" data-v="b_phi"></span> of the oxygen in the air. It has to be that way, because the turbine sits directly behind the burner and cannot survive anything hotter. The unused oxygen stays in the gas. When extra thrust is wanted it is burned further back, in the afterburner. Part 6 calls that same burner the ram burner, because at high speed it also serves the ramjet.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="burner"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">Energy in equals energy out. The heat released by the fuel equals the heat gained by the gas.</p>
@@ -418,7 +420,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
     <aside class="like"><h3>Think of it like</h3><p>A pinwheel held in front of a hair dryer. This pinwheel sits in gas <span class="live" data-v="t_over"></span> hotter than its own metal is allowed to get, and survives only because cooler air is blown through hollow blades.</p></aside>
     <div><h3>Why the turbojet runs out of puff</h3>
       <p>What matters is how much pressure is left after the turbine has taken its share. Standing still, the gas leaves the turbojet at <span class="live" data-v="t_epr0"></span> the pressure it came in with. That leftover pressure is what makes thrust.</p>
-      <p>Now move the slider. As the aircraft speeds up, the inlet delivers hotter air, and hot air is harder to squeeze: the same shaft power buys less pressure. At the speed shown the leftover boost is <span class="live" data-v="t_epr"></span>. By Mach 3 the turbojet is barely adding anything, while the inlet alone is supplying plenty of pressure.</p>
+      <p>Now move the slider. As the aircraft speeds up, the inlet delivers hotter air, and hot air is harder to squeeze: the same shaft power buys less pressure. At the speed shown the leftover boost is <span class="live" data-v="t_epr"></span>. By Mach 3 it has shrunk to <span class="live" data-v="t_epr3"></span> and is still falling, while the inlet alone already supplies <span class="live" data-v="in_pr3"></span> the outside pressure.</p>
       <p>That is the moment to stop using it. The turbine itself is also at its limit by then: the gas entering it is at <span class="live" data-v="t_T4"></span>, against a limit of <span class="live" data-v="t_T4max"></span>.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="turbine"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
@@ -427,7 +429,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <p class="eq-say">The narrowest gap between the turbine's first blades limits how much gas can pass, in proportion to pressure and inversely to the square root of temperature.</p>
       <div class="eq">ṁ<sub>gas</sub> ∝ A · p<sub>in</sub> / √T<sub>in</sub></div></div>
     <div class="build"><h3>Build it yourself</h3><p>The first function is the mirror image of the compressor's. The second is the flow limit. Matching these two against the compressor is what the engine solver does at every flight condition.</p><div class="code" data-snippet="turbine"></div></div>
-    <p class="learned"><b>What you just learned</b>The turbine spends gas energy to drive the compressor. The faster the aircraft flies, the less that bargain is worth, until around Mach 3 it is worth nothing.</p>
+    <p class="learned"><b>What you just learned</b>The turbine spends gas energy to drive the compressor. The faster the aircraft flies, the less that bargain is worth, until just above Mach 3 it no longer repays the heat it puts on the compressor and turbine.</p>
   </section>
 
   <!-- ================================================================ RAM DUCT -->
@@ -450,12 +452,12 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
   <!-- ================================================================ NOZZLE -->
   <section class="chapter" id="ch-nozzle" data-part="nozzle" data-kicker="Part 7 of 9 · the way out" data-title="Nozzle: turning heat into push" hidden>
-    <div class="lede"><p>The nozzle is the shaped exit pipe. It turns the hot gas's pressure into speed, and the push of that fast jet leaving the back is the thrust, the force that drives the aircraft forward.</p></div>
-    <aside class="like"><h3>Think of it like</h3><p>A thumb over the end of a garden hose. Narrow the exit and the water leaves faster. A jet nozzle narrows to a neck called the <span class="term" data-term="throat">throat</span>, and then widens again. The widening part is the trick that lets gas go faster than sound.</p></aside>
+    <div class="lede"><p>The nozzle is the shaped exit pipe. It turns the hot gas's pressure into speed. Thrust comes from throwing the gas out of the back faster than the air came in at the front, and at Mach 4 the air arrives at about <span class="live" data-v="cruise_speed"></span> a second, so the jet has to leave faster still.</p></div>
+    <aside class="like"><h3>Think of it like</h3><p>A thumb over the end of a garden hose. Narrow the exit and the water leaves faster. Gas behaves the same way until it reaches the speed of sound, which happens at the narrowest point, a neck called the <span class="term" data-term="throat">throat</span>. Past that speed the rule turns around: the gas thins out faster than it speeds up, so it needs more room, and it keeps accelerating only if the pipe widens. That is why a jet nozzle narrows and then widens again.</p></aside>
     <div><h3>Finding the right size</h3>
       <p>Move the slider to change how wide the exit is. Too narrow and the gas leaves still squeezed, wasting pressure that could have become speed. Too wide and the gas over-expands to below the outside pressure, and the outside air pushes back on the nozzle.</p>
-      <p>At the setting shown the jet leaves at <span class="live" data-v="n_v9"></span> and <span class="live" data-v="n_p9"></span> the outside pressure. The best thrust comes at an exit about <span class="live" data-v="n_best"></span> the throat area. The airframe limits this nozzle to <span class="live" data-v="n_cap"></span>, which costs <span class="live" data-v="n_loss"></span> of thrust.</p>
-      <p>The throat has to change size too. It is the engine's main valve: it sets how much gas can leave, and so how hard the inlet is being asked to work.</p></div>
+      <p>At the setting shown the jet leaves at <span class="live" data-v="n_v9"></span> and <span class="live" data-v="n_p9"></span> the outside pressure. The best thrust comes at an exit about <span class="live" data-v="n_best"></span> the throat area. The body of the aircraft leaves room for an exit of only <span class="live" data-v="n_cap"></span> the throat area, which costs <span class="live" data-v="n_loss"></span> of thrust.</p>
+      <p>The throat has to change size too. It works like a tap at the end of the engine. Close it a little and gas backs up, raising the pressure all the way forward to the inlet; open it and the pressure falls. The engine uses it to keep the pressure behind the inlet where the inlet needs it.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="nozzle"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
       <p class="eq-say">As the gas expands it cools, and the heat it gives up becomes speed.</p>
@@ -468,11 +470,11 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
   <!-- ================================================================ COOLING -->
   <section class="chapter" id="ch-cooling" data-part="cooling" data-kicker="Part 8 of 9 · staying in one piece" data-title="Cooling: fuel as the heat sink" hidden>
-    <div class="lede"><p>At Mach 4 the air around the aircraft is hot enough to weaken most metals, so heat cannot be dumped into it. Instead the fuel is used as the coolant: it soaks up heat on its way to the burner.</p></div>
+    <div class="lede"><p>The air outside is cold, but at Mach 4 the aircraft runs into it so hard that the air piling up against the skin is heated, just as in the inlet, to a temperature that weakens most metals. So unwanted heat cannot be passed to the air, and the fuel is used as the coolant instead: it soaks up heat on its way to the burner.</p></div>
     <aside class="like"><h3>Think of it like</h3><p>A car radiator, except the coolant is the petrol, and it is burned after one pass. If the engine is only sipping fuel, there is less coolant flowing and it gets hotter.</p></aside>
     <div><h3>The problem in one slider</h3>
       <p>At cruise the aircraft's skin settles at about <span class="live" data-v="k_skin"></span>. Heat leaks into the cabin and the equipment, and it all has to go somewhere. A place to put unwanted heat is called a <span class="term" data-term="heatsink">heat sink</span>, and the fuel is the only large one on board.</p>
-      <p>The heat to remove is about <span class="live" data-v="k_q"></span> for each engine and barely changes with the <span class="term" data-term="throttle">throttle</span>, the engine's power setting from idle to full power. The fuel flow does change. At the setting shown, the fuel reaches the burner at <span class="live" data-v="k_T"></span>. Above <span class="live" data-v="k_lim"></span> this kind of fuel starts to break down and leave deposits that block the fuel lines.</p>
+      <p>The heat to remove is about <span class="live" data-v="k_q"></span> (a kettle uses about two) for each engine and barely changes with the <span class="term" data-term="throttle">throttle</span>, the engine's power setting from idle to full power. The fuel flow does change. At the setting shown, the fuel reaches the burner at <span class="live" data-v="k_T"></span>. Above <span class="live" data-v="k_lim"></span> this kind of fuel starts to break down and leave deposits that block the fuel lines.</p>
       <p>Pull the throttle back and you will find the point where the fuel overheats: about <span class="live" data-v="k_thr"></span>. That is exactly the situation at the start of the descent, with the aircraft still fast and hot and the engines turned down. The model flags it. A real design would need to send warm fuel back to the tanks or keep the engines running harder on the way down.</p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="cooling"></table></div></div>
     <div class="d-equations block"><h3>The equations</h3>
@@ -493,8 +495,9 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div class="panel"><h4>What the twin concludes</h4><p class="sub">Estimated change in each part from new. The dark tick marks the fault you set, which the twin is never told.</p><div class="bars" id="twin-est"></div></div>
     </div>
     <div><h3>What just happened</h3>
-      <p>Each sensor measures one thing: a pressure, a temperature, a speed, a fuel flow. Real sensors jitter, so the model's sensors do too. That jitter is called <span class="term" data-term="noise">noise</span>.</p>
-      <p>Ten seconds into the run, the part you chose was degraded by the amount you chose. Each part has a <span class="term" data-term="health">health parameter</span>: a single number saying how far it has changed from new. The twin holds a guess for every health parameter. Once a second it asks the model what the sensors should read for that guess, compares with what they do read, and adjusts the guess. The method is called a <span class="term" data-term="kalman">Kalman filter</span>.</p>
+      <p>On this page there is no real engine. A second copy of the model, with the wear you chose, stands in for one, and the twin sees only that copy's sensor readings.</p>
+      <p>Each sensor measures one thing: a pressure, a temperature, a speed, a fuel flow. Real sensors jitter, so the stand-in's readings have jitter added too. That jitter is called <span class="term" data-term="noise">noise</span>.</p>
+      <p>Ten seconds into the run, the part you chose was degraded by the amount you chose. Each part has a <span class="term" data-term="health">health parameter</span>: a single number saying how far it has changed from new. Parts are listed by what they are supposed to do well: <span class="term" data-term="efficiency">efficiency</span> is how close a part comes to doing its job without waste, and flow capacity is how much air or gas it can pass. The twin holds a guess for every health parameter. Once a second it asks the model what the sensors should read for that guess, compares with what they do read, and adjusts the guess. The method is called a <span class="term" data-term="kalman">Kalman filter</span>.</p>
       <p>No single sensor names the faulty part. The pattern across all of them does. For the fault shown, the engine now gives <span class="live" data-v="tw_thrust"></span> thrust and uses <span class="live" data-v="tw_fuel"></span> fuel. <span class="live" data-v="tw_extra"></span></p>
       <p class="note" id="tw-ram-note"></p></div>
     <div class="d-numbers block"><h3>The numbers</h3><div class="scroll"><table data-table="twin"></table></div></div>
@@ -513,10 +516,10 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
     <div class="lede"><p>Now run the whole flight. Press Play, or move the slider. The engine picture, the charts and the safety <span class="term" data-term="margin">margins</span> all move together. A margin is the gap between where a part is running and the most it can take.</p></div>
     <div class="charts" id="mission-charts"></div>
     <div><h3>Margins: how close each limit is</h3>
-      <p class="note" style="margin-bottom:12px">A full bar means the limit has been reached.</p>
+      <p class="note" style="margin-bottom:12px">A full bar means the limit has been reached. One bar is about the inlet: its last shock wave sits inside it, and if the pressure behind that shock rises too far the shock is pushed out of the front and the inlet suddenly stops squeezing.</p>
       <div class="meters" id="meters"></div></div>
     <div><h3>What to notice</h3>
-      <p><b>The climb is expensive.</b> Getting to Mach 4 takes <span class="live" data-v="m_climb_t"></span> and burns <span class="live" data-v="m_climb_f"></span> of all the fuel used on the trip. Cruise, which covers most of the distance, burns less.</p>
+      <p><b>The climb is expensive.</b> Getting to Mach 4 takes <span class="live" data-v="m_climb_t"></span> and burns <span class="live" data-v="m_climb_f"></span> of all the fuel used on the trip. Cruise lasts <span class="live" data-v="m_cruise_t"></span> and covers most of the distance, yet burns about the same: <span class="live" data-v="m_cruise_f"></span>.</p>
       <p><b>The handover is visible.</b> Around <span class="live" data-v="m_trans_t"></span> the mode changes to "transition" and then "ramjet", the turbine margin runs out, and thrust comes from the outer path.</p>
       <p><b>The descent breaks the fuel-temperature limit.</b> This is the cooling problem from part 8 showing up in the flight.</p></div>
     <div class="callout"><b>The range asked for did not work.</b> <span id="closure-note"></span></div>
@@ -526,7 +529,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
       <div class="eq">d/dt ( h + V²/2g ) = (F − D)·V / W</div>
       <p class="eq-say">In cruise, thrust equals drag, and the distance flown per kilogram of fuel depends on three things multiplied together: speed, engine efficiency and <span class="term" data-term="ld">lift-to-drag ratio</span>.</p>
       <div class="eq">range = V · I<sub>sp</sub> · (L/D) · ln( W<sub>start</sub> / W<sub>end</sub> )</div></div>
-    <p class="learned"><b>What you just learned</b>More than half the trip's fuel goes on reaching cruise speed, and the hardest moments for the engine are the handover on the way up and the heat on the way down.</p>
+    <p class="learned"><b>What you just learned</b>Reaching cruise speed costs about as much fuel as the whole cruise, and the hardest moments for the engine are the handover on the way up and the heat on the way down.</p>
   </section>
 
   <!-- ================================================================ TRUST + GLOSSARY -->
@@ -603,6 +606,7 @@ const GLOSS = {
   pressure: ['Pressure', 'How hard a gas pushes on whatever surrounds it.'],
   density: ['Density', 'How much air is packed into each cubic metre.'],
   throat: ['Throat', 'The narrowest point of a nozzle or inlet.'],
+  face: ['Engine face', 'The front of the compressor, where the inlet ends.'],
   twin: ['Digital twin', 'A computer model kept in step with one particular real machine by its sensor readings, so it can report that machine\'s condition.'],
   thrust: ['Thrust', 'The forward push an engine gives.'],
   kn: ['Kilonewton (kN)', 'A unit of force. One kilonewton is roughly the weight of 100 kilograms.'],
@@ -946,9 +950,9 @@ const EXPLAIN = {
     ['terminal = normal_shock_pt', 'Loss across the final shock, which sits just behind the narrowest point of the inlet.'],
     ['friction = 1.0', 'Air rubbing on the walls costs a little more, growing with speed.'],
     ['return oblique * terminal', 'Multiply every loss together. "health" lets the twin model a damaged inlet.']],
-  compressor: [['def backbone', 'The compressor "map": for a shaft speed nc (1.0 = design speed), how much air and how much squeeze.'],
+  compressor: [['def backbone', 'For a shaft speed nc (1.0 = full speed), how much air the compressor passes and how hard it squeezes.'],
     ['pr = (1.0 +', 'The work a fan does on air grows with the square of its speed. This turns that into a pressure ratio.'],
-    ['if nc >= 0.5', 'Airflow at that speed, chosen so the compressor and turbine stay matched.'],
+    ['if nc >= 0.5', 'Airflow at that speed, set so the compressor delivers the amount of gas the turbine can pass.'],
     ['return w, pr', 'Hand back relative airflow and pressure ratio.'],
     ['def compress', 'Now the physics: given a pressure ratio, how hot does the air get and what work does it take?'],
     ['T_ideal = gas.T_isentropic', 'The temperature a perfect, loss-free compressor would reach.'],
@@ -970,7 +974,7 @@ const EXPLAIN = {
     ['T_out = gas.T_from_h', 'The gas leaves with whatever energy was not collected.'],
     ['return T_out, work', 'Exit temperature, and the work sent down the shaft.'],
     ['def flow_per_pressure', 'How much gas can squeeze through the turbine\'s first row of blades.'],
-    ['return self.area_per_flow', 'The gas reaches the speed of sound in the gaps between blades, which fixes the flow. "flow_health" lets the twin model worn blades.']],
+    ['return self.area_per_flow', 'Gas cannot be pushed through a gap faster than the speed of sound. It reaches that speed between these blades, so the gaps are passing all they can. "flow_health" lets the twin model worn blades.']],
   ramburner: [['def burn', 'One function for both afterburner and ramjet duty.'],
     ['efficiency = self.eta', 'How completely the fuel burns. The twin can lower this to model a worn burner.'],
     ['T_out = max(T_target', 'Aim for the temperature the throttle asks for.'],
@@ -995,12 +999,12 @@ const EXPLAIN = {
     ['return a["fuel_t_tank"]', 'Add the rise to the temperature of the fuel in the tank.'],
     ['def heat_sink_available', 'The most heat the fuel could take before it reaches its limit.'],
     ['return fuel_flow', 'Fuel flow, times heat per degree, times the degrees between tank and limit.']],
-  estimator: [['def predict', 'Ask the engine model: if the parts were worn by x, what would the sensors read?'],
+  estimator: [['def predict', 'Ask the engine model: if the parts were worn by x, what would the sensors read? x is the list of health numbers, one per part.'],
     ['clean = read_model', 'Run the full engine at this flight condition with that wear.'],
     ['return np.array', 'Line the predicted readings up in the same order as the real ones.'],
     ['def kalman_update', 'The heart of the twin: improve the guess x using the latest readings.'],
-    ['S = H @ P @ H.T + R', 'How uncertain are the predicted readings? Partly the twin\'s own doubt (P), partly sensor noise (R).'],
-    ['K = P @ H.T', 'The gain: how far each sensor\'s surprise should move each part\'s estimate.'],
+    ['S = H @ P @ H.T + R', 'Each letter is a table of numbers, and @ multiplies tables. P is how unsure the twin is about each part. H says how much each reading moves when each part wears. R is each sensor\'s jitter. Together they give how far off the predicted readings could be.'],
+    ['K = P @ H.T', 'K decides how far an unexpected reading should move the guess for each part: a lot when the sensor is precise and the twin is unsure, a little otherwise.'],
     ['x_new = x + K @ residual', '"residual" is real reading minus predicted reading. Move the guess to shrink it.'],
     ['P_new = ', 'Having learned something, the twin is now a little more certain.'],
     ['return x_new, P_new', 'The improved guess and its uncertainty, ready for the next second of data.']],
@@ -1055,7 +1059,7 @@ const CH = [
         ['Mach number at the final shock', fx(s.m_terminal, 2)], ['Share of the oncoming air captured', s.capture_ratio == null ? 'set by engine demand' : fPct(s.capture_ratio)]]);
       Stage.set(s); } },
   { id: 'compressor', nav: 'Compressor', update() {
-      const s = rowAt(D.compressor, val('compressor')); out('compressor', fPct(s.n)); big('compressor', fX(s.pr_comp, 1));
+      const s = rowAt(D.compressor, val('compressor')); out('compressor', fPct(s.n) + ' of full'); big('compressor', fX(s.pr_comp, 1));
       setv('c_flow', fx(s.m_core) + ' kg'); setv('c_T3', fC(s.Tt3)); setv('c_surge', fx(s.margin_surge) + '%');
       table('compressor', [['Shaft speed', fPct(s.n)], ['Pressure ratio', fx(s.pr_comp, 2)], ['Air temperature in', fK(s.Tt2)], ['Air temperature out', fK(s.Tt3)],
         ['Airflow', fx(s.m_core, 1) + ' kg/s'], ['Surge margin', fx(s.margin_surge, 1) + '%'], ['Burner temperature needed to hold this speed', fK(s.Tt4)], ['Thrust (no afterburner)', fkN(s.thrust)]]);
@@ -1072,7 +1076,7 @@ const CH = [
   { id: 'turbine', nav: 'Turbine', update() {
       const m = val('turbine'), s = atMach(m), s0 = atMach(0); out('turbine', 'Mach ' + fx(m, 2)); big('turbine', fX(s.epr, 2));
       setv('t_over', fx(Math.round((s0.Tt4 - LIM.blade_t_max) / 10) * 10) + ' degrees'); setv('t_epr0', fx(s0.epr, 1) + ' times'); setv('t_epr', fx(s.epr, 2) + ' times');
-      setv('t_T4', fC(s.Tt4)); setv('t_T4max', fC(LIM.t4_max));
+      setv('t_T4', fC(s.Tt4)); setv('t_T4max', fC(LIM.t4_max)); const s3 = atMach(3); setv('t_epr3', fx(s3.epr, 1) + ' times'); setv('in_pr3', fx(s3.Pt2 / s3.P0) + ' times');
       table('turbine', [['Flight Mach number', fx(s.mach, 2)], ['Air temperature entering the core', fK(s.Tt2)], ['Compressor pressure ratio', fx(s.pr_comp, 2)], ['Turbine inlet temperature', fK(s.Tt4)],
         ['Turbine exit temperature', fK(s.Tt5)], ['Core pressure boost (out / in)', fx(s.epr, 2)], ['Shaft speed', fPct(s.n, 1)], ['Margin to turbine inlet limit', fx(s.margin_t4) + ' K'], ['Compressor surge margin', fx(s.margin_surge, 1) + '%']]);
       Stage.set(s); } },
@@ -1147,7 +1151,7 @@ function twinRender() {
   else { big('twin', top.label + ' ' + (top.v >= 0 ? '+' : '−') + fx(Math.abs(top.v), 1) + '%'); $('#l-twin').textContent = 'You set ' + sc.label.toLowerCase() + ' −' + sc.severity + '%. The twin was not told. Second ' + (t + 1) + ' of 60.'; }
   setv('tw_thrust', fx(Math.abs(sc.thrust_change_pct), 1) + '% ' + (sc.thrust_change_pct < 0 ? 'less' : 'more'));
   setv('tw_fuel', fx(Math.abs(sc.fuel_change_pct), 1) + '% ' + (sc.fuel_change_pct < 0 ? 'less' : 'more'));
-  setv('tw_extra', isNum(sc.t4_change) ? 'Its turbine runs ' + fx(Math.abs(sc.t4_change)) + ' degrees ' + (sc.t4_change > 0 ? 'hotter' : 'cooler') + ' and its surge margin ' + (sc.surge_change < 0 ? 'shrinks' : 'grows') + ' by ' + fx(Math.abs(sc.surge_change), 1) + ' points.' : '');
+  setv('tw_extra', isNum(sc.t4_change) ? 'Its turbine runs ' + fx(Math.abs(sc.t4_change)) + ' degrees ' + (sc.t4_change > 0 ? 'hotter' : 'cooler') + ' and its safety gap from surge ' + (sc.surge_change < 0 ? 'shrinks' : 'grows') + ' by ' + fx(Math.abs(sc.surge_change), 1) + ' percentage points.' : '');
   $('#tw-ram-note').textContent = sc.mode === 'ramjet' ? 'This fault is shown at Mach 4, in ramjet mode. The turbojet core is shut down there, so its sensors are silent and the twin leaves its estimates for the core alone.' : 'This fault is shown at Mach ' + fx(sc.mach, 0) + ', with the turbojet running and the afterburner lit.';
   table('twin', D.twin.params.map(p => [p.label + (p.key === sc.component ? ' (fault set: −' + sc.severity + '%)' : ''), (sc.final[p.key] >= 0 ? '+' : '−') + fx(Math.abs(sc.final[p.key]), 2) + '% ± ' + fx(sc.final_sigma[p.key], 2)])
     .concat([['Thrust change', fx(sc.thrust_change_pct, 2) + '%'], ['Fuel flow change', fx(sc.fuel_change_pct, 2) + '%'], ['Largest error across all 25 fault cases', fx(META.twin_accuracy, 2) + ' points']]));
@@ -1168,6 +1172,7 @@ const MI = D.mission, tMin = MI.t.map(t => t / 60), tEnd = tMin[tMin.length - 1]
     .forEach(cfg => { const d = document.createElement('div'); d.className = 'chart'; host.appendChild(d); MS.charts.push({ d, cfg: Object.assign({ x: tMin, bands: band, onPick: pick, h: 140 }, cfg) }); });
   const ph = p => MI.phase.indexOf(p), climbEnd = tMin[ph('cruise')];
   setv('m_climb_t', fx(META.time.climb / 60) + ' minutes'); setv('m_climb_f', fPct(META.fuel.climb / (META.masses.trip_fuel)));
+  setv('m_cruise_t', fx(META.time.cruise / 60) + ' minutes'); setv('m_cruise_f', fPct(META.fuel.cruise / (META.masses.trip_fuel)));
   const ti = MI.mode.indexOf('transition'); setv('m_trans_t', 'minute ' + fx(tMin[ti]));
   $('#closure-note').textContent = META.closes_as_asked ? '' : 'The brief asked for ' + fx(META.range_asked) + ' km. On kerosene the fuel needed would leave no room for passengers, so this flight is the longest that works with a sensible margin: ' + fx(META.range_design) + ' km, at a take-off mass of ' + fx(META.masses.mtow / 1000, 1) + ' tonnes with ' + fx(META.masses.fuel_total / 1000, 1) + ' tonnes of fuel. The design report shows what would restore the full range.';
   if (META.closes_as_asked) $('.callout').hidden = true;
@@ -1187,9 +1192,9 @@ function missionRender() {
   let h = '';
   if (s.door_core > 0 && isNum(s.Tt4)) { let a = st(s.margin_t4, 30); h += meter('Turbine inlet temperature', s.Tt4 / LIM.t4_max, fC(s.Tt4), a[0], a[1]); a = st(s.margin_cit, 40); h += meter('Air entering the compressor', s.Tt2 / LIM.cit_max, fC(s.Tt2), a[0], a[1]); a = st(s.margin_surge - 5, 5); h += meter('Compressor, distance to surge', 1 - s.margin_surge / 30, fx(s.margin_surge) + '% spare', a[0], a[1]); }
   else { h += meter('Turbine inlet temperature', 0, 'core shut', 'off', 'not in use') + meter('Air entering the compressor', 0, 'core shut', 'off', 'not in use') + meter('Compressor, distance to surge', 0, 'core shut', 'off', 'not in use'); }
-  let a = st(s.margin_material, 40); h += meter('Hottest part against its material limit', 1 - s.margin_material / 600, fx(Math.max(s.margin_material, 0)) + ' K spare', a[0], a[1]);
+  let a = st(s.margin_material, 40); h += meter('Hottest part against its material limit', 1 - s.margin_material / 600, fx(Math.max(s.margin_material, 0)) + ' degrees spare', a[0], a[1]);
   a = st(s.margin_fuel, 40); h += meter('Fuel temperature', s.th_T_fuel / LIM.fuel_t_max, s.th_T_fuel >= 1999 ? 'far too hot' : fC(s.th_T_fuel), a[0], a[1]);
-  if (isNum(s.margin_unstart)) h += meter('Inlet shock, room before it is pushed out', 0.5, fx(s.margin_unstart, 1) + '% spare', 'good', 'ok');
+  if (isNum(s.margin_unstart)) h += meter('Inlet: room before its last shock is pushed out of the front', 0.5, fx(s.margin_unstart, 1) + '% spare', 'good', 'ok');
   $('#meters').innerHTML = h;
   table('mission', [['Time', fx(t, 1) + ' min'], ['Phase', s.phase]].concat(commonRows(s)).concat([['Thrust, both engines', fkN(s.thrust_total)], ['Drag', fkN(s.drag)], ['Lift-to-drag ratio', fx(s.ld, 2)],
     ['Aircraft mass', fx(s.mass / 1000, 1) + ' t'], ['Throttle', fPct(s.throttle)], ['Trip fuel, total', fx(META.masses.trip_fuel / 1000, 1) + ' t'], ['Distance, total', fx((META.dist['take-off'] + META.dist.climb + META.dist.cruise + META.dist.descent) / 1000) + ' km']]));

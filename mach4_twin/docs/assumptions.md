@@ -126,5 +126,5 @@ These affect margins, cooling or the twin, not the fuel burn. They still need ch
 5. **Chemistry in the burners.** Equilibrium products with dissociation, and combustion efficiency as a function of pressure and loading.
 6. **A thermal network.** Tank heating over the flight, fuel recirculation, liner and nozzle cooling flows taken from the cycle, and endothermic fuel capacity.
 7. **Engine count and take-off.** Three or four engines against two, noise, and a balanced field length.
-8. **Trajectory optimisation.** The climb burns over half the trip fuel and was flown on a fixed path.
+8. **Trajectory optimisation.** The climb burns nearly half the trip fuel and was flown on a fixed path.
 9. **Twin upgrades.** Sensor bias and failure handling, life-usage models (creep, cycles), and calibration against test-stand data through the CSV interface.
